@@ -1,0 +1,304 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Definizione palette colori
+\definecolor{codebackground}{rgb}{0.96, 0.96, 0.97}
+\definecolor{codecomment}{rgb}{0.30, 0.50, 0.30}
+\definecolor{codekeyword}{rgb}{0.00, 0.34, 0.70}
+\definecolor{codestring}{rgb}{0.75, 0.10, 0.10}
+\definecolor{codenumber}{rgb}{0.50, 0.50, 0.50}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebackground},
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    numberstyle=\tiny\color{codenumber},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{gray!30},
+    frameround=tttt
+}
+\lstset{style=pythonstyle}
+
+% Margini
+\geometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% ==============================================================================
+% VARIABILI DEL DOCUMENTO
+% ==============================================================================
+\newcommand{\DocTitle}{Norme di Progetto}
+\newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
+\newcommand{\DocVersion}{0.2.0}
+\newcommand{\DocStatus}{In verifica} % Bozza | In verifica | Approvato
+\newcommand{\DocDate}{2026/12/02} % Ultima modifica
+\newcommand{\DocUsage}{Interno}
+\newcommand{\DocRecipients}{0x06tudio}
+% ==============================================================================
+
+% Comandi di utilità del gruppo
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{\##1}}}
+\newcommand{\term}[1]{\textit{#1}$_G$} % Termini definiti nel Glossario
+
+% Configurazione stile link
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!70!black,
+    pdftitle={\DocTitle},
+    pdfauthor={0x06tudio}
+}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- \DocTitle}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[L]{\small Versione \DocVersion}
+\fancyfoot[R]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- INTESTAZIONE PRIMA PAGINA ---
+\begin{minipage}[t]{0.6\textwidth}
+    \vspace{0pt}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\begin{minipage}[t]{0.4\textwidth}
+    \raggedleft
+    \vspace{0pt}
+    \includegraphics[width=5.5cm]{../media/logo.png} \\[0.5em]
+    \small
+    \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{center}
+    {\LARGE \textbf{\DocTitle}} \\[0.4em]
+    {\large \textit{\DocSubtitle}}
+\end{center}
+
+\vspace{0.8cm}
+
+% --- TABELLA INFORMAZIONI DEL DOCUMENTO ---
+\section*{Informazioni sul documento}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{l X}
+    \textbf{Versione:} & \DocVersion \\
+    \textbf{Stato:} & \DocStatus \\
+    \textbf{Data ultimo aggiornamento:} & \DocDate \\
+    \textbf{Uso:} & \DocUsage \\
+    \textbf{Destinatari:} & \DocRecipients \\
+\end{tabularx}
+
+\vspace{0.5cm}
+
+% --- REGISTRO DELLE MODIFICHE ---
+\section*{Registro delle modifiche}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.2.0 & 2026/12/01 & Continuazione stesura introduzione, redazione sezione documentazione & Andrea Maggio & / \\ \hline
+    0.1.0 & 2026/11/25 & Creazione e prima stesura del documento. Redazione sezione introduzione & Andrea Maggio & / \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Introduzione}
+% ==============================================================================
+
+\subsection{Scopo del documento}
+Il presente documento nasce per definire e formalizzare il \term{Way of Working} adottato dal gruppo \textbf{0x06tudio} durante l'intero ciclo di vita del progetto \textit{SpecCheck} (Capitolato C9), nell'ambito del corso di Ingegneria del Software (A.A. 2026/2027) presso l'Università degli Studi di Padova.
+
+Lo standard di riferimento adottato per l'organizzazione e la regolamentazione delle attività è \textbf{ISO/IEC/IEEE 12207:1995}, il quale suddivide i processi del ciclo di vita del software in tre categorie principali:
+\begin{itemize}[noitemsep]
+    \item \textbf{Processi primari:} processi fondamentali attraverso i quali si realizza e si fornisce direttamente il prodotto software (\textit{Fornitura} e \textit{Sviluppo});
+    \item \textbf{Processi di supporto:} processi trasversali che coadiuvano e garantiscono la qualità dei processi primari (\textit{Documentazione}, \textit{Gestione della Configurazione}, \textit{Gestione della Qualità}, \textit{Verifica} e \textit{Validazione});
+    \item \textbf{Processi organizzativi:} processi gestionali che definiscono l'infrastruttura, l'organizzazione dei ruoli, la formazione e il miglioramento continuo del gruppo di lavoro.
+\end{itemize}
+
+La redazione delle \textit{Norme di Progetto} avviene in modo \textbf{incrementale}: il documento evolve costantemente attraverso revisioni, integrazioni e affinamenti derivanti dall'esperienza maturata durante gli \term{sprint} e dalle decisioni formalizzate nei verbali interni. Tutti i membri del gruppo sono tenuti a consultare regolarmente questo documento e ad attenersi rigorosamente alle regole in esso stabilite, al fine di garantire uniformità, qualità, tracciabilità e coerenza in ogni artefatto prodotto.
+
+\subsection{Scopo del prodotto}
+Con la crescente diffusione di strumenti di sviluppo assistiti dall'Intelligenza Artificiale (il cosiddetto \term{Vibe Coding}), la produzione di codice avviene a velocità elevata, spostando il collo di bottiglia dalla fase di scrittura alla fase di verifica e validazione. L'affidarsi esclusivamente al linguaggio naturale per istruire modelli linguistici introduce tuttavia ambiguità e mancanza di rigorosità.
+
+Il capitolato \textbf{C9 -- SpecCheck}, proposto da \textbf{Zucchetti S.p.A.}, richiede di sviluppare un insieme di estensioni (\term{skill} e \term{tool}) per l'agente di \term{harness} \textbf{OpenCode}, affiancate da un motore deterministico esterno, al fine di garantire la \textbf{tracciabilità end-to-end} lungo l'intero ciclo di sviluppo:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni semantiche dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid/XMI o documentazione descrittiva) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche o requisiti non tracciati;
+    \item \textbf{Da Specifiche dei Requisiti a Codice Sorgente:} analisi statica deterministica del codice tramite \term{Abstract Syntax Tree} (\term{AST}) e inferenza comportamentale per verificare che l'implementazione soddisfi effettivamente i requisiti specificati;
+    \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso un'interfaccia interattiva da terminale (\term{TUI}) e una dashboard web aggiornata in tempo reale.
+\end{enumerate}
+
+L'architettura del prodotto separa nettamente il ragionamento probabilistico degli \term{LLM} (inclusi \term{Small Language Models} locali come Gemma 4 e Qwen 3.8) dall'esecuzione deterministica affidata a \textit{tool} esterni e pipeline \term{RAG} ibride, assicurando affidabilità, determinismo e riproducibilità.
+
+% [DA COMPLETARE A CURA DEL GRUPPO: Inserire scadenza finale concordata per la consegna e budget totale preventivo]
+L'obiettivo del gruppo \textbf{0x06tudio} è completare la realizzazione e la validazione del prodotto entro il \textbf{2027/03/27}, rispettando il preventivo di spesa fissato a \textbf{Euro 11.540}.
+
+\subsection{Glossario}
+La realizzazione di un sistema basato su metodologie \term{Spec-Driven}, analisi semantica e agenti software richiede l'uso di una terminologia tecnica specifica e condivisa. Al fine di prevenire ambiguità interpretative tra i membri del gruppo, i committenti e l'azienda proponente, il gruppo \textbf{0x06tudio} ha istituito un \textbf{Glossario} ufficiale (avviato come deliberato nella riunione interna del \texttt{2026/11/03}).
+
+Le regole di gestione e utilizzo del Glossario sono le seguenti:
+\begin{itemize}[noitemsep]
+    \item \textbf{Notazione nei documenti:} ogni termine tecnico, acronimo o concetto di dominio la cui definizione è presente nel Glossario viene evidenziato alla sua prima occorrenza (o ove rilevante per la comprensione) mediante testo in corsivo seguito dal pedice $G$:
+    \[
+        \textit{termine}_G
+    \]
+    \item \textbf{Struttura e consultazione:} i termini sono raccolti in ordine alfabetico e resi consultabili sia tramite documento PDF sia attraverso la pagina dedicata del sito web della documentazione (\url{https://0x06tudio.github.io/docs/html/glossario.html}).
+    \item \textbf{Manutenzione:} l'aggiornamento e la verifica della coerenza semantica del Glossario sono responsabilità dell'\textbf{Analista} di periodo, con il contributo di tutti i membri del team durante la stesura dei documenti e degli studi tecnologici.
+\end{itemize}
+
+\subsection{Riferimenti}
+\subsubsection{Riferimenti normativi}
+\begin{itemize}[noitemsep]
+    \item \textbf{Capitolato d'appalto C9 -- SpecCheck:} \textit{Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente} (Zucchetti S.p.A., A.A. 2026/2027) \\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf}
+    \item \textbf{Norme di Progetto:} il presente documento (versione corrente \DocVersion).
+\end{itemize}
+
+\subsubsection{Riferimenti informativi}
+\begin{itemize}[noitemsep]
+    \item \textbf{Standard ISO/IEC/IEEE 12207:1995:} \textit{Information technology -- Software life cycle processes} \\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf}
+    \item \textbf{Standard ISO/IEC 9126:} \textit{Software engineering -- Product quality}
+    \item \textbf{Glossario di progetto:} consultabile online sul sito della documentazione del gruppo \\
+    \url{https://0x06tudio.github.io/docs/html/glossario.html}
+    \item \textbf{Agente di Harness OpenCode:} \url{https://opencode.ai/}
+    \item \textbf{Framework Spec-Driven di riferimento:} \textit{OpenSpec} (\url{https://openspec.dev/})
+\end{itemize}
+
+\newpage
+% ==============================================================================
+\section{Processi di Supporto}
+% ==============================================================================
+% Nota: Nella struttura completa delle Norme di Progetto questo sarà il Capitolo 3,
+% successivo al Capitolo 2 (Processi Primari).
+
+\subsection{Documentazione}
+Il processo di documentazione ha lo scopo di pianificare, produrre, verificare, distribuire e manutenere tutte le informazioni generate durante il ciclo di vita del software. In un contesto lavorativo prevalentemente asincrono e distribuito, una documentazione chiara, standardizzata e costantemente aggiornata costituisce lo strumento principale per assicurare tracciabilità decisionale, allineamento interno ed efficace comunicazione verso l'esterno (committenti e azienda proponente).
+
+\subsubsection{Linguaggio di markup e strumenti di redazione}
+Come deliberato fin dalla riunione interna del \texttt{2026/10/16}, il gruppo \textbf{0x06tudio} adotta \term{LaTeX} come linguaggio di markup standard per la redazione di tutta la documentazione ufficiale. L'impiego di \LaTeX{} garantisce:
+\begin{itemize}[noitemsep]
+    \item separazione netta tra contenuto e formattazione tipografica;
+    \item uniformità stilistica su tutti gli artefatti grazie all'uso di template e macro condivise (es. `\verb|\term{}|` per i termini di glossario e `\verb|\issue{}|` per i riferimenti alle issue GitHub);
+    \item facilità di gestione dei file sorgente testuali (`.tex`) tramite sistemi di controllo versione.
+\end{itemize}
+
+Fanno eccezione esclusivamente i \textbf{Diari di Bordo}, i quali vengono realizzati come presentazioni (`.pptx`) e successivamente esportati in formato PDF per l'archiviazione e la pubblicazione sul sito web.
+
+\subsubsection{Versionamento e struttura della repository}
+Per il versionamento e la collaborazione sulla documentazione il gruppo utilizza \term{Git} e la piattaforma \term{GitHub}, attraverso la repository dedicata \texttt{0x06tudio/docs}. 
+
+La repository è organizzata mantenendo una separazione netta tra i sorgenti modificabili e gli artefatti compilati pubblicati:
+\begin{itemize}[noitemsep]
+    \item \texttt{src/}: contiene tutti i file sorgente `.tex`, le presentazioni `.pptx` e le risorse grafiche condivise (\texttt{src/media/}), suddivisi in sottocartelle logiche (\texttt{candidatura/}, \texttt{diari\_di\_bordo/}, \texttt{verbali/interni/}, \texttt{verbali/esterni/}, oltre alle cartelle dedicate ai documenti delle baseline \term{RTB} e \term{PB});
+    \item \texttt{out/}: rispecchia fedelmente la gerarchia di \texttt{src/} e ospita i file `.pdf` compilati e pronti per la consultazione.
+\end{itemize}
+Ad ogni aggiornamento di un file sorgente in \texttt{src/}, il redattore o il verificatore deve assicurare che il corrispondente file PDF in \texttt{out/} venga ricompilato e mantenuto perfettamente allineato.
+
+\subsubsection{Struttura base dei documenti}
+Tutti i documenti ufficiali redatti in \LaTeX{} (ad eccezione dei verbali, che adottano una struttura snella descritta nelle sottosezioni seguenti) rispettano un template uniforme articolato nei seguenti elementi:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Intestazione della prima pagina:} riporta nella parte superiore sinistra il nome del gruppo (\textit{0x06tudio}), l'indicazione del progetto didattico e l'Università degli Studi di Padova; nella parte superiore destra il logo ufficiale del gruppo e l'indirizzo e-mail (\texttt{0x06tudio@gmail.com}). Seguono al centro il titolo e il sottotitolo del documento.
+    \item \textbf{Tabella delle informazioni sul documento:} collocata nella prima pagina, riepiloga metadati essenziali: \textit{Versione}, \textit{Stato} (\texttt{Bozza}, \texttt{In verifica} o \texttt{Approvato}), \textit{Data ultimo aggiornamento} (in formato \texttt{AAAA/MM/GG}), \textit{Uso} (\texttt{Interno} o \texttt{Esterno}) e \textit{Destinatari}.
+    \item \textbf{Registro delle modifiche:} tabella cronologica (ordinata dalla versione più recente alla più datata) che traccia l'evoluzione del documento riportando \textit{Versione}, \textit{Data}, \textit{Descrizione}, \textit{Autore} e \textit{Verificatore}.
+    \item \textbf{Indice generale (Sommario):} generato automaticamente nella pagina successiva al registro delle modifiche, seguito ove necessario dall'elenco delle tabelle e delle figure.
+    \item \textbf{Corpo del documento:} strutturato gerarchicamente in sezioni (\verb|\section|), sottosezioni (\verb|\subsection|) e paragrafi (\verb|\subsubsection|), con intestazione e piè di pagina (\textit{fancyhdr}) contenenti il titolo del documento, l'anno accademico (\texttt{2026/2027}), la versione corrente e la numerazione delle pagine.
+\end{enumerate}
+
+\paragraph{Verbali Interni}
+A seguito della revisione del template deliberata nelle riunioni del \texttt{2026/11/03} e \texttt{2026/11/06} (volta a ridurre la dispersione delle informazioni di contesto), i \textbf{Verbali Interni} concentrano nella prima pagina tutti i metadati della riunione e adottano la seguente struttura:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Metadati di riunione (Pagina 1):} \textit{Versione}, \textit{Stato}, \textit{Data}, \textit{Uso} (\texttt{Interno}), \textit{Partecipanti (Presenti)}, \textit{Destinatari} (\texttt{0x06tudio}), \textit{Modalità/Luogo}, \textit{Ora inizio}, \textit{Ora fine} e \textit{Durata totale}.
+    \item \textbf{Ordine del giorno e Registro delle modifiche (Pagina 1):} elenco puntato degli argomenti trattati e tabella delle revisioni (comprensiva della colonna \textit{Verificatore}).
+    \item \textbf{Indice (Pagina 2):} sommario delle sezioni del verbale.
+    \item \textbf{Resoconto della discussione:} sintesi strutturata punto per punto di quanto emerso durante l'incontro.
+    \item \textbf{Riepilogo delle decisioni e degli impegni (To-Do):} due tabelle riepilogative finali:
+    \begin{itemize}[noitemsep]
+        \item \textit{Tabella delle Decisioni:} identifica ciascuna delibera con un codice univoco \break(\texttt{D <N\_riunione>.<progressivo>}), descrizione e motivazione;
+        \item \textit{Tabella dei Task (To-Do):} associa ad ogni azione operativa un codice \break(\texttt{TD <N\_riunione>.<progressivo>}), descrizione, assegnatario, scadenza e numero della relativa \textit{issue} su GitHub.
+    \end{itemize}
+\end{enumerate}
+
+\paragraph{Verbali Esterni}
+I \textbf{Verbali Esterni} documentano ufficialmente gli incontri con l'azienda proponente (\textbf{Zucchetti S.p.A.}) o con i committenti. Seguono l'impostazione dei verbali interni integrando:
+\begin{itemize}[noitemsep]
+    \item l'indicazione esplicita dei \textit{Partecipanti esterni} (es. il referente aziendale Gregorio Piccoli) e dei destinatari esterni (\textit{Zucchetti S.p.A.}, \textit{Prof. Tullio Vardanega}, \textit{Prof. Riccardo Cardin});
+    \item la sezione conclusiva di \textbf{Approvazione esterna}, recante la data di condivisione e lo spazio per la firma (e/o timbro) del rappresentante aziendale a conferma della conformità del resoconto.
+\end{itemize}
+
+\paragraph{Diari di Bordo}
+I \textbf{Diari di Bordo} sono presentazioni utilizzate durante gli incontri periodici di avanzamento del corso. Seguono un template condiviso articolato nelle seguenti aree:
+\begin{itemize}[noitemsep]
+    \item \textbf{Stato di avanzamento / Risultati:} riepilogo delle attività completate nel periodo rispetto a quanto pianificato;
+    \item \textbf{Obiettivi a breve termine / Attività future:} pianificazione dei task per lo sprint o la settimana successiva;
+    \item \textbf{Difficoltà riscontrate e dubbi:} segnalazione di criticità tecniche o organizzative da sottoporre ai docenti.
+\end{itemize}
+
+\paragraph{Documenti di Progetto}
+Oltre ai documenti già prodotti in fase di candidatura (\textit{Lettera di Presentazione}, \textit{Valutazione dei Capitolati}, \textit{Preventivo dei Costi e Dichiarazione degli Impegni}), il gruppo redige e mantiene:
+\begin{itemize}[noitemsep]
+    \item \textbf{Documenti di Baseline (RTB e PB):} \textit{Norme di Progetto}, \textit{Analisi dei Requisiti}, \textit{Piano di Progetto}, \textit{Piano di Qualifica}, \textit{Glossario}, \textit{Specifica Tecnica} e \textit{Manuale Utente};
+    \item \textbf{Documenti di Studio Tecnologico:} approfondimenti tecnici dedicati ai macro-argomenti del capitolato C9 pubblicati nell'apposita sezione del sito web. La redazione dei documenti di studio tecnologico è stata preventivamente pianificata prima della definizione del piano di sviluppo per il PoC: tale scelta, concordata in sede di allineamento interno, consente al gruppo di acquisire una visione organica e approfondita delle tecnologie di riferimento, garantendo l'elaborazione di preventivi, pianificazioni e impegni realistici e rigorosi da condividere con l'azienda proponente.
+\end{itemize}
+
+\subsubsection{Flusso di stesura, verifica e pubblicazione}
+In conformità al workflow \term{Gitflow} adottato dal gruppo (formalizzato nella riunione del \texttt{2026/11/06} e aggiornato il \texttt{2026/11/19}), la redazione e l'approvazione di qualsiasi documento seguono una procedura rigorosa:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Apertura della Issue:} viene creata una \textit{issue} atomica sulla repository \texttt{docs}, collegata alla relativa \term{Milestone} (\term{RTB} o \term{PB}), inserita nella \term{Kanban Board} e assegnata al redattore responsabile dell'attività.
+    \item \textbf{Sviluppo su branch dedicato:} il redattore crea un branch dedicato a partire da \texttt{main} (secondo le convenzioni di nomenclatura definite nella Gestione della Configurazione), redige il sorgente `.tex`, compila il relativo PDF in \texttt{out/} e aggiorna il \textit{Registro delle modifiche}.
+    \item \textbf{Pull Request e Verifica indipendente:} al termine della stesura, viene aperta una \term{Pull Request} (\term{PR}) verso il branch \texttt{main}. Un membro del team con ruolo di \textbf{Verificatore} (diverso dall'autore, o il \textit{Verificatore sostitutivo} in caso di indisponibilità temporanea del titolare) esamina il contenuto, la forma ortografica/grammaticale, il rispetto dei template e la compilazione del PDF. In caso di esito negativo vengono richieste modifiche; in caso positivo il Verificatore approva la PR e aggiorna la propria colonna nel Registro delle modifiche.
+    \item \textbf{Approvazione e Merge:} il \textbf{Responsabile} di periodo (o il \textit{Responsabile sostitutivo} per garantire continuità e rapidità nelle approvazioni) effettua l'approvazione finale e il \term{merge} nel branch \texttt{main}, chiudendo la relativa issue.
+    \item \textbf{Pubblicazione automatica sul sito web:} ogni push o merge sul branch \texttt{main} (oltre a un'esecuzione pianificata giornaliera alle 05:00 UTC) attiva automaticamente la pipeline \term{CI/CD} tramite \textbf{GitHub Actions} (\texttt{pages.yml}). Un apposito script Python ispeziona l'albero dei file PDF in \texttt{out/}, rigenera da zero i file statici nella cartella \texttt{site/} (\texttt{html/}, \texttt{css/}, \texttt{js/}) e aggiorna il sito web della documentazione (\url{https://0x06tudio.github.io/docs/html/index.html}).
+\end{enumerate}
+
+\subsubsection{Nomenclatura dei file}
+Per garantire un ordinamento cronologico automatico e un riconoscimento immediato della tipologia di documento, il gruppo adotta le seguenti convenzioni di nomenclatura (valide sia per i sorgenti in \texttt{src/} sia per i PDF in \texttt{out/}):
+\begin{itemize}[noitemsep]
+    \item \textbf{Verbali Interni:} \texttt{vi\_AAAA\_MM\_GG.<ext>} (es. \texttt{vi\_2026\_11\_19.pdf});
+    \item \textbf{Verbali Esterni:} \texttt{ve\_AAAA\_MM\_GG.<ext>} (es. \texttt{ve\_2026\_11\_13.pdf});
+    \item \textbf{Diari di Bordo:} \texttt{DiarioDiBordo<N>\_ZeroSixStudio.<ext>}, dove \texttt{<N>} rappresenta il numero progressivo dell'incontro (es. \texttt{DiarioDiBordo5\_ZeroSixStudio.pdf});
+    \item \textbf{Altri documenti (Baseline, Candidatura, Studi Tecnologici):} nomenclatura descrittiva in formato \texttt{snake\_case} minuscolo senza spazi né caratteri speciali (es. \texttt{norme\_di\_progetto.pdf}, \texttt{analisi\_dei\_requisiti.pdf}, \texttt{tracciabilita\_semantica.pdf}).
+\end{itemize}
+All'interno del testo dei documenti, tutte le date devono essere espresse nel formato standard \texttt{AAAA/MM/GG}.
+
+\subsubsection{Manutenzione della documentazione}
+La manutenzione della documentazione è un'attività continua che viene attivata ogni qualvolta emergano modifiche ai requisiti, evoluzioni architetturali, aggiornamenti del \textit{Way of Working} o segnalazioni di errori da parte dei verificatori, dei docenti o dell'azienda proponente.
+
+Il flusso operativo di manutenzione ricalca integralmente la procedura di stesura descritta nella sezione precedente: apertura di una \textit{issue} di tracciamento, creazione di un branch dedicato, aggiornamento del sorgente `.tex` e del corrispondente PDF in \texttt{out/}, incremento del numero di versione nel Registro delle modifiche, verifica indipendente tramite Pull Request e successivo merge in \texttt{main} con rigenerazione automatica del sito web.
+
+% [DA VERIFICARE/COMPLETARE: Inserire eventuale sezione "Documentazione del codice" (es. 3.1.7) 
+% non appena definirete lo standard di commenti/docstring per TypeScript (plugin OpenCode) e Python/Go/Rust (sidecar CLI)]
+
+\end{document}
