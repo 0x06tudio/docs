@@ -275,7 +275,7 @@ def voci_diari():
 def voci_tecnologie_esplorative():
     voci = []
     for f in sorted(
-        raccogli("RTB/tecnologie_esplorative"),
+        raccogli("RTB/documenti_interni/tecnologie_esplorative"),
         key=lambda elemento: titolo_da_nome(elemento.stem).casefold(),
     ):
         voci.append(voce(link_risorsa(f), titolo_da_nome(f.stem)))
