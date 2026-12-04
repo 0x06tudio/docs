@@ -373,12 +373,6 @@ def pagina_documenti(logo_tag: str, favicon_tag: str = "") -> int:
 
     sezioni = [
         sezione(
-            "candidatura",
-            "Candidatura",
-            "Documenti consegnati per la candidatura al capitolato.",
-            [(None, candidatura_voci)],
-        ),
-        sezione(
             "verbali",
             "Verbali",
             "Dal più recente.",
@@ -398,6 +392,12 @@ def pagina_documenti(logo_tag: str, favicon_tag: str = "") -> int:
             "Studio di tecnologie",
             "Documenti di studio sulle tecnologie esplorative.",
             [(None, voci_tecnologie_esplorative())],
+        ),
+        sezione(
+            "candidatura",
+            "Candidatura al Capitolato C9",
+            "Documenti consegnati per la candidatura al capitolato.",
+            [(None, candidatura_voci)],
         ),
     ]
     sezioni = [s for s in sezioni if s]
