@@ -25,6 +25,12 @@ relativi PDF pubblicati in `out/`.
 ├── src/
 │   ├── candidatura/       # Sorgenti LaTeX dei documenti di candidatura
 │   ├── diari_di_bordo/    # Presentazioni dei diari di bordo
+│   ├── RTB/
+│   │   ├── documenti_esterni/       # Sorgenti LaTeX dei documenti esterni RTB
+│   │   └── documenti_interni/
+│   │       ├── norme_di_progetto.tex
+│   │       └── tecnologie_esplorative/ # Studi sulle tecnologie esplorative
+│   ├── data/              # Dati usati dal sito, come glossario e ore
 │   ├── media/             # Loghi e immagini usati nei documenti e nel sito
 │   └── verbali/
 │       ├── esterni/       # Verbali degli incontri con soggetti esterni
@@ -32,6 +38,11 @@ relativi PDF pubblicati in `out/`.
 └── out/
     ├── candidatura/       # PDF dei documenti di candidatura
     ├── diari_di_bordo/    # PDF dei diari di bordo
+    ├── RTB/
+    │   ├── documenti_esterni/       # PDF dei documenti esterni RTB
+    │   └── documenti_interni/
+    │       ├── norme_di_progetto.pdf
+    │       └── tecnologie_esplorative/ # PDF degli studi sulle tecnologie
     └── verbali/
         ├── esterni/       # PDF dei verbali esterni
         └── interni/       # PDF dei verbali interni
@@ -68,6 +79,9 @@ nuovi verbali fare riferimento ai sorgenti più recenti della stessa categoria.
 
 - I documenti di candidatura usano nomi descrittivi in `snake_case`, ad
   esempio `lettera_presentazione.tex`.
+- I documenti RTB sono separati in `documenti_esterni/` e
+  `documenti_interni/`; gli studi esplorativi si trovano nella sottocartella
+  `documenti_interni/tecnologie_esplorative/`.
 - Le presentazioni seguono il nome `DiarioDiBordo<N>_ZeroSixStudio.pptx`,
   sostituendo `<N>` con il numero progressivo.
 
@@ -87,8 +101,17 @@ site/
 └── js/                  # Ricerca dei documenti, glossario e interazioni
 ```
 
-La pagina Documenti elenca i PDF di `out/candidatura/`, `out/verbali/` e
-`out/diari_di_bordo/`. I collegamenti ai file puntano alle risorse della
+La pagina Documenti organizza le sezioni nell'ordine seguente:
+
+1. Verbali;
+2. Diari di bordo;
+3. Studio di tecnologie;
+4. Candidatura al Capitolato C9.
+
+La sezione Verbali raccoglie i PDF esterni e interni da `out/verbali/`, i Diari
+di bordo da `out/diari_di_bordo/`, gli studi sulle tecnologie da
+`out/RTB/documenti_interni/tecnologie_esplorative/` e i documenti di candidatura
+da `out/candidatura/`. I collegamenti ai file puntano alle risorse della
 repository su GitHub. La navigazione tra pagine è condivisa e ogni pagina usa
 gli stili comuni (`style.css`) più eventuali fogli e script specifici.
 
