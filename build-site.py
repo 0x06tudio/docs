@@ -522,6 +522,30 @@ def formatta_ore(ore: Decimal) -> str:
     return format(ore.normalize(), "f").replace(".", ",")
 
 
+def data_rendicontazione_valida(valore: object) -> bool:
+    if isinstance(valore, date):
+        return True
+    if not isinstance(valore, str):
+        return False
+
+    intervallo = re.fullmatch(
+        r"\s*(\d{1,2})/(\d{1,2})\s*-\s*(\d{1,2})/(\d{1,2})\s*",
+        valore,
+    )
+    if intervallo is None:
+        return False
+
+    try:
+        for giorno, mese in (
+            (intervallo.group(1), intervallo.group(2)),
+            (intervallo.group(3), intervallo.group(4)),
+        ):
+            date(2000, int(mese), int(giorno))
+    except ValueError:
+        return False
+    return True
+
+
 def carica_ore_rendicontate() -> tuple[Decimal, dict[str, Decimal], dict[str, Decimal]]:
     workbook = load_workbook(RENDICONTAZIONE_FILE, data_only=True, read_only=True)
     try:
@@ -553,10 +577,11 @@ def carica_ore_rendicontate() -> tuple[Decimal, dict[str, Decimal], dict[str, De
                     f"Riga {riga_numero} di {RENDICONTAZIONE_FILE}: "
                     "completare Data, Membro, Ruolo e Ore."
                 )
-            if not isinstance(data, date):
+            if not data_rendicontazione_valida(data):
                 raise ValueError(
                     f"Riga {riga_numero} di {RENDICONTAZIONE_FILE}: "
-                    "Data deve essere una data valida."
+                    "Data deve essere una data valida o un intervallo nel formato "
+                    "GG/MM - GG/MM."
                 )
             if not isinstance(membro, str) or not isinstance(ruolo, str):
                 raise ValueError(
