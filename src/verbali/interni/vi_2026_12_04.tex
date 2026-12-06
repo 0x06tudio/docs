@@ -1,0 +1,135 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+
+% Margini
+\geometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- Verbale di Riunione}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{#1}}}
+\newcommand{\issueSpecCheck}[1]{\href{https://github.com/0x06tudio/SpecCheck/issues/#1}{\textit{#1}}}
+\newcommand{\linksott}[2]{\href{#1}{\uline{#2}}}
+
+
+\begin{minipage}{0.6\textwidth}
+    \vspace{-2cm}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \raggedleft
+    \vspace{0pt}
+    \includegraphics[width=6cm]{../../media/logo.png}
+    \vspace{1cm}
+    \small
+    \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{center}
+    {\LARGE \textbf{Verbale Riunione}}
+\end{center}
+
+\vspace{0.5cm}
+
+
+\begin{tabularx}{\textwidth}{l X}
+    \textbf{Versione:} & 0.1.0 \\
+    \textbf{Stato:} & In verifica \\
+    \textbf{Data:} & 2026/12/04 \\
+    \textbf{Uso:} & Interno \\
+    \textbf{Partecipanti (Presenti):} & Nicolò Beltrame, Pietro Brocadello, Catalin Chirilov, Davide Colabove, Andrea Maggio \\
+    \textbf{Destinatari:} & 0x06tudio \\
+    \textbf{Modalità / Luogo:} & Online / Discord \\
+    \textbf{Ora inizio:} & 15:30 \\
+    \textbf{Ora fine:} & 18:00 \\
+    \textbf{Durata totale:} & 2 ore e 30 minuti \\
+\end{tabularx}
+\section*{Ordine del giorno}
+\begin{enumerate}
+    \item Modifiche al \textit{toy project} per la realizzazione di SpecCheck\vspace{-0.2cm}
+    \item Riorganizzazione della repository docs\vspace{-0.2cm}
+    \item Organizzazione della repository SpecCheck per accogliere i lavori sul PoC\vspace{-0.2cm}
+    \item Allineamento sulla stesura dei documenti per RTB\vspace{-0.2cm}
+    \item Varie ed eventuali
+\end{enumerate}
+\vspace{-0.5cm}
+
+\section*{Registro delle modifiche}
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Verificatore} & \textbf{Autore} \\ \hline
+    0.1.0 & 2026/12/05 & Stesura del documento  & / & Andrea Maggio \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+
+\section{Resoconto della discussione}
+
+\subsection{Modifiche al \textit{toy project}}
+Come risulta nel \linksott{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/interni/vi\_2026\_11\_26.pdf}{vi\_2026\_11\_26} il dataset scelto su cui testare il progetto SpecCheck è \textit{eAnci}. I suoi casi d'uso risultano tuttavia inadeguati per lo scopo richiesto, dato che sono scritti in \texttt{.txt} e con minimo formalismo. Per tale ragione, in seguito a un confronto con il referente aziendale Gregorio Piccoli, il gruppo si è impegnato a effettuare un parsing di tali casi d'uso e trasformarli in formato \texttt{Mermaid}.
+
+Il parsing da \texttt{.txt} a \texttt{.mmd} è stato effettuato con degli script preparati prima della riunione da Davide Colabove. Tali script hanno fallito ad effettuare il parsing di alcuni casi d'uso che presentavano refusi e/o errori di battitura: si sono occupati del loro parsing manualmente Andrea Maggio, Catalin Chirilov, Pietro Broccadello e Nicolò Beltrame.
+
+\subsection{Riorganizzazione della repository docs}
+A seguito dell'inizio della stesura dei documenti \textit{Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica e Norme di Progetto} e effettuando il merge dei loro branch per le loro prime versioni, la struttura delle sottocartelle risultava dispersiva. Per questa ragione Pietro Broccadello durante la riunione si è occupato di riorganizzare la struttura delle directory e aggiornare i file che costruiscono il sito web.
+
+\subsection{Organizzazione della repository SpecCheck}
+Con il toy project pronto, Davide Colabove si è occupato di creare la struttura della repository SpecCheck, in cui la cartella \textit{prototype} ospiterà il PoC. Come primi commit sono stati inseriti gli script usati per il parsing da \texttt{.txt} a \texttt{.mmd} e il dataset pronto.
+
+\subsection{Allineamento sulla stesura dei documenti per RTB}
+Il gruppo ha discusso l'andamento della stesura dei documenti \textit{Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica e Norme di Progetto}. In particolare, Catalin Chirilov ha sollevato dubbi nella stesura dell'Analisi dei Requisiti, per cui Andrea Maggio si è offerto di aiutare.
+
+\subsection{Varie ed eventuali}
+Il gruppo ha deciso di revisionare la decisione \texttt{D 8.2} definita in \linksott{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/interni/vi\_2026\_11\_19.pdf}{vi\_2026\_11\_19.pdf}. Questa cita \textit{"È stato inoltre stabilito che entrambe le figure sostitutive verranno individuate attingendo dai
+ruoli già pianificati per lo sprint successivo"}: tale scelta risultava ragionevole per garantire prevedibilità e consapevolezza delle responsabilità di ciascun componente del gruppo in ogni momento, tuttavia si è rivelata lievemente inefficace. Pertanto, i ruoli di \textit{Responsabile sostitutivo} e \textit{Verificatore sostitutivo} sono ora ruoli estremamente flessibili: in caso di \textbf{necessità urgenti}, qualunque membro del gruppo{\renewcommand{\thefootnote}{*} \footnote{coerentemente con la necessità: una modifica non può essere verificata o approvata da chi l'ha effettuata}} immediatamente disponibile può effettuare verifica o approvazione.
+
+\newpage
+
+
+\section{Riepilogo delle decisioni e degli impegni (To-Do)}
+
+\begin{tabularx}{\textwidth}{|c|X|X|}
+    \hline
+    \textbf{ID Decisione} & \textbf{Descrizione} & \textbf{Motivazione} \\ \hline
+    D 10.1 & Conversione dei casi d'uso del dataset \textit{eAnci} da formato \texttt{.txt} a formato \texttt{.mmd} (Mermaid) & I casi d'uso originali risultavano troppo informali e inadeguati per essere testati efficacemente con SpecCheck \\ \hline
+    D 10.2 & Revisione della decisione \textit{D 8.2}: i ruoli di \textit{Responsabile sostitutivo} e \textit{Verificatore sostitutivo} diventano flessibili per le urgenze & Il vincolo precedente basato unicamente sullo sprint successivo si è rivelato poco efficiente nella gestione operativa \\ \hline
+    D 10.3 & Riorganizzazione repository docs & Sottocartelle dispersive in seguito ai merge di vari branch per i documenti necessari all'RTB \\ \hline
+\end{tabularx}
+
+\vspace{2cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|c|X|X|c|X|}
+    \hline
+    \textbf{Task ID} & \textbf{Descrizione} & \textbf{Assegnato a} & \textbf{Scadenza} & \textbf{Issue} \\ \hline
+    TD 10.1 & Supporto nella stesura e revisione delle parti critiche dell'\textit{Analisi dei Requisiti} & Andrea Maggio, Catalin Chirilov & 2026/12/18 & \issue{76} \\ \hline
+    TD 10.2 & Terminare l'organizzazione della repository SpecCheck con i README delle sottocartelle & Pietro Brocadello & 2026/12/08 & \issueSpecCheck{2} \\ \hline
+    TD 10.3 & Redigere Diario di Bordo 7 & Catalin Chirilov & 2026/12/07 & \issue{96} \\ \hline
+    TD 10.4 & Redigere verbale della riunione & Andrea Maggio & 2026/12/07 & \issue{95} \\ \hline
+    TD 10.5 & Continuare la stesura dei documenti: Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto & Rispettivamente:\newline Catalin Chirilov,\newline Pietro Broccadello,\newline Davide Colabove,\newline Andrea Maggio & 2026/12/18 & Rispettivamente: \issue{76}, \issue{74}, \issue{77}, \issue{75} \\ \hline
+\end{tabularx}
+
+\end{document}
