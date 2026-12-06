@@ -25,7 +25,6 @@
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 
-
 % Colonne centrate per tabelle
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
@@ -87,13 +86,13 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.1.0 \\ \hline
+        \textbf{Versione} & 0.2.0 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
-        \textbf{Redattori} &  Catalin Chirilov \\ \hline
-        \textbf{Verificatori} & Nicolò Beltrame \\ \hline
+        \textbf{Redattori} & Catalin Chirilov \\ \hline
+        \textbf{Verificatori} & Nicolò Beltrame, Alberto Cavalletto \\ \hline
     \end{tabularx}
     \vfill
 \end{titlepage}
@@ -106,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.2.0 & 2026/12/06 & Catalin Chirilov & Alberto Cavalletto & Aggiunta dei casi d'uso (UC-02 -- UC-15) per l'Area 1: Acquisizione e validazione delle specifiche \\ \hline
     0.1.0 & 2026/11/24 & Team 0x06tudio & Nicolò Beltrame & Prima stesura dell'Analisi dei Requisiti: impianto generale, introduzione e attori \\ \hline
 \end{longtable}
 
@@ -162,7 +162,7 @@ Nel dominio applicativo di \textbf{SpecCheck} assumono inoltre rilievo le seguen
 \begin{itemize}
     \item \textbf{\glossario{Skill}}: documento scritto in linguaggio naturale (tipicamente in formato Markdown) che fornisce all'LLM procedure, regole e \glossario{Best practice}; viene interpretato in modo non deterministico e caricato nel contesto solo quando il modello lo ritiene necessario;
     \item \textbf{\glossario{Tool}}: funzione deterministica esposta all'LLM tramite uno schema strutturato (es. \glossario{JSON Schema}), sempre presente nel contesto del prompt affinché l'agente conosca le azioni invocabili e i relativi parametri;
-    \item \textbf{Comando}: \glossario{Skill} attivata esplicitamente dall'utente tramite sintassi dedicata (es. \texttt{/opsx-nome}) per vincolare l'agente a seguire uno specifico flusso operativo di pianificazione o esecuzione.
+    \item \textbf{\glossario{Comando}}: \glossario{Skill} attivata esplicitamente dall'utente tramite sintassi dedicata (es. \texttt{/opsx-nome}) per vincolare l'agente a seguire uno specifico flusso operativo di pianificazione o esecuzione.
 \end{itemize}
 
 \subsection{Riferimenti}
@@ -220,7 +220,8 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \item \textbf{Area 5 -- Dashboard e configurazione}: visualizzazione dello stato di avanzamento e della copertura sulla dashboard, selezione dei modelli LLM (locali o remoti).
 \end{enumerate}
 
-% Template di esempio per la prima scheda UC (da compilare con i dettagli del Capitolato C9)
+\subsection{Area 1 -- Acquisizione e validazione delle specifiche}
+
 \begin{schedauc}{UC-01}{Caricamento specifica dei Casi d'Uso in formato Markdown}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo nella directory del progetto target.
@@ -235,6 +236,260 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
         \item \textbf{4a. File non trovato o formato non valido}: il sistema interrompe l'acquisizione e restituisce un messaggio diagnostico che segnala l'errore di lettura o sintassi.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-02}{Inizializzazione dell'ambiente di specifica nel progetto}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore si trova nella directory radice di un repository software in cui è installato \textbf{SpecCheck}.
+    \item \textbf{Postcondizioni}: Il sistema ha creato la struttura locale di configurazione, l'archivio della \glossario{Rappresentazione intermedia} e i riferimenti operativi nel file \glossario{AGENTS.md}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia l'inizializzazione delle specifiche per il progetto corrente.
+        \item Il sistema verifica l'assenza di una configurazione precedente già attiva nella directory.
+        \item Il sistema genera la cartella di lavoro dedicata, inizializza lo stato vuoto delle specifiche e registra le direttive di dominio per l'agente.
+        \item Il sistema conferma l'avvenuta inizializzazione e indica le directory predefinite per i file di specifica.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Ambiente già inizializzato}: il sistema rileva una configurazione esistente e chiede conferma prima di sovrascriverla o annulla l'operazione preservando i dati presenti.
+        \item \textbf{3a. Permessi di scrittura insufficienti}: il sistema interrompe la procedura e segnala l'impossibilità di creare i file di configurazione.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-03}{Acquisizione batch di una directory di specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di specifica è stato inizializzato (\uc{UC-02}) e esiste una directory contenente uno o più file di specifica.
+    \item \textbf{Postcondizioni}: Tutti i file validi presenti nella directory sono stati acquisiti, normalizzati e integrati nella \glossario{Rappresentazione intermedia} del progetto.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore specifica il percorso di una directory contenente i documenti dei casi d'uso.
+        \item Il sistema scansiona ricorsivamente la directory individuando i file con estensione supportata.
+        \item Per ciascun file individuato, il sistema esegue l'acquisizione e la normalizzazione in base al formato rilevato.
+        \item Il sistema presenta un riepilogo complessivo dei file importati con successo e degli eventuali file scartati.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Directory vuota o priva di formati supportati}: il sistema notifica che non è stato trovato alcun file elaborabile e lascia invariato lo stato.
+        \item \textbf{3a. Errori parziali su singoli file}: il sistema registra il dettaglio dell'errore per i file non validi e prosegue con l'acquisizione dei restanti documenti.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-04}{Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file (autonomo o blocco integrato in Markdown) contenente un diagramma dei casi d'uso in sintassi \glossario{Mermaid}.
+    \item \textbf{Postcondizioni}: Gli attori, i casi d'uso, i confini di sistema e le relazioni estratti dal diagramma Mermaid sono registrati nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore fornisce al sistema il percorso del file contenente il diagramma Mermaid.
+        \item Il sistema isola i blocchi di definizione Mermaid e ne verifica la correttezza sintattica.
+        \item Il sistema estrae nodi attore, nodi caso d'uso e archi di relazione (associazione, inclusione, estensione, generalizzazione).
+        \item Il sistema avvia la conversione nella rappresentazione intermedia (\uc{UC-08}) e notifica il numero di elementi acquisiti.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Errore di sintassi Mermaid}: il sistema segnala la riga e il costrutto non riconosciuto interrompendo l'importazione del diagramma.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-05}{Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un sorgente testuale \glossario{PlantUML} (es. \texttt{.puml} o blocco incapsulato in Markdown) conforme alla sintassi UML dei casi d'uso.
+    \item \textbf{Postcondizioni}: Gli attori, i casi d'uso e le relazioni UML descritti nel sorgente PlantUML sono estratti e salvati nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore indica al sistema il file sorgente PlantUML da acquisire.
+        \item Il sistema individua i delimitatori di diagramma e analizza le dichiarazioni di attori, casi d'uso, package e relazioni.
+        \item Il sistema risolve eventuali alias dichiarati nel sorgente PlantUML associandoli ai rispettivi identificativi.
+        \item Il sistema normalizza gli elementi nella rappresentazione intermedia (\uc{UC-08}) e conferma l'esito allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Delimitatori mancanti o sintassi invalida}: il sistema restituisce un errore sintattico indicando il punto del sorgente non interpretabile.
+        \item \textbf{3a. Riferimento ad alias non dichiarato}: il sistema segnala l'identificativo orfano e blocca la generazione del modello incompleto.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-06}{Importazione modello UML in formato XMI}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file di interscambio \glossario{XMI} valido esportato da uno strumento di modellazione UML esterno.
+    \item \textbf{Postcondizioni}: Gli elementi UML rilevanti del modello XMI sono estratti e convertiti nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore seleziona il file \texttt{.xmi} da importare nel progetto.
+        \item Il sistema verifica la buona formazione XML e la presenza dei namespace UML compatibili.
+        \item Il sistema estrae gli elementi di tipo attore, caso d'uso e le relative relazioni di associazione, inclusione, estensione e generalizzazione.
+        \item Il sistema converte i dati estratti nella rappresentazione intermedia (\uc{UC-08}) e visualizza il riepilogo dell'importazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. File XML malformato o versione XMI non supportata}: il sistema interrompe il parsing e informa lo Sviluppatore sull'incompatibilità del formato.
+        \item \textbf{3a. Assenza di diagrammi dei casi d'uso nel modello}: il sistema segnala che il file XMI non contiene elementi di tipo caso d'uso.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-07}{Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI (dotato di capacità \glossario{Vision Language Model}).
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un'immagine \texttt{.png} raffigurante un diagramma dei casi d'uso ed è configurato un modello multimodale attivo.
+    \item \textbf{Postcondizioni}: Il diagramma immagine è stato analizzato, trasformato in una bozza strutturata e salvato nella \glossario{Rappresentazione intermedia} previa validazione.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore fornisce al sistema il percorso dell'immagine \texttt{.png} del diagramma dei casi d'uso.
+        \item Il sistema verifica l'integrità del file immagine e ne codifica il contenuto per l'invio al modello multimodale.
+        \item Il sistema invoca il modello \glossario{Vision Language Model} con un prompt vincolato affinché identifichi attori, etichette dei casi d'uso e direzione delle relazioni.
+        \item Il sistema riceve l'estrazione strutturata, la converte nella rappresentazione intermedia (\uc{UC-08}) e segnala allo Sviluppatore la natura sperimentale dell'acquisizione affinché ne verifichi l'accuratezza.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Immagine corrotta o non leggibile}: il sistema annulla l'operazione e restituisce un errore di decodifica del file.
+        \item \textbf{3a. Modello configurato privo di supporto visione}: il sistema informa lo Sviluppatore che il provider corrente non supporta l'analisi di immagini e suggerisce l'uso di un formato testuale.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-08}{Conversione e normalizzazione nella Rappresentazione intermedia JSON}
+    \item \textbf{Attore principale}: Sviluppatore (tramite invocazione diretta o inclusa dai casi d'uso di acquisizione).
+    \item \textbf{Precondizioni}: I dati grezzi di attori, casi d'uso e relazioni sono stati estratti da una sorgente supportata (\uc{UC-01}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06} o \uc{UC-07}).
+    \item \textbf{Postcondizioni}: È generato o aggiornato il documento JSON conforme alla \glossario{Rappresentazione intermedia} indipendente dal formato sorgente.
+    \item \textbf{Inclusioni}: \uc{UC-09} (Validazione strutturale tramite JSON Schema).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il componente deterministico di normalizzazione riceve gli elementi estratti dal parser della sorgente.
+        \item Il sistema uniforma gli identificativi dei casi d'uso, normalizza i nomi degli attori e codifica in modo standardizzato le relazioni (\texttt{include}, \texttt{extend}, \texttt{generalization}, \texttt{association}).
+        \item Il sistema associa a ciascun elemento i metadati di provenienza (file sorgente e posizione).
+        \item Il sistema avvia la validazione strutturale tramite schema (\uc{UC-09}) e persiste il file JSON normalizzato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Conflitto di identificativi tra sorgenti diverse}: il sistema rileva la collisione di ID e segnala il conflitto prima di sovrascrivere gli elementi esistenti.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-09}{Validazione strutturale tramite JSON Schema}
+    \item \textbf{Attore principale}: Sviluppatore (tramite flusso automatico di normalizzazione o controllo esplicito).
+    \item \textbf{Precondizioni}: È disponibile un'istanza JSON della \glossario{Rappresentazione intermedia} da verificare.
+    \item \textbf{Postcondizioni}: Il documento JSON è certificato come strutturalmente valido rispetto al \glossario{JSON Schema} di \textbf{SpecCheck}, oppure viene prodotto un report puntuale delle violazioni.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il sistema carica il \glossario{JSON Schema} ufficiale che definisce la struttura della rappresentazione intermedia.
+        \item Il validatore deterministico verifica la presenza dei campi obbligatori, la correttezza dei tipi di dato e il rispetto dei pattern degli identificativi.
+        \item Il sistema verifica l'integrità referenziale interna (ogni relazione punta ad attori e casi d'uso effettivamente dichiarati).
+        \item Il sistema restituisce l'esito positivo della validazione strutturale.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Violazione dello schema}: il sistema blocca il salvataggio della rappresentazione invalida ed elenca i percorsi JSON e i vincoli non rispettati.
+        \item \textbf{3a. Riferimento pendente in una relazione}: il sistema segnala l'identificativo inesistente referenziato dalla relazione.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-10}{Verifica di completezza e coerenza semantica delle specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: La \glossario{Rappresentazione intermedia} ha superato la validazione strutturale (\uc{UC-09}).
+    \item \textbf{Postcondizioni}: Il sistema ha prodotto un rapporto diagnostico che evidenzia eventuali lacune descrittive o anomalie logiche nei casi d'uso acquisiti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia il controllo di qualità e coerenza sulle specifiche acquisite.
+        \item Il sistema verifica che ogni caso d'uso sia collegato ad almeno un attore (direttamente o tramite generalizzazione/inclusione) e disponga di descrizione, precondizioni, postcondizioni e flusso principale.
+        \item Il sistema controlla l'assenza di cicli nelle relazioni di inclusione o generalizzazione e individua eventuali attori isolati.
+        \item Il sistema presenta il resoconto dei controlli distinguendo tra errori bloccanti e avvisi di incompletezza.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Rilevamento di dipendenza ciclica}: il sistema evidenzia la catena circolare di casi d'uso coinvolti e marca la specifica come non coerente.
+        \item \textbf{2a. Campi descrittivi mancanti in specifiche puramente grafiche}: il sistema segnala i casi d'uso privi di scenario testuale, suggerendone l'integrazione prima della generazione del codice.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-11}{Sanitizzazione delle specifiche contro Prompt Injection}
+    \item \textbf{Attore principale}: Sviluppatore (attivato automaticamente durante l'acquisizione delle specifiche).
+    \item \textbf{Precondizioni}: Il sistema ha letto il contenuto testuale di un file di specifica esterno prima di esporlo al contesto dell'\glossario{LLM}.
+    \item \textbf{Postcondizioni}: Il testo delle specifiche è stato ispezionato, ripulito o marcato in sicurezza per prevenire attacchi di \glossario{Prompt injection}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il componente deterministico di sicurezza analizza i campi testuali estratti dalle specifiche (titoli, descrizioni, scenari, note).
+        \item Il sistema ricerca pattern sospetti riconducibili a istruzioni imperative rivolte all'agente, tentativi di override del ruolo o delimitatori di sistema non autorizzati.
+        \item Il sistema neutralizza o isola i frammenti anomali mantenendo intatto il contenuto funzionale della specifica.
+        \item Il sistema registra l'esito del controllo di sicurezza prima di rendere disponibili i dati ai \glossario{Tool} dell'agente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Rilevamento di potenziale Prompt Injection}: il sistema segnala un avviso di sicurezza allo Sviluppatore indicando il file e la sezione contenenti il testo sospetto, richiedendo conferma esplicita prima di proseguire.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-12}{Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Il progetto dispone già di una \glossario{Rappresentazione intermedia} salvata con i relativi metadati di integrità dei file sorgente.
+    \item \textbf{Postcondizioni}: Solo i file effettivamente modificati o aggiunti sono stati rielaborati, garantendo l'\glossario{Idempotenza} sui file invariati e preservando i collegamenti esistenti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore riesegue l'acquisizione delle specifiche dopo aver aggiornato uno o più documenti del progetto.
+        \item Il sistema calcola il \glossario{Checksum} (es. \texttt{SHA-256}) di ciascun file sorgente e lo confronta con il valore memorizzato nell'ultima acquisizione.
+        \item Il sistema salta la rielaborazione dei file con checksum invariato e analizza esclusivamente i file nuovi o modificati.
+        \item Il sistema aggiorna in modo incrementale la rappresentazione intermedia segnalando i casi d'uso aggiunti, modificati o rimossi rispetto alla versione precedente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessuna modifica rilevata}: il sistema comunica che tutte le specifiche sono già allineate e termina senza alterare lo stato.
+        \item \textbf{4a. Rimozione di un caso d'uso precedentemente tracciato}: il sistema avvisa lo Sviluppatore che la rimozione invaliderà gli eventuali collegamenti di tracciabilità associati e chiede conferma.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-13}{Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: L'acquisizione da immagine (\uc{UC-07}) o la verifica di coerenza (\uc{UC-10}) ha rilevato elementi ambigui, relazioni non chiare o dettagli mancanti.
+    \item \textbf{Postcondizioni}: Le ambiguità sono state risolte tramite le risposte dello Sviluppatore e la \glossario{Rappresentazione intermedia} è stata aggiornata e rivalidata.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il sistema elenca i punti ambigui o incompleti rilevati (es. direzione incerta di un arco o scenario alternativo mancante).
+        \item Il sistema formula domande mirate allo Sviluppatore per chiarire ciascun punto critico.
+        \item Lo Sviluppatore fornisce le integrazioni o conferma l'interpretazione proposta.
+        \item Il sistema aggiorna la rappresentazione intermedia con le decisioni confermate e riesegue la validazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Rinvio della risoluzione}: lo Sviluppatore sceglie di posticipare il chiarimento; il sistema mantiene contrassegnati i casi d'uso interessati come da revisionare.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-14}{Consultazione e ispezione delle specifiche acquisite}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Nel progetto è presente almeno una specifica acquisita nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato la struttura normalizzata degli attori, dei casi d'uso, delle relazioni e dello stato di validazione.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la visualizzazione delle specifiche attualmente caricate nel progetto.
+        \item Il sistema legge la rappresentazione intermedia mediante il componente deterministico \glossario{Sidecar}.
+        \item Il sistema mostra l'elenco degli attori, i casi d'uso con i rispettivi identificativi, le relazioni tra essi e l'eventuale presenza di avvisi di validazione.
+        \item Lo Sviluppatore può filtrare o selezionare un singolo caso d'uso per ispezionarne il dettaglio completo.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Nessuna specifica ancora acquisita}: il sistema informa che l'archivio delle specifiche è vuoto e invita ad eseguire l'acquisizione (\uc{UC-01} -- \uc{UC-07}).
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-15}{Esportazione della Rappresentazione intermedia validata}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Nel progetto esiste una \glossario{Rappresentazione intermedia} valida (\uc{UC-09}).
+    \item \textbf{Postcondizioni}: Il file JSON consolidato della rappresentazione intermedia è stato esportato nel percorso indicato dallo Sviluppatore.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'esportazione della rappresentazione intermedia specificando il percorso di destinazione.
+        \item Il sistema verifica che lo stato corrente delle specifiche abbia superato la validazione strutturale.
+        \item Il sistema serializza la rappresentazione intermedia in formato JSON formattato e la salva su disco.
+        \item Il sistema conferma il completamento dell'esportazione riportando il percorso del file generato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Specifiche non ancora validate}: il sistema avvisa che sono presenti errori di validazione non risolti e chiede conferma prima di esportare una bozza non validata.
+        \item \textbf{3a. Percorso di destinazione non scrivibile}: il sistema interrompe il salvataggio e notifica l'errore di accesso al file system.
     \end{itemize}
 \end{schedauc}
 
