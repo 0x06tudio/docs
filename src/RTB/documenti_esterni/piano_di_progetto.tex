@@ -21,9 +21,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Piano di Progetto}
 \newcommand{\DocSubtitle}{Capitolato C9 -- SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.1.1}
-\newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/11/22}
+\newcommand{\DocVersion}{0.1.2}
+\newcommand{\DocStatus}{Verificato}
+\newcommand{\DocDate}{2026/12/07}
 \newcommand{\DocUsage}{Esterno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio \\ Zucchetti S.p.A. \\ Prof. Tullio Vardanega \\ Prof. Riccardo Cardin}
 % ==============================================================================
@@ -33,11 +33,11 @@
 \newcommand{\term}[1]{\textit{#1}$_G$} % Per eventuali termini da inserire nel Glossario
 
 % Link ai verbali pubblicati nel repository (formato: verbale interno/esterno, AAAA, MM, GG)
-\newcommand{\vint}[3]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/interni/vi_#1_#2_#3.pdf}{Verbale interno del #3/#2/#1}}
-\newcommand{\vest}[3]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/esterni/ve_#1_#2_#3.pdf}{Verbale esterno del #3/#2/#1}}
+\newcommand{\vint}[3]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/interni/vi_#1_#2_#3.pdf}{Verbale interno del #1/#2/#3}}
+\newcommand{\vest}[3]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/verbali/esterni/ve_#1_#2_#3.pdf}{Verbale esterno del #1/#2/#3}}
 
 % Link agli studi tecnologici pubblicati nel repository
-\newcommand{\studio}[2]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/tecnologie_esplorative/#1}{#2}}
+\newcommand{\studio}[2]{\href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/tecnologie_esplorative/#1}{#2}}
 
 % Evidenzia i valori da verificare/sostituire prima dell'approvazione
 \newcommand{\tbd}[1]{\colorbox{yellow!60}{#1}}
@@ -140,6 +140,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.1.2 & 2026/12/07 & Ultimata Sezione 4.2.2 fino a 4.2.2.9 e modificata Sezione 4.2.3 & Pietro Brocadello & Andrea Maggio \\ \hline
     0.1.1 & 2026/11/22 & Completamento Sezione 4.2.2 e aggiunta Sezione 4.2.3 & Pietro Brocadello & Davide Colabove \\ \hline
     0.1.0 & 2026/11/22 & Stesura iniziale del documento (Sezioni 1, 2, 3, 4.1, 4.2.1 e inizio 4.2.2) & Pietro Brocadello & Nicolò Beltrame\\ \hline
 \end{tabularx}
@@ -172,9 +173,9 @@ Ogni parola presente nel Glossario viene segnata come segue: termine.
     \item \term{Capitolato} C9 -- SpecCheck -- Zucchetti S.p.A.: \\
     \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf} \\
     Ultima consultazione: \tbd{22 novembre 2026};
-    \item Norme di Progetto (versione \tbd{X.Y.Z}): \\
-    \tbd{inserire il link al PDF nel repository}\\
-    Ultima consultazione: \tbd{AAAA/MM/GG}.
+    \item Norme di Progetto (versione ): \\
+    \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/norme_di_progetto.pdf} \\
+    Ultima consultazione: \tbd{12 dicembre 2026}.
 \end{itemize}
 
 \subsubsection{Riferimenti informativi}
@@ -186,14 +187,14 @@ Ogni parola presente nel Glossario viene segnata come segue: termine.
     \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/candidatura/studio_di_fattibilita.pdf} \\
     Ultima consultazione: 22 novembre 2026;
     \item Tecnologie esplorative (cartella di approfondimenti tecnologici): \\
-    \url{https://github.com/0x06tudio/docs/tree/main/out/RTB/tecnologie_esplorative} \\
+    \url{https://github.com/0x06tudio/docs/tree/main/out/RTB/documenti_interni/tecnologie_esplorative} \\
     Ultima consultazione: 22 novembre 2026. In particolare:
     \begin{itemize}[noitemsep]
         \item Modulo 1 -- \studio{studio_tecnologico_harness_e_opencode.pdf}{Sistemi di Harness e Gestione del Contesto AI}, versione 0.1.0;
-        \item Modulo 2 -- \studio{Benchmark_SpecCheck.pdf}{Benchmark per Agenti Software e Metodologie Spec-Driven}, versione 0.1.0;
+        \item Modulo 2 -- \studio{benchmark_SpecCheck.pdf}{Benchmark per Agenti Software e Metodologie Spec-Driven}, versione 0.1.0;
         \item Modulo 3 -- \studio{ingestion_parsing.pdf}{Ingestion e Parsing di Diagrammi Architetturali}, versione 0.1.0;
         \item Modulo 4 -- \studio{tracciabilita_semantica.pdf}{Tracciabilità Semantica: Casi d'Uso vs Specifiche}, versione 0.1.0;
-        \item Modulo 5 -- \studio{Studio_Tecnologico_Modulo5_AI_Code_Analysis.pdf}{Comprensione Comportamentale del Codice (AI Code Analysis)}, versione 0.1.0;
+        \item Modulo 5 -- \studio{studio_tecnologico_modulo5_AI_code_analysis.pdf}{Comprensione Comportamentale del Codice (AI Code Analysis)}, versione 0.1.0;
         \item Modulo 6 -- \studio{architettura_integrazione_tooling_dashboarding.pdf}{Architettura di Integrazione, Tooling e Dashboarding}, versione 0.1.0;
     \end{itemize}
     \item Glossario: \\
@@ -357,7 +358,7 @@ Ogni rischio possiede una frequenza probabile di avvenimento e un impatto, espre
 \section{Pianificazione nel lungo termine}
 
 \subsection{Introduzione}
-Come definito nel \href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/candidatura/preventivo_costi_e_impegni_orari.pdf}{Preventivo dei costi e degli impegni orari}, il gruppo si impegna a concludere il progetto entro il 24/03/2027, con un costo complessivo massimo di 11.540\,\texteuro{} per un monte ore totale di 552 ore (circa 92 ore a componente).
+Come definito nel \href{https://raw.githubusercontent.com/0x06tudio/docs/main/out/candidatura/preventivo_costi_e_impegni_orari.pdf}{Preventivo dei costi e degli impegni orari}, il gruppo si impegna a concludere il progetto entro il 2027/03/24, con un costo complessivo massimo di 11.540\,\texteuro{} per un monte ore totale di 552 ore (circa 92 ore a componente).
 
 Il preventivo iniziale, già definito nel documento menzionato precedentemente, è il seguente:
 
@@ -377,7 +378,7 @@ Il preventivo iniziale, già definito nel documento menzionato precedentemente, 
 \caption{Ore per ciascun ruolo e calcolo dei costi totali}
 \end{table}
 
-La data di consegna prevista per la RTB è il 18/12/2026.
+La data di consegna prevista per la RTB è il 2026/12/18.
 
 \subsection{Attività previste per la RTB}
 Le attività previste per la RTB (Requirements and Technology Baseline) sono riassunte nella seguente tabella:
@@ -437,9 +438,9 @@ Seguiranno ora le descrizioni dei vari periodi di lavoro, nelle quali verranno e
 \centering
 \begin{tabular}{|l|l|}
     \hline
-    Inizio & 09/11/2026 \\ \hline
-    Fine prevista & 22/11/2026 \\ \hline
-    Fine reale & 22/11/2026 \\ \hline
+    Inizio & 2026/11/09 \\ \hline
+    Fine prevista & 2026/11/22 \\ \hline
+    Fine reale & 2026/11/22 \\ \hline
     Giorni di ritardo & 0 \\ \hline
 \end{tabular}
 \end{table}
@@ -562,21 +563,25 @@ Al termine dello sprint sono state completate tutte le attività inserite tra qu
 \centering
 \begin{tabular}{|l|l|}
     \hline
-    Inizio & 23/11/2026 \\ \hline
-    Fine prevista & 06/12/2026 \\ \hline
-    Fine reale & -- \\ \hline
-    Giorni di ritardo & -- \\ \hline
+    Inizio & 2026/11/23 \\ \hline
+    Fine prevista & 2026/12/06 \\ \hline
+    Fine reale & 2026/12/06 \\ \hline
+    Giorni di ritardo & 0 \\ \hline
 \end{tabular}
 \end{table}
 
-Le attività da svolgere, definite nel \vint{2026}{11}{13} e nel \vest{2026}{11}{13}, sono:
+Le attività da svolgere, definite nel \vint{2026}{11}{13}, nel
+\vest{2026}{11}{13} e aggiornate nel \vint{2026}{12}{04}, sono:
 \begin{itemize}[noitemsep]
     \item Inizio stesura Piano di Progetto;
     \item Continuazione stesura Norme di Progetto;
     \item Inizio individuazione Casi d'Uso e Requisiti;
-    \item Stesura degli studi tecnologici dei Moduli 1--6: \studio{studio_tecnologico_harness_e_opencode.pdf}{Harness e Gestione del Contesto}, \studio{Benchmark_SpecCheck.pdf}{Benchmark e Metodologie Spec-Driven}, \studio{ingestion_parsing.pdf}{Ingestion e Parsing}, \studio{tracciabilita_semantica.pdf}{Tracciabilità Semantica}, \studio{Studio_Tecnologico_Modulo5_AI_Code_Analysis.pdf}{AI Code Analysis}, \studio{architettura_integrazione_tooling_dashboarding.pdf}{Integrazione, Tooling e Dashboarding};
+    \item Stesura degli studi tecnologici dei Moduli 1--6: \studio{studio_tecnologico_harness_e_opencode.pdf}{Harness e Gestione del Contesto}, \studio{benchmark_SpecCheck.pdf}{Benchmark e Metodologie Spec-Driven}, \studio{ingestion_parsing.pdf}{Ingestion e Parsing}, \studio{tracciabilita_semantica.pdf}{Tracciabilità Semantica}, \studio{studio_tecnologico_modulo5_AI_code_analysis.pdf}{AI Code Analysis}, \studio{architettura_integrazione_tooling_dashboarding.pdf}{Integrazione, Tooling e Dashboarding};
     \item Aggiornamento Glossario;
-    \item Stesura diari di bordo 5 e 6.
+    \item Stesura diari di bordo 5 e 6;
+    \item Conversione dei casi d'uso eANCI da \texttt{.txt} a Mermaid (\texttt{.mmd}) per arricchire il formalismo del toy project.
+    \item Creazione della repository SpecCheck e predisposizione di \texttt{prototype/} per il PoC, includendo gli script di parsing e il dataset.
+    \item Riorganizzazione delle cartelle della repository docs e aggiornamento dei file per la generazione del sito.
 \end{itemize}
 
 \paragraph{Rischi attesi}
@@ -611,5 +616,165 @@ Si prospetta l'utilizzo delle seguenti risorse:
 Il totale preventivato per lo sprint è \textbf{875\,\texteuro}.
 
 \textit{Assegnazione dei ruoli dello sprint 2.}
+
+\paragraph{Consuntivo}
+Le ore effettivamente utilizzate da ciascun componente per ruolo sono riportate
+nella tabella; il simbolo -- indica che non sono state svolte ore per quel ruolo.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+    \hline
+    & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
+    D. Colabove & -- & \dneg{2} {3} & -- & \dpos{3} {3} & -- & -- \\ \hline
+    C. Chirilov & -- & -- & 8 & -- & -- & -- \\ \hline
+    A. Maggio & -- & -- & -- & -- & -- & \dneg{1} {7} \\ \hline
+    P. Brocadello & -- & -- & -- & 8 & -- & -- \\ \hline
+    A. Cavalletto & -- & -- & -- & -- & \dneg{1} {6} & -- \\ \hline
+    N. Beltrame & 5 & -- & -- & -- & -- & -- \\ \hline
+\end{tabular}
+\caption{Sprint 2: Consuntivo}
+\end{table}
+
+Il totale consuntivato per lo sprint è \textbf{840\,\texteuro{} (40 ore)},
+rispetto alle 41 ore preventivate.
+
+Lo scostamento di un'ora e la diversa distribuzione delle attività rispetto al
+preventivo sono dovuti al fatto che una parte consistente del lavoro è stata
+dedicata al toy project. Di conseguenza, è stato dedicato meno tempo del previsto
+alla progettazione del PoC.
+
+\paragraph{Aggiornamento delle risorse rimanenti}
+La tabella aggiorna le risorse residue dopo il consuntivo dello sprint 2,
+partendo dai valori rimanenti al termine dello sprint 1.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \textbf{Ruolo} & \textbf{Costo} & \textbf{Ore} & \textbf{Costo effettivo} & \textbf{Ore rimanenti} & \textbf{Budget rimanente} \\ \hline
+    \term{Responsabile} & 30 \texteuro/h & 5 & 150 & 37 \rdec{5} & 1110 \rdec{150} \\ \hline
+    \term{Amministratore} & 20 \texteuro/h & 3 & 60 & 39 \rdec{3} & 780 \rdec{60} \\ \hline
+    \term{Analista} & 25 \texteuro/h & 8 & 200 & 87 \rdec{8} & 2175 \rdec{200} \\ \hline
+    \term{Progettista} & 25 \texteuro/h & 7 & 175 & 118 \rdec{7} & 2950 \rdec{175} \\ \hline
+    \term{Verificatore} & 15 \texteuro/h & 6 & 90 & 77 \rdec{6} & 1155 \rdec{90} \\ \hline
+    \term{Programmatore} & 15 \texteuro/h & 11 & 165 & 125 \rdec{11} & 1875 \rdec{165} \\ \hline
+    \textbf{Totale} & -- & 40 & 840 & 483 \rdec{40} & 10045 \rdec{840} \\ \hline
+\end{tabular}}
+\caption{Sprint 2: Aggiornamento risorse}
+\end{table}
+
+\paragraph{Rischi incontrati}
+Il rischio RE1 si è manifestato durante la conversione dei casi d'uso eANCI:
+alcuni file non sono stati gestiti correttamente dagli script a causa di refusi
+e hanno richiesto correzioni manuali. Si è inoltre manifestato il rischio RE2
+legato alla stima e distribuzione del lavoro: una parte consistente delle ore è
+stata dedicata al toy project, riducendo il tempo disponibile per la
+progettazione del PoC.
+
+\paragraph{Efficacia delle strategie di gestione di mitigazione dei rischi}
+La correzione manuale dei casi non convertiti ha permesso di proseguire la
+preparazione del dataset, pur evidenziando la necessità di verificare gli
+output degli script. Il monitoraggio del consuntivo ha reso visibile lo
+scostamento tra le attività previste e quelle effettivamente svolte: il totale
+è stato di 40 ore rispetto alle 41 preventivate, ma la distribuzione del lavoro
+ha lasciato indietro parte della progettazione del PoC.
+
+\paragraph{Migliorie da attuare per le attività future}
+Nei prossimi sprint sarà utile riservare tempo esplicito alla progettazione del
+PoC, verificare gli output della conversione automatica e prevedere margine per
+le correzioni manuali dei casi d'uso.
+
+\paragraph{Retrospettiva}
+Lo sprint ha permesso di convertire i casi d'uso eANCI in Mermaid, avviare la
+repository SpecCheck e riorganizzare la repository della documentazione. Le
+correzioni manuali necessarie e il tempo dedicato al toy project hanno
+evidenziato la necessità di bilanciare meglio la preparazione del dataset con
+la progettazione del PoC.
+
+% ------------------------------------------------------------------------------
+\subsubsection{Sprint 3}
+
+\paragraph{Informazioni generali e attività da svolgere}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+    \hline
+    Inizio & 2026/12/07 \\ \hline
+    Fine prevista & 2026/12/21 \\ \hline
+    Fine reale & \tbd{AAAA/MM/GG} \\ \hline
+    Giorni di ritardo & \tbd{--} \\ \hline
+\end{tabular}
+\end{table}
+
+Le attività da svolgere, definite nel verbale interno del 2026/12/07, sono:
+\begin{itemize}[noitemsep]
+    \item \tbd{Da definire}
+\end{itemize}
+
+\paragraph{Rischi attesi}
+\begin{itemize}[noitemsep]
+    \item \tbd{Da definire}
+\end{itemize}
+
+\paragraph{Preventivo}
+Inserire le ore previste per ciascun componente e ruolo:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+    \hline
+    & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
+    D. Colabove & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    C. Chirilov & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    A. Maggio & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    P. Brocadello & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    A. Cavalletto & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    N. Beltrame & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+\end{tabular}
+\caption{Sprint 3: Preventivo}
+\end{table}
+
+Il totale preventivato per lo sprint è \textbf{\tbd{--}}.
+
+\paragraph{Consuntivo}
+Da compilare al termine dello sprint, inserendo le ore effettivamente svolte:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+    \hline
+    & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
+    D. Colabove & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    C. Chirilov & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    A. Maggio & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    P. Brocadello & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    A. Cavalletto & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    N. Beltrame & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+\end{tabular}
+\caption{Sprint 3: Consuntivo}
+\end{table}
+
+Il totale consuntivato per lo sprint è \textbf{\tbd{--}}.
+
+\paragraph{Aggiornamento delle risorse rimanenti}
+\tbd{Da compilare al termine dello sprint.}
+
+\paragraph{Rischi incontrati}
+\tbd{Da compilare al termine dello sprint.}
+
+\paragraph{Efficacia delle strategie di gestione di mitigazione dei rischi}
+\tbd{Da compilare al termine dello sprint.}
+
+\paragraph{Migliorie da attuare per le attività future}
+\tbd{Da compilare al termine dello sprint.}
+
+\paragraph{Retrospettiva}
+\tbd{Da compilare al termine dello sprint.}
 
 \end{document}
