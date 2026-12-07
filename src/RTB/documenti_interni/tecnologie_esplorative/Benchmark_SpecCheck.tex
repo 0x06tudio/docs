@@ -20,9 +20,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Studio Tecnologico: Benchmark per Agenti Software e Metodologie Spec-Driven}
 \newcommand{\DocSubtitle}{Approfondimento Tecnologico Modulo 2 -- Capitolato C9 (SpecCheck)}
-\newcommand{\DocVersion}{0.1.0}
-\newcommand{\DocStatus}{Approvato} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/11/15}
+\newcommand{\DocVersion}{0.1.1}
+\newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
+\newcommand{\DocDate}{2026/12/07}
 \newcommand{\DocUsage}{Interno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -106,6 +106,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.1.1 & 2026/12/07 & Aggiunta sezione: Istanziazione del Golden Dataset su eANCI & Davide Colabove & / \\ \hline
     0.1.0 & 2026/11/15 & Stesura dello studio tecnologico su benchmark per agenti software & Catalin Chirilov & Davide Colabove \\ \hline
 \end{tabularx}
 
@@ -279,6 +280,11 @@ Poiché i benchmark pubblici come \textit{SWE-Bench} misurano la capacità di sc
     \item \textbf{Metriche quantitative di valutazione:} per ciascuna esecuzione vengono misurate \textit{Precision} (percentuale di discrepanze segnalate che corrispondono a difetti reali, riducendo i falsi allarmi per lo sviluppatore), \textit{Recall} (percentuale di discrepanze reali effettivamente individuate), \textit{F1-Score}, tempo di esecuzione e consumo di token.
     \item \textbf{Confronto multi-modello e regressione automatica:} ogni versione delle \textit{skill} verrà eseguita sul medesimo \textit{Golden Dataset} confrontando almeno un modello frontier (entro il budget aziendale) con i modelli locali \textbf{Gemma 4 26B} e \textbf{Qwen 3.8 27B}. La suite costituirà la base per i test automatici di regressione richiesti a partire dall'MVP.
 \end{enumerate}
+
+\subsection{Istanziazione del Golden Dataset su eANCI}
+In attuazione della metodologia definita nella sezione precedente, il gruppo ha selezionato e adattato il progetto \textbf{eANCI} (raccolta COEST). La scelta rispetto ad altri dataset accademici è motivata dalla disponibilità nativa di 139 casi d'uso in lingua italiana, 55 classi Java (\texttt{EA140}--\texttt{EA194}) e 567 link verificati verso il codice su 39 casi d'uso (partizionati in 12 \texttt{dev} e 27 \texttt{test}, \texttt{seed = 42}).
+
+Mediante la pipeline deterministica sviluppata nel prototipo, i casi d'uso sono stati convertiti da RTF a rappresentazione strutturata (\texttt{L2}) con diagrammi \term{Mermaid}, schede Markdown e modelli XMI 2.1. Sul sottoinsieme \texttt{dev} è stato quindi predisposto il \textit{Golden Dataset} di specifica in Markdown (\texttt{dev\_requirements\_clean.md} e \texttt{dev\_requirements\_anomalies.md}) con iniezione controllata delle quattro classi di anomalia previste (\texttt{COVERED}, \texttt{PARTIAL}, \texttt{CONTRADICTION}, \texttt{MISSING}) più due requisiti \texttt{GOLD\_PLATING} non tracciati, affiancato dalla baseline iniziale di retrieval BM25 (\texttt{Hit@5 = 0,8974}, \texttt{MRR = 0,7128}).
 
 % ------------------------------------------------------------------------------
 
