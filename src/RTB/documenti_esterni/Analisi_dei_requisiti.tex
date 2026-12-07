@@ -86,12 +86,12 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.2.0 \\ \hline
+        \textbf{Versione} & 0.2.1 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
-        \textbf{Redattori} & Catalin Chirilov \\ \hline
+        \textbf{Redattori} & Catalin Chirilov, Andrea Maggio \\ \hline
         \textbf{Verificatori} & Nicolò Beltrame, Alberto Cavalletto \\ \hline
     \end{tabularx}
     \vfill
@@ -105,8 +105,9 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.2.1 & 2026/12/07 & Andrea Maggio & / & Eliminati riferimenti alla generazione di codice di cui SpechCheck non si occupa; aggiornati riferimenti informativi \\ \hline
     0.2.0 & 2026/12/06 & Catalin Chirilov & Alberto Cavalletto & Aggiunta dei casi d'uso (UC-02 -- UC-15) per l'Area 1: Acquisizione e validazione delle specifiche \\ \hline
-    0.1.0 & 2026/11/24 & Team 0x06tudio & Nicolò Beltrame & Prima stesura dell'Analisi dei Requisiti: impianto generale, introduzione e attori \\ \hline
+    0.1.0 & 2026/11/24 & Catalin Chirilov & Nicolò Beltrame & Prima stesura dell'Analisi dei Requisiti: impianto generale, introduzione e attori \\ \hline
 \end{longtable}
 
 \newpage
@@ -136,15 +137,15 @@ Ogni \glossario{Requisito} è classificato secondo tre livelli di priorità:
 \subsection{Prospettiva del prodotto}
 \textbf{SpecCheck} si inserisce nel contesto dell'\glossario{Agentic Coding} assistito da \glossario{LLM} (\textit{Large Language Model}), con l'obiettivo di superare i limiti di informalità, ambiguità e scarsa riproducibilità tipici del \glossario{Vibe Coding}, in cui lo sviluppo è guidato esclusivamente da istruzioni libere in linguaggio naturale.
 
-Il sistema opera come estensione integrata in un ambiente di \glossario{Harness} per agenti da riga di comando (\glossario{Agente CLI}), con riferimento principale a \textbf{\glossario{OpenCode}} e compatibilità con strumenti analoghi quali \textit{Claude Code}. \textbf{SpecCheck} sostituisce il prompt destrutturato con l'acquisizione di specifiche dei casi d'uso, orchestra in modo deterministico il flusso di pianificazione e generazione del codice attraverso una \glossario{Toolchain} dedicata (composta da \glossario{Plugin}, \glossario{Sidecar}, \glossario{Skill}, \glossario{Tool} e comandi strutturati) e verifica infine la conformità del prodotto realizzato rispetto ai casi d'uso dichiarati.
+Il sistema opera come estensione integrata in un ambiente di \glossario{Harness} per agenti da riga di comando (\glossario{Agente CLI}), con riferimento principale a \textbf{\glossario{OpenCode}} e compatibilità con strumenti analoghi quali \textit{Claude Code}. \textbf{SpecCheck} acquisisce specifiche dei casi d'uso e attraverso una \glossario{Toolchain} dedicata (composta da \glossario{Plugin}, \glossario{Sidecar}, \glossario{Skill}, \glossario{Tool} e comandi strutturati) verifica infine la conformità del prodotto realizzato rispetto ai casi d'uso dichiarati.
 
 \subsection{Funzioni del prodotto}
 In accordo con il Capitolato C9 e con quanto emerso negli incontri con il referente aziendale di Zucchetti S.p.A., \textbf{SpecCheck} dovrà fornire le seguenti macro-funzionalità:
 \begin{itemize}
     \item \textbf{Acquisizione e normalizzazione delle specifiche}: lettura di descrizioni dei casi d'uso in formato testuale (con preferenza per Markdown, oltre a sintassi strutturate come \glossario{Mermaid}, \glossario{PlantUML} e \glossario{XMI}) e supporto sperimentale all'analisi di diagrammi in formato immagine (\texttt{.png}, eventualmente tramite \glossario{Vision Language Model}), convertendo gli ingressi in una \glossario{Rappresentazione intermedia} comune;
     \item \textbf{Mappatura e tracciamento deterministico}: associazione strutturata e persistente tra gli identificativi dei casi d'uso e i relativi requisiti per monitorare lo stato di avanzamento del progetto;
-    \item \textbf{Orchestrazione del flusso Spec-Driven}: coordinamento deterministico delle invocazioni all'LLM tramite comandi dedicati (ispirati al flusso \textit{OpenSpec}, ad esempio \texttt{/\allowbreak opsx-propose}) che impongono la produzione di artefatti di pianificazione prima della scrittura o modifica del codice;
-    \item \textbf{Verifica di conformità}: valutazione della rispondenza tra il software prodotto e i casi d'uso specificati, condotta tramite verifica informale data la natura testuale delle descrizioni dei casi d'uso;
+    \item \textbf{Orchestrazione e supporto ai comandi di specifica}: coordinamento delle invocazioni all'agente tramite comandi dedicati per la gestione e la consultazione delle specifiche e del tracciamento;
+    \item \textbf{Verifica di conformità}: valutazione della rispondenza tra il software prodotto e i casi d'uso specificati, condotta tramite verifica informale e riscontro puntuale dei requisiti;
     \item \textbf{Visualizzazione su dashboard}: esposizione dello stato di avanzamento, del tracciamento e degli esiti delle verifiche tramite una \glossario{Dashboard} (in formato \glossario{TUI} o web) alimentata tramite un componente \glossario{Bridge}.
 \end{itemize}
 
@@ -183,7 +184,7 @@ Nel dominio applicativo di \textbf{SpecCheck} assumono inoltre rilievo le seguen
     \item \textbf{\glossario{Glossario}} (Gruppo 0x06tudio, versione corrente);
     \item \textbf{Dispense del corso di Ingegneria del Software -- Analisi dei Requisiti (T05)}, Prof. Tullio Vardanega, Università degli Studi di Padova;
     \item \textbf{Standard ISO/IEC/IEEE 29148:2018} (\textit{Systems and software engineering -- Life cycle processes -- Requirements engineering});
-    \item \textbf{Documentazione tecnica OpenCode e OpenSpec} (riferimenti forniti dal committente durante gli incontri esterni).
+    \item \textbf{Toy Project di validazione}: dataset \textit{eAnci} (proveniente da CoEST \url{http://sarec.nd.edu/coest/datasets.html})
 \end{itemize}
 
 \newpage
@@ -215,7 +216,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
 \begin{enumerate}
     \item \textbf{Area 1 -- Acquisizione e validazione delle specifiche}: inizializzazione del progetto, caricamento di specifiche in formato testuale (Markdown e sintassi di diagrammi supportate) e caricamento sperimentale di diagrammi in formato PNG;
     \item \textbf{Area 2 -- Mappatura e tracciamento deterministico}: estrazione degli identificativi dei casi d'uso, associazione con i requisiti e persistenza dello stato;
-    \item \textbf{Area 3 -- Orchestrazione del flusso Spec-Driven}: invocazione dei comandi strutturati, generazione della documentazione di pianificazione pre-codice ed esecuzione controllata tramite tool e skill;
+    \item \textbf{Area 3 -- Orchestrazione e gestione dei flussi di specifica}: invocazione dei comandi strutturati per l'interazione con l'agente e la gestione guidata delle specifiche;
     \item \textbf{Area 4 -- Verifica di conformità}: avvio del controllo informale tra codice prodotto e casi d'uso, consultazione dei rilievi e gestione delle non conformità;
     \item \textbf{Area 5 -- Dashboard e configurazione}: visualizzazione dello stato di avanzamento e della copertura sulla dashboard, selezione dei modelli LLM (locali o remoti).
 \end{enumerate}
