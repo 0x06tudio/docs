@@ -50,9 +50,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Norme di Progetto}
 \newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.2.0}
-\newcommand{\DocStatus}{Approvato} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/12/02} % Ultima modifica
+\newcommand{\DocVersion}{0.2.1}
+\newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
+\newcommand{\DocDate}{2026/12/07} % Ultima modifica
 \newcommand{\DocUsage}{Interno}
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -126,6 +126,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.2.1 & 2026/12/07 & Aggiunti Standard di Formalizzazione dei Casi d'Uso, Livelli di formalismo e Schema Intermedio & Davide Colabove & / \\ \hline
     0.2.0 & 2026/12/01 & Continuazione stesura introduzione, redazione sezione documentazione & Andrea Maggio & Pietro Brocadello \\ \hline
     0.1.0 & 2026/11/25 & Creazione e prima stesura del documento. Redazione sezione introduzione & Andrea Maggio & Pietro Brocadello \\ \hline
 \end{tabularx}
@@ -298,7 +299,35 @@ La manutenzione della documentazione è un'attività continua che viene attivata
 
 Il flusso operativo di manutenzione ricalca integralmente la procedura di stesura descritta nella sezione precedente: apertura di una \textit{issue} di tracciamento, creazione di un branch dedicato, aggiornamento del sorgente `.tex` e del corrispondente PDF in \texttt{out/}, incremento del numero di versione nel Registro delle modifiche, verifica indipendente tramite Pull Request e successivo merge in \texttt{main} con rigenerazione automatica del sito web.
 
-% [DA VERIFICARE/COMPLETARE: Inserire eventuale sezione "Documentazione del codice" (es. 3.1.7) 
-% non appena definirete lo standard di commenti/docstring per TypeScript (plugin OpenCode) e Python/Go/Rust (sidecar CLI)]
+\subsection{Standard di Formalizzazione dei Casi d'Uso e Dati del Toy Project}
+In conformità con le raccomandazioni emerse negli studi tecnologici preliminari e con le indicazioni del referente di Zucchetti S.p.A., il gruppo formalizza una rappresentazione intermedia unica per i \term{Casi d'uso} e le convenzioni sintattiche dei relativi diagrammi, adottate sul toy project \textbf{eANCI} e vincolanti per il \term{Proof of Concept}.
+
+\subsubsection{Livelli di formalismo e Schema Intermedio}
+Ogni caso d'uso normalizzato è rappresentato in formato JSON (\texttt{uc.schema.json}, bozza JSON Schema 2020-12) e classificato secondo tre livelli crescenti di formalismo:
+\begin{itemize}[noitemsep]
+    \item \textbf{L0 (Testo grezzo):} sorgente originale non strutturato o estratto da formati binari/RTF senza segmentazione garantita;
+    \item \textbf{L1 (Struttura normalizzata):} testo segmentato nelle sezioni canoniche (\textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} con passi atomici numerati ed etichettati per soggetto \texttt{SISTEMA} o \texttt{ACT-*}, \textit{Flussi alternativi}, \textit{Postcondizioni}, \textit{Requisiti di qualità} con tipologia di controllo inferita, \textit{Relazioni});
+    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record \texttt{L1} corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). La regola semantica di validazione vieta l'esistenza di record \texttt{L2} privi di diagramma associato.
+\end{itemize}
+
+\subsubsection{Convenzioni di scrittura dei diagrammi Mermaid e XMI}
+Per eliminare l'ambiguità nell'ingestione automatica dei diagrammi dei casi d'uso in \term{Mermaid} e \term{XMI}, ogni artefatto generato o annotato per il progetto rispetta le seguenti regole:
+\begin{itemize}[noitemsep]
+    \item \textbf{Orientamento e confini di sistema:} dichiarazione \texttt{flowchart LR} con un blocco \texttt{subgraph SYS["<NomeSistema>"]} contenente il caso d'uso principale e gli eventuali casi inclusi o estesi;
+    \item \textbf{Identificativi e nodi:} gli attori usano prefisso \texttt{ACT\_<SLUG>} con forma stadium \texttt{([ACT-...])}; i casi d'uso usano identificativo \texttt{UC\_<CODICE>\_<NNN>} e nodo arrotondato \texttt{(UC-...|Nome)};
+    \item \textbf{Archi tipizzati:} associazione attore--caso d'uso con freccia continua \texttt{-->}; relazioni tra casi d'uso con freccia tratteggiata ed etichetta esplicita \texttt{-.->|include|} o \texttt{-.->|extend|};
+    \item \textbf{Esportazione XMI:} conformità a UML 2.1 / XMI 2.1 con \texttt{uml:Actor}, \texttt{uml:Component} per il sistema, \texttt{uml:UseCase}, elementi figli \texttt{uml:Include} / \texttt{uml:Extend} e \texttt{uml:Association} bidirezionali.
+\end{itemize}
+
+\subsubsection{Gestione delle correzioni manuali e riproducibilità del dataset}
+Qualsiasi anomalia di estrazione dovuta a difetti del documento sorgente (es. colonne RTF fuori sequenza) non deve mai essere corretta modificando a mano i file derivati (\texttt{uc.jsonl}, \texttt{req.jsonl}). Le correzioni vanno isolate in file JSON dedicati nella directory \texttt{overrides/} mantenendo fedelmente la formulazione originale del testo sorgente, tracciate automaticamente nel campo \texttt{notes} e rigenerate integralmente tramite l'esecuzione end-to-end della pipeline e dei relativi controlli di integrità.
+
+\subsection{Norme di Sviluppo e Verifica per il Prototipo Python (PoC)}
+Per il codice Python sviluppato nella cartella \texttt{prototype/} (e base per il \term{sidecar} del PoC), il gruppo adotta le seguenti regole operative:
+\begin{itemize}[noitemsep]
+    \item \textbf{Ambiente isolato:} esecuzione vincolata al virtual environment dedicato (\texttt{.venv-prototype} nella root di lavoro) con dipendenze fissate nel file \texttt{requirements.txt};
+    \item \textbf{Documentazione del codice:} ogni modulo, funzione pubblica e classe espone una \textit{docstring} sintetica in italiano conforme a PEP 257 e annotazioni di tipo esplicite (\texttt{from \_\_future\_\_ import annotations});
+    \item \textbf{Verifica automatizzata:} ogni modifica al parser o al generatore di artefatti richiede l'aggiornamento e il superamento integrale della suite di regressione (\texttt{pytest}) e dello script deterministico di controllo baseline (\texttt{scripts/check.py}).
+\end{itemize}
 
 \end{document}
