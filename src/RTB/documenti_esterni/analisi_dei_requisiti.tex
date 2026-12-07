@@ -1,0 +1,497 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage[italian]{babel}
+    \usepackage{lmodern}
+\else
+    \usepackage{fontspec}
+    \usepackage[italian, bidi=basic, provide=*]{babel}
+    \babelprovide[import, onchar=ids fonts]{english}
+    \babelfont{rm}{Noto Sans}
+\fi
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Colonne centrate per tabelle
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Palette coerente con l'identità visiva di 0x06tudio
+\definecolor{primaryColor}{HTML}{1B365D}
+\definecolor{accentColor}{HTML}{2B6CB0}
+\definecolor{mutedText}{HTML}{4A5568}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryColor,
+    urlcolor=accentColor,
+    pdftitle={Analisi dei Requisiti - SpecCheck},
+    pdfauthor={0x06tudio}
+}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{mutedText}{0x06tudio -- Analisi dei Requisiti (SpecCheck)}}
+\rhead{\small\textcolor{mutedText}{A.A. 2026/2027}}
+\cfoot{\small Pagina \thepage}
+
+% Macro redazionali di gruppo
+\newcommand{\glossario}[1]{\textit{#1}\textsubscript{G}}
+\newcommand{\uc}[1]{\textbf{#1}}
+\newcommand{\req}[1]{\texttt{#1}}
+
+% Ambiente standard per le schede dei Casi d'Uso
+\newenvironment{schedauc}[2]{%
+    \subsubsection{#1: #2}%
+    \begin{itemize}[leftmargin=1.5em, itemsep=0.3em]%
+}{%
+    \end{itemize}%
+    \vspace{0.6em}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\includegraphics[width=0.28\textwidth]{../../media/logo.png}\\[0.8cm]}
+    {\Large \textbf{0x06tudio} --- ZEROSIX STUDIO \par}
+    {\small \href{mailto:0x06tudio@gmail.com}{\texttt{0x06tudio@gmail.com}} \par}
+    \vspace{0.5cm}
+    {\large Università degli Studi di Padova -- Laurea in Informatica \par}
+    {\normalsize Corso di Ingegneria del Software -- Anno Accademico 2026/2027 \par}
+    \vspace{1.8cm}
+    {\Huge \textbf{\textcolor{primaryColor}{Analisi dei Requisiti}} \par}
+    \vspace{0.4cm}
+    {\Large Capitolato C9: \textit{SpecCheck} \par}
+    \vspace{1.8cm}
+
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{0.92\textwidth}{|c|C|}
+        \hline
+        \textbf{Versione} & 0.2.1 \\ \hline
+        \textbf{Stato} & In Verifica \\ \hline
+        \textbf{Uso} & Esterno \\ \hline
+        \textbf{Committente} & Zucchetti S.p.A. \\ \hline
+        \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
+        \textbf{Redattori} & Catalin Chirilov, Andrea Maggio \\ \hline
+        \textbf{Verificatori} & Nicolò Beltrame, Alberto Cavalletto, Pietro Brocadello \\ \hline
+    \end{tabularx}
+    \vfill
+\end{titlepage}
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE
+% ==============================================================================
+\section*{Registro delle modifiche}
+\begin{longtable}{|P{1.3cm}|P{2.2cm}|P{3.0cm}|P{2.6cm}|P{4.5cm}|}
+    \hline
+    \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
+    \endhead
+    0.2.1 & 2026/12/07 & Andrea Maggio & Pietro Brocadello & Eliminati riferimenti alla generazione di codice di cui SpechCheck non si occupa; aggiornati riferimenti informativi \\ \hline
+    0.2.0 & 2026/12/06 & Catalin Chirilov & Alberto Cavalletto & Aggiunta dei casi d'uso (UC-02 -- UC-15) per l'Area 1: Acquisizione e validazione delle specifiche \\ \hline
+    0.1.0 & 2026/11/24 & Catalin Chirilov & Nicolò Beltrame & Prima stesura dell'Analisi dei Requisiti: impianto generale, introduzione e attori \\ \hline
+\end{longtable}
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+% ==============================================================================
+% CAPITOLO 1: INTRODUZIONE
+% ==============================================================================
+\section{Introduzione}
+
+\subsection{Scopo del documento}
+Il presente documento di \glossario{AdR} (\textit{Analisi dei Requisiti}) definisce in modo strutturato, non ambiguo e verificabile i requisiti funzionali, di qualità e di vincolo del prodotto software \textbf{SpecCheck}, relativo al \glossario{Capitolato} d'appalto C9 proposto da \textbf{Zucchetti S.p.A.} nell'ambito del corso di \glossario{Ingegneria del software}.
+
+Il documento individua gli \glossario{Stakeholder}, descrive gli attori e i \glossario{Casi d'uso} del sistema e stabilisce la matrice di \glossario{Tracciabilità} tra i casi d'uso e i requisiti da essi derivati. Esso costituisce il riferimento contrattuale per la revisione RTB (\textit{Requirements and Technology Baseline}) e la base per la successiva progettazione architetturale nella \glossario{Specifica Tecnica} e la validazione verso l'\glossario{MVP} e la PB (\textit{Product Baseline}).
+
+Ogni \glossario{Requisito} è classificato secondo tre livelli di priorità:
+\begin{itemize}
+    \item \textbf{Obbligatorio (\texttt{OB})}: indispensabile per soddisfare gli obiettivi essenziali del capitolato e gli accordi formalizzati con il \glossario{Committente};
+    \item \textbf{Desiderabile (\texttt{DE})}: non strettamente necessario per il funzionamento minimo, ma rilevante per completezza funzionale e usabilità;
+    \item \textbf{Opzionale (\texttt{OP})}: estensione aggiuntiva realizzabile compatibilmente con i tempi e le risorse di progetto.
+\end{itemize}
+
+\subsection{Prospettiva del prodotto}
+\textbf{SpecCheck} si inserisce nel contesto dell'\glossario{Agentic Coding} assistito da \glossario{LLM} (\textit{Large Language Model}), con l'obiettivo di superare i limiti di informalità, ambiguità e scarsa riproducibilità tipici del \glossario{Vibe Coding}, in cui lo sviluppo è guidato esclusivamente da istruzioni libere in linguaggio naturale.
+
+Il sistema opera come estensione integrata in un ambiente di \glossario{Harness} per agenti da riga di comando (\glossario{Agente CLI}), con riferimento principale a \textbf{\glossario{OpenCode}} e compatibilità con strumenti analoghi quali \textit{Claude Code}. \textbf{SpecCheck} acquisisce specifiche dei casi d'uso e attraverso una \glossario{Toolchain} dedicata (composta da \glossario{Plugin}, \glossario{Sidecar}, \glossario{Skill}, \glossario{Tool} e comandi strutturati) verifica infine la conformità del prodotto realizzato rispetto ai casi d'uso dichiarati.
+
+\subsection{Funzioni del prodotto}
+In accordo con il Capitolato C9 e con quanto emerso negli incontri con il referente aziendale di Zucchetti S.p.A., \textbf{SpecCheck} dovrà fornire le seguenti macro-funzionalità:
+\begin{itemize}
+    \item \textbf{Acquisizione e normalizzazione delle specifiche}: lettura di descrizioni dei casi d'uso in formato testuale (con preferenza per Markdown, oltre a sintassi strutturate come \glossario{Mermaid}, \glossario{PlantUML} e \glossario{XMI}) e supporto sperimentale all'analisi di diagrammi in formato immagine (\texttt{.png}, eventualmente tramite \glossario{Vision Language Model}), convertendo gli ingressi in una \glossario{Rappresentazione intermedia} comune;
+    \item \textbf{Mappatura e tracciamento deterministico}: associazione strutturata e persistente tra gli identificativi dei casi d'uso e i relativi requisiti per monitorare lo stato di avanzamento del progetto;
+    \item \textbf{Orchestrazione e supporto ai comandi di specifica}: coordinamento delle invocazioni all'agente tramite comandi dedicati per la gestione e la consultazione delle specifiche e del tracciamento;
+    \item \textbf{Verifica di conformità}: valutazione della rispondenza tra il software prodotto e i casi d'uso specificati, condotta tramite verifica informale e riscontro puntuale dei requisiti;
+    \item \textbf{Visualizzazione su dashboard}: esposizione dello stato di avanzamento, del tracciamento e degli esiti delle verifiche tramite una \glossario{Dashboard} (in formato \glossario{TUI} o web) alimentata tramite un componente \glossario{Bridge}.
+\end{itemize}
+
+\subsection{Caratteristiche dell'utente}
+Il sistema è progettato per essere utilizzato principalmente dal seguente profilo operativo:
+\begin{itemize}
+    \item \textbf{Sviluppatore / \glossario{Analista}}: utente tecnico che opera mediante un \glossario{Agente CLI} su repository software, possiede familiarità con la modellazione tramite casi d'uso e utilizza \textbf{SpecCheck} per guidare e verificare lo sviluppo assistito da LLM.
+\end{itemize}
+Eventuali profili secondari (quali l'\glossario{Amministratore} dell'ambiente o del repository) verranno dettagliati a valle dell'analisi completa del Capitolato C9.
+
+\subsection{Definizioni, acronimi e abbreviazioni}
+Per evitare ambiguità terminologiche tra i membri del gruppo e gli \glossario{Stakeholder} esterni, tutti i termini tecnici, gli acronimi e le definizioni di dominio sono raccolti nel documento \textbf{\glossario{Glossario}}. Nel presente documento ogni prima occorrenza rilevante di un termine censito nel Glossario è contrassegnata dal pedice \textsubscript{G} (es. \glossario{Harness}).
+
+Nel dominio applicativo di \textbf{SpecCheck} assumono inoltre rilievo le seguenti distinzioni operative concordate con il referente di Zucchetti S.p.A.:
+\begin{itemize}
+    \item \textbf{\glossario{Skill}}: documento scritto in linguaggio naturale (tipicamente in formato Markdown) che fornisce all'LLM procedure, regole e \glossario{Best practice}; viene interpretato in modo non deterministico e caricato nel contesto solo quando il modello lo ritiene necessario;
+    \item \textbf{\glossario{Tool}}: funzione deterministica esposta all'LLM tramite uno schema strutturato (es. \glossario{JSON Schema}), sempre presente nel contesto del prompt affinché l'agente conosca le azioni invocabili e i relativi parametri;
+    \item \textbf{\glossario{Comando}}: \glossario{Skill} attivata esplicitamente dall'utente tramite sintassi dedicata (es. \texttt{/opsx-nome}) per vincolare l'agente a seguire uno specifico flusso operativo di pianificazione o esecuzione.
+\end{itemize}
+
+\subsection{Riferimenti}
+
+\subsubsection{Riferimenti normativi}
+\begin{itemize}
+    \item \textbf{Norme di Progetto} (Gruppo 0x06tudio, versione corrente);
+    \item \textbf{Capitolato d'appalto C9 -- SpecCheck}, Zucchetti S.p.A.;
+    \item \textbf{\glossario{Verbali} esterni con Zucchetti S.p.A.}:
+    \begin{itemize}
+        \item Verbale esterno del 2026/10/20 (\texttt{ve\_2026\_10\_20.pdf}), colloquio con Gregorio Piccoli;
+        \item Verbale esterno del 2026/11/13 (\texttt{ve\_2026\_11\_13.pdf}), colloquio con Gregorio Piccoli.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Riferimenti informativi}
+\begin{itemize}
+    \item \textbf{\glossario{Glossario}} (Gruppo 0x06tudio, versione corrente);
+    \item \textbf{Dispense del corso di Ingegneria del Software -- Analisi dei Requisiti (T05)}, Prof. Tullio Vardanega, Università degli Studi di Padova;
+    \item \textbf{Standard ISO/IEC/IEEE 29148:2018} (\textit{Systems and software engineering -- Life cycle processes -- Requirements engineering});
+    \item \textbf{Toy Project di validazione}: dataset \textit{eAnci} (proveniente da CoEST \url{http://sarec.nd.edu/coest/datasets.html})
+\end{itemize}
+
+\newpage
+
+% ==============================================================================
+% CAPITOLO 2: CASI D'USO (STRUTTURA E SCHEDE)
+% ==============================================================================
+\section{Casi d'Uso}
+
+\subsection{Scopo e convenzioni}
+Questo capitolo descrive le interazioni tra gli attori e il sistema \textbf{SpecCheck} attraverso i \glossario{Casi d'uso}. Ogni caso d'uso è identificato dal codice \texttt{UC-XX} (con eventuali sottocasi \texttt{UC-XX.Y} per inclusioni, estensioni o specializzazioni) ed è strutturato secondo il formato standard adottato dal gruppo:
+\begin{itemize}
+    \item \textbf{Attori principali e secondari};
+    \item \textbf{Precondizioni e Postcondizioni};
+    \item \textbf{Scenario principale} (flusso nominale dei passi);
+    \item \textbf{Scenari alternativi / Estensioni} (gestione errori, formati non validi, varianti operative);
+    \item \textbf{Inclusioni} (eventuali casi d'uso richiamati).
+\end{itemize}
+
+\subsection{Attori}
+Dall'analisi dei colloqui con il committente emergono due attori principali:
+\begin{itemize}
+    \item \textbf{Sviluppatore (Attore Principale)}: utente umano che interagisce con \textbf{SpecCheck} attraverso l'\glossario{Agente CLI} (es. \glossario{OpenCode}) e la \glossario{Dashboard}; fornisce le specifiche dei casi d'uso, avvia i comandi di pianificazione e generazione, consulta il tracciamento e richiede la verifica di conformità;
+    \item \textbf{LLM / Agente AI (Attore Secondario)}: modello linguistico (locale o remoto) orchestrato dal sistema, che riceve contesto, \glossario{Tool} e \glossario{Skill} per generare documentazione di pianificazione, codice sorgente e valutazioni informali di conformità.
+\end{itemize}
+
+\subsection{Macro-aree dei Casi d'Uso}
+Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare frammentazioni eccessive, i casi d'uso sono organizzati nelle seguenti cinque macro-aree (da dettagliare con le schede operative a partire dal Capitolato C9):
+\begin{enumerate}
+    \item \textbf{Area 1 -- Acquisizione e validazione delle specifiche}: inizializzazione del progetto, caricamento di specifiche in formato testuale (Markdown e sintassi di diagrammi supportate) e caricamento sperimentale di diagrammi in formato PNG;
+    \item \textbf{Area 2 -- Mappatura e tracciamento deterministico}: estrazione degli identificativi dei casi d'uso, associazione con i requisiti e persistenza dello stato;
+    \item \textbf{Area 3 -- Orchestrazione e gestione dei flussi di specifica}: invocazione dei comandi strutturati per l'interazione con l'agente e la gestione guidata delle specifiche;
+    \item \textbf{Area 4 -- Verifica di conformità}: avvio del controllo informale tra codice prodotto e casi d'uso, consultazione dei rilievi e gestione delle non conformità;
+    \item \textbf{Area 5 -- Dashboard e configurazione}: visualizzazione dello stato di avanzamento e della copertura sulla dashboard, selezione dei modelli LLM (locali o remoti).
+\end{enumerate}
+
+\subsection{Area 1 -- Acquisizione e validazione delle specifiche}
+
+\begin{schedauc}{UC-01}{Caricamento specifica dei Casi d'Uso in formato Markdown}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo nella directory del progetto target.
+    \item \textbf{Postcondizioni}: Il sistema ha acquisito il file Markdown, estratto gli elementi strutturali e aggiornato la \glossario{Rappresentazione intermedia} del progetto.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore indica al sistema il percorso del file Markdown contenente i casi d'uso.
+        \item Il sistema verifica l'esistenza e la leggibilità del file.
+        \item Il sistema analizza il contenuto del documento e ne valida la struttura sintattica.
+        \item Il sistema salva i casi d'uso estratti nella rappresentazione intermedia e notifica l'esito positivo allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{4a. File non trovato o formato non valido}: il sistema interrompe l'acquisizione e restituisce un messaggio diagnostico che segnala l'errore di lettura o sintassi.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-02}{Inizializzazione dell'ambiente di specifica nel progetto}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore si trova nella directory radice di un repository software in cui è installato \textbf{SpecCheck}.
+    \item \textbf{Postcondizioni}: Il sistema ha creato la struttura locale di configurazione, l'archivio della \glossario{Rappresentazione intermedia} e i riferimenti operativi nel file \glossario{AGENTS.md}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia l'inizializzazione delle specifiche per il progetto corrente.
+        \item Il sistema verifica l'assenza di una configurazione precedente già attiva nella directory.
+        \item Il sistema genera la cartella di lavoro dedicata, inizializza lo stato vuoto delle specifiche e registra le direttive di dominio per l'agente.
+        \item Il sistema conferma l'avvenuta inizializzazione e indica le directory predefinite per i file di specifica.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Ambiente già inizializzato}: il sistema rileva una configurazione esistente e chiede conferma prima di sovrascriverla o annulla l'operazione preservando i dati presenti.
+        \item \textbf{3a. Permessi di scrittura insufficienti}: il sistema interrompe la procedura e segnala l'impossibilità di creare i file di configurazione.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-03}{Acquisizione batch di una directory di specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di specifica è stato inizializzato (\uc{UC-02}) e esiste una directory contenente uno o più file di specifica.
+    \item \textbf{Postcondizioni}: Tutti i file validi presenti nella directory sono stati acquisiti, normalizzati e integrati nella \glossario{Rappresentazione intermedia} del progetto.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore specifica il percorso di una directory contenente i documenti dei casi d'uso.
+        \item Il sistema scansiona ricorsivamente la directory individuando i file con estensione supportata.
+        \item Per ciascun file individuato, il sistema esegue l'acquisizione e la normalizzazione in base al formato rilevato.
+        \item Il sistema presenta un riepilogo complessivo dei file importati con successo e degli eventuali file scartati.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Directory vuota o priva di formati supportati}: il sistema notifica che non è stato trovato alcun file elaborabile e lascia invariato lo stato.
+        \item \textbf{3a. Errori parziali su singoli file}: il sistema registra il dettaglio dell'errore per i file non validi e prosegue con l'acquisizione dei restanti documenti.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-04}{Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file (autonomo o blocco integrato in Markdown) contenente un diagramma dei casi d'uso in sintassi \glossario{Mermaid}.
+    \item \textbf{Postcondizioni}: Gli attori, i casi d'uso, i confini di sistema e le relazioni estratti dal diagramma Mermaid sono registrati nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore fornisce al sistema il percorso del file contenente il diagramma Mermaid.
+        \item Il sistema isola i blocchi di definizione Mermaid e ne verifica la correttezza sintattica.
+        \item Il sistema estrae nodi attore, nodi caso d'uso e archi di relazione (associazione, inclusione, estensione, generalizzazione).
+        \item Il sistema avvia la conversione nella rappresentazione intermedia (\uc{UC-08}) e notifica il numero di elementi acquisiti.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Errore di sintassi Mermaid}: il sistema segnala la riga e il costrutto non riconosciuto interrompendo l'importazione del diagramma.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-05}{Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un sorgente testuale \glossario{PlantUML} (es. \texttt{.puml} o blocco incapsulato in Markdown) conforme alla sintassi UML dei casi d'uso.
+    \item \textbf{Postcondizioni}: Gli attori, i casi d'uso e le relazioni UML descritti nel sorgente PlantUML sono estratti e salvati nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore indica al sistema il file sorgente PlantUML da acquisire.
+        \item Il sistema individua i delimitatori di diagramma e analizza le dichiarazioni di attori, casi d'uso, package e relazioni.
+        \item Il sistema risolve eventuali alias dichiarati nel sorgente PlantUML associandoli ai rispettivi identificativi.
+        \item Il sistema normalizza gli elementi nella rappresentazione intermedia (\uc{UC-08}) e conferma l'esito allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Delimitatori mancanti o sintassi invalida}: il sistema restituisce un errore sintattico indicando il punto del sorgente non interpretabile.
+        \item \textbf{3a. Riferimento ad alias non dichiarato}: il sistema segnala l'identificativo orfano e blocca la generazione del modello incompleto.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-06}{Importazione modello UML in formato XMI}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file di interscambio \glossario{XMI} valido esportato da uno strumento di modellazione UML esterno.
+    \item \textbf{Postcondizioni}: Gli elementi UML rilevanti del modello XMI sono estratti e convertiti nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore seleziona il file \texttt{.xmi} da importare nel progetto.
+        \item Il sistema verifica la buona formazione XML e la presenza dei namespace UML compatibili.
+        \item Il sistema estrae gli elementi di tipo attore, caso d'uso e le relative relazioni di associazione, inclusione, estensione e generalizzazione.
+        \item Il sistema converte i dati estratti nella rappresentazione intermedia (\uc{UC-08}) e visualizza il riepilogo dell'importazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. File XML malformato o versione XMI non supportata}: il sistema interrompe il parsing e informa lo Sviluppatore sull'incompatibilità del formato.
+        \item \textbf{3a. Assenza di diagrammi dei casi d'uso nel modello}: il sistema segnala che il file XMI non contiene elementi di tipo caso d'uso.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-07}{Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI (dotato di capacità \glossario{Vision Language Model}).
+    \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un'immagine \texttt{.png} raffigurante un diagramma dei casi d'uso ed è configurato un modello multimodale attivo.
+    \item \textbf{Postcondizioni}: Il diagramma immagine è stato analizzato, trasformato in una bozza strutturata e salvato nella \glossario{Rappresentazione intermedia} previa validazione.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore fornisce al sistema il percorso dell'immagine \texttt{.png} del diagramma dei casi d'uso.
+        \item Il sistema verifica l'integrità del file immagine e ne codifica il contenuto per l'invio al modello multimodale.
+        \item Il sistema invoca il modello \glossario{Vision Language Model} con un prompt vincolato affinché identifichi attori, etichette dei casi d'uso e direzione delle relazioni.
+        \item Il sistema riceve l'estrazione strutturata, la converte nella rappresentazione intermedia (\uc{UC-08}) e segnala allo Sviluppatore la natura sperimentale dell'acquisizione affinché ne verifichi l'accuratezza.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Immagine corrotta o non leggibile}: il sistema annulla l'operazione e restituisce un errore di decodifica del file.
+        \item \textbf{3a. Modello configurato privo di supporto visione}: il sistema informa lo Sviluppatore che il provider corrente non supporta l'analisi di immagini e suggerisce l'uso di un formato testuale.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-08}{Conversione e normalizzazione nella Rappresentazione intermedia JSON}
+    \item \textbf{Attore principale}: Sviluppatore (tramite invocazione diretta o inclusa dai casi d'uso di acquisizione).
+    \item \textbf{Precondizioni}: I dati grezzi di attori, casi d'uso e relazioni sono stati estratti da una sorgente supportata (\uc{UC-01}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06} o \uc{UC-07}).
+    \item \textbf{Postcondizioni}: È generato o aggiornato il documento JSON conforme alla \glossario{Rappresentazione intermedia} indipendente dal formato sorgente.
+    \item \textbf{Inclusioni}: \uc{UC-09} (Validazione strutturale tramite JSON Schema).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il componente deterministico di normalizzazione riceve gli elementi estratti dal parser della sorgente.
+        \item Il sistema uniforma gli identificativi dei casi d'uso, normalizza i nomi degli attori e codifica in modo standardizzato le relazioni (\texttt{include}, \texttt{extend}, \texttt{generalization}, \texttt{association}).
+        \item Il sistema associa a ciascun elemento i metadati di provenienza (file sorgente e posizione).
+        \item Il sistema avvia la validazione strutturale tramite schema (\uc{UC-09}) e persiste il file JSON normalizzato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Conflitto di identificativi tra sorgenti diverse}: il sistema rileva la collisione di ID e segnala il conflitto prima di sovrascrivere gli elementi esistenti.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-09}{Validazione strutturale tramite JSON Schema}
+    \item \textbf{Attore principale}: Sviluppatore (tramite flusso automatico di normalizzazione o controllo esplicito).
+    \item \textbf{Precondizioni}: È disponibile un'istanza JSON della \glossario{Rappresentazione intermedia} da verificare.
+    \item \textbf{Postcondizioni}: Il documento JSON è certificato come strutturalmente valido rispetto al \glossario{JSON Schema} di \textbf{SpecCheck}, oppure viene prodotto un report puntuale delle violazioni.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il sistema carica il \glossario{JSON Schema} ufficiale che definisce la struttura della rappresentazione intermedia.
+        \item Il validatore deterministico verifica la presenza dei campi obbligatori, la correttezza dei tipi di dato e il rispetto dei pattern degli identificativi.
+        \item Il sistema verifica l'integrità referenziale interna (ogni relazione punta ad attori e casi d'uso effettivamente dichiarati).
+        \item Il sistema restituisce l'esito positivo della validazione strutturale.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Violazione dello schema}: il sistema blocca il salvataggio della rappresentazione invalida ed elenca i percorsi JSON e i vincoli non rispettati.
+        \item \textbf{3a. Riferimento pendente in una relazione}: il sistema segnala l'identificativo inesistente referenziato dalla relazione.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-10}{Verifica di completezza e coerenza semantica delle specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: La \glossario{Rappresentazione intermedia} ha superato la validazione strutturale (\uc{UC-09}).
+    \item \textbf{Postcondizioni}: Il sistema ha prodotto un rapporto diagnostico che evidenzia eventuali lacune descrittive o anomalie logiche nei casi d'uso acquisiti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia il controllo di qualità e coerenza sulle specifiche acquisite.
+        \item Il sistema verifica che ogni caso d'uso sia collegato ad almeno un attore (direttamente o tramite generalizzazione/inclusione) e disponga di descrizione, precondizioni, postcondizioni e flusso principale.
+        \item Il sistema controlla l'assenza di cicli nelle relazioni di inclusione o generalizzazione e individua eventuali attori isolati.
+        \item Il sistema presenta il resoconto dei controlli distinguendo tra errori bloccanti e avvisi di incompletezza.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Rilevamento di dipendenza ciclica}: il sistema evidenzia la catena circolare di casi d'uso coinvolti e marca la specifica come non coerente.
+        \item \textbf{2a. Campi descrittivi mancanti in specifiche puramente grafiche}: il sistema segnala i casi d'uso privi di scenario testuale, suggerendone l'integrazione prima della generazione del codice.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-11}{Sanitizzazione delle specifiche contro Prompt Injection}
+    \item \textbf{Attore principale}: Sviluppatore (attivato automaticamente durante l'acquisizione delle specifiche).
+    \item \textbf{Precondizioni}: Il sistema ha letto il contenuto testuale di un file di specifica esterno prima di esporlo al contesto dell'\glossario{LLM}.
+    \item \textbf{Postcondizioni}: Il testo delle specifiche è stato ispezionato, ripulito o marcato in sicurezza per prevenire attacchi di \glossario{Prompt injection}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il componente deterministico di sicurezza analizza i campi testuali estratti dalle specifiche (titoli, descrizioni, scenari, note).
+        \item Il sistema ricerca pattern sospetti riconducibili a istruzioni imperative rivolte all'agente, tentativi di override del ruolo o delimitatori di sistema non autorizzati.
+        \item Il sistema neutralizza o isola i frammenti anomali mantenendo intatto il contenuto funzionale della specifica.
+        \item Il sistema registra l'esito del controllo di sicurezza prima di rendere disponibili i dati ai \glossario{Tool} dell'agente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Rilevamento di potenziale Prompt Injection}: il sistema segnala un avviso di sicurezza allo Sviluppatore indicando il file e la sezione contenenti il testo sospetto, richiedendo conferma esplicita prima di proseguire.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-12}{Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Il progetto dispone già di una \glossario{Rappresentazione intermedia} salvata con i relativi metadati di integrità dei file sorgente.
+    \item \textbf{Postcondizioni}: Solo i file effettivamente modificati o aggiunti sono stati rielaborati, garantendo l'\glossario{Idempotenza} sui file invariati e preservando i collegamenti esistenti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore riesegue l'acquisizione delle specifiche dopo aver aggiornato uno o più documenti del progetto.
+        \item Il sistema calcola il \glossario{Checksum} (es. \texttt{SHA-256}) di ciascun file sorgente e lo confronta con il valore memorizzato nell'ultima acquisizione.
+        \item Il sistema salta la rielaborazione dei file con checksum invariato e analizza esclusivamente i file nuovi o modificati.
+        \item Il sistema aggiorna in modo incrementale la rappresentazione intermedia segnalando i casi d'uso aggiunti, modificati o rimossi rispetto alla versione precedente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessuna modifica rilevata}: il sistema comunica che tutte le specifiche sono già allineate e termina senza alterare lo stato.
+        \item \textbf{4a. Rimozione di un caso d'uso precedentemente tracciato}: il sistema avvisa lo Sviluppatore che la rimozione invaliderà gli eventuali collegamenti di tracciabilità associati e chiede conferma.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-13}{Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: L'acquisizione da immagine (\uc{UC-07}) o la verifica di coerenza (\uc{UC-10}) ha rilevato elementi ambigui, relazioni non chiare o dettagli mancanti.
+    \item \textbf{Postcondizioni}: Le ambiguità sono state risolte tramite le risposte dello Sviluppatore e la \glossario{Rappresentazione intermedia} è stata aggiornata e rivalidata.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il sistema elenca i punti ambigui o incompleti rilevati (es. direzione incerta di un arco o scenario alternativo mancante).
+        \item Il sistema formula domande mirate allo Sviluppatore per chiarire ciascun punto critico.
+        \item Lo Sviluppatore fornisce le integrazioni o conferma l'interpretazione proposta.
+        \item Il sistema aggiorna la rappresentazione intermedia con le decisioni confermate e riesegue la validazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Rinvio della risoluzione}: lo Sviluppatore sceglie di posticipare il chiarimento; il sistema mantiene contrassegnati i casi d'uso interessati come da revisionare.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-14}{Consultazione e ispezione delle specifiche acquisite}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Nel progetto è presente almeno una specifica acquisita nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato la struttura normalizzata degli attori, dei casi d'uso, delle relazioni e dello stato di validazione.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la visualizzazione delle specifiche attualmente caricate nel progetto.
+        \item Il sistema legge la rappresentazione intermedia mediante il componente deterministico \glossario{Sidecar}.
+        \item Il sistema mostra l'elenco degli attori, i casi d'uso con i rispettivi identificativi, le relazioni tra essi e l'eventuale presenza di avvisi di validazione.
+        \item Lo Sviluppatore può filtrare o selezionare un singolo caso d'uso per ispezionarne il dettaglio completo.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Nessuna specifica ancora acquisita}: il sistema informa che l'archivio delle specifiche è vuoto e invita ad eseguire l'acquisizione (\uc{UC-01} -- \uc{UC-07}).
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-15}{Esportazione della Rappresentazione intermedia validata}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Nel progetto esiste una \glossario{Rappresentazione intermedia} valida (\uc{UC-09}).
+    \item \textbf{Postcondizioni}: Il file JSON consolidato della rappresentazione intermedia è stato esportato nel percorso indicato dallo Sviluppatore.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'esportazione della rappresentazione intermedia specificando il percorso di destinazione.
+        \item Il sistema verifica che lo stato corrente delle specifiche abbia superato la validazione strutturale.
+        \item Il sistema serializza la rappresentazione intermedia in formato JSON formattato e la salva su disco.
+        \item Il sistema conferma il completamento dell'esportazione riportando il percorso del file generato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Specifiche non ancora validate}: il sistema avvisa che sono presenti errori di validazione non risolti e chiede conferma prima di esportare una bozza non validata.
+        \item \textbf{3a. Percorso di destinazione non scrivibile}: il sistema interrompe il salvataggio e notifica l'errore di accesso al file system.
+    \end{itemize}
+\end{schedauc}
+
+\end{document}
