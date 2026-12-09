@@ -104,7 +104,8 @@
 \begin{longtable}{|P{1.3cm}|P{2.2cm}|P{3.0cm}|P{2.6cm}|P{4.5cm}|}
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
-    \endhead
+    \endhead 
+    0.5.0 & 2026/12/09 & Catalin Chirilov & / & Aggiunti diagrammi UML per l'Area 1 \\ \hline
     0.4.0 & 2026/12/09 & Davide Colabove & / & Aggiunti i casi d'uso dell'Area 5: Dashboard e configurazione \\ \hline
     0.3.0 & 2026/12/09 & Andrea Maggio & / & Aggiunti i casi d'uso dell'Area 2 (UC-16 -- UC-26) \\ \hline
     0.2.1 & 2026/12/07 & Andrea Maggio & Pietro Brocadello & Eliminati riferimenti alla generazione di codice di cui SpechCheck non si occupa; aggiornati riferimenti informativi \\ \hline
@@ -242,6 +243,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-01.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-01: Caricamento specifica dei Casi d'Uso in formato Markdown}
+    \label{fig:uc-01}
+\end{figure}
+
 \begin{schedauc}{UC-02}{Inizializzazione dell'ambiente di specifica nel progetto}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Lo Sviluppatore si trova nella directory radice di un repository software in cui è installato \textbf{SpecCheck}.
@@ -259,6 +267,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{3a. Permessi di scrittura insufficienti}: il sistema interrompe la procedura e segnala l'impossibilità di creare i file di configurazione.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-02.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-02: Inizializzazione dell'ambiente di specifica nel progetto}
+    \label{fig:uc-02}
+\end{figure}
 
 \begin{schedauc}{UC-03}{Acquisizione batch di una directory di specifiche}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -278,6 +293,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-03.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-03: Acquisizione batch di una directory di specifiche}
+    \label{fig:uc-03}
+\end{figure}
+
 \begin{schedauc}{UC-04}{Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file (autonomo o blocco integrato in Markdown) contenente un diagramma dei casi d'uso in sintassi \glossario{Mermaid}.
@@ -295,6 +317,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{2a. Errore di sintassi Mermaid}: il sistema segnala la riga e il costrutto non riconosciuto interrompendo l'importazione del diagramma.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-04.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-04: Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
+    \label{fig:uc-04}
+\end{figure}
 
 \begin{schedauc}{UC-05}{Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -315,6 +344,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-05.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-05: Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
+    \label{fig:uc-05}
+\end{figure}
+
 \begin{schedauc}{UC-06}{Importazione modello UML in formato XMI}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un file di interscambio \glossario{XMI} valido esportato da uno strumento di modellazione UML esterno.
@@ -333,6 +369,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{3a. Assenza di diagrammi dei casi d'uso nel modello}: il sistema segnala che il file XMI non contiene elementi di tipo caso d'uso.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-06.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-06: Importazione modello UML in formato XMI}
+    \label{fig:uc-06}
+\end{figure}
 
 \begin{schedauc}{UC-07}{Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -354,6 +397,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-07.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-07: Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
+    \label{fig:uc-07}
+\end{figure}
+
 \begin{schedauc}{UC-08}{Conversione e normalizzazione nella Rappresentazione intermedia JSON}
     \item \textbf{Attore principale}: Sviluppatore (tramite invocazione diretta o inclusa dai casi d'uso di acquisizione).
     \item \textbf{Precondizioni}: I dati grezzi di attori, casi d'uso e relazioni sono stati estratti da una sorgente supportata (\uc{UC-01}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06} o \uc{UC-07}).
@@ -371,6 +421,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{2a. Conflitto di identificativi tra sorgenti diverse}: il sistema rileva la collisione di ID e segnala il conflitto prima di sovrascrivere gli elementi esistenti.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-08.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-08: Conversione e normalizzazione nella Rappresentazione intermedia JSON}
+    \label{fig:uc-08}
+\end{figure}
 
 \begin{schedauc}{UC-09}{Validazione strutturale tramite JSON Schema}
     \item \textbf{Attore principale}: Sviluppatore (tramite flusso automatico di normalizzazione o controllo esplicito).
@@ -390,6 +447,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-09.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-09: Validazione strutturale tramite JSON Schema}
+    \label{fig:uc-09}
+\end{figure}
+
 \begin{schedauc}{UC-10}{Verifica di completezza e coerenza semantica delle specifiche}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: La \glossario{Rappresentazione intermedia} ha superato la validazione strutturale (\uc{UC-09}).
@@ -408,6 +472,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-10.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-10: Verifica di completezza e coerenza semantica delle specifiche}
+    \label{fig:uc-10}
+\end{figure}
+
 \begin{schedauc}{UC-11}{Sanitizzazione delle specifiche contro Prompt Injection}
     \item \textbf{Attore principale}: Sviluppatore (attivato automaticamente durante l'acquisizione delle specifiche).
     \item \textbf{Precondizioni}: Il sistema ha letto il contenuto testuale di un file di specifica esterno prima di esporlo al contesto dell'\glossario{LLM}.
@@ -424,6 +495,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{2a. Rilevamento di potenziale Prompt Injection}: il sistema segnala un avviso di sicurezza allo Sviluppatore indicando il file e la sezione contenenti il testo sospetto, richiedendo conferma esplicita prima di proseguire.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-11.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-11: Sanitizzazione delle specifiche contro Prompt Injection}
+    \label{fig:uc-11}
+\end{figure}
 
 \begin{schedauc}{UC-12}{Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -443,6 +521,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-12.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-12: Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
+    \label{fig:uc-12}
+\end{figure}
+
 \begin{schedauc}{UC-13}{Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
@@ -461,6 +546,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-13.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-13: Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
+    \label{fig:uc-13}
+\end{figure}
+
 \begin{schedauc}{UC-14}{Consultazione e ispezione delle specifiche acquisite}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Nel progetto è presente almeno una specifica acquisita nella \glossario{Rappresentazione intermedia}.
@@ -477,6 +569,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{1a. Nessuna specifica ancora acquisita}: il sistema informa che l'archivio delle specifiche è vuoto e invita ad eseguire l'acquisizione (\uc{UC-01} -- \uc{UC-07}).
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-14.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-14: Consultazione e ispezione delle specifiche acquisite}
+    \label{fig:uc-14}
+\end{figure}
 
 \begin{schedauc}{UC-15}{Esportazione della Rappresentazione intermedia validata}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -495,6 +594,13 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
         \item \textbf{3a. Percorso di destinazione non scrivibile}: il sistema interrompe il salvataggio e notifica l'errore di accesso al file system.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-15.jpg}
+    \caption{Diagramma dei casi d'uso -- UC-15: Esportazione della Rappresentazione intermedia validata}
+    \label{fig:uc-15}
+\end{figure}
 
 \subsection{Area 2 -- Mappatura e tracciamento deterministico}
 
