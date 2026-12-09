@@ -86,12 +86,12 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.3.0 \\ \hline
-        \textbf{Stato} & In Verifica \\ \hline
+        \textbf{Versione} & 0.4.0 \\ \hline
+        \textbf{Stato} & In Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
-        \textbf{Redattori} & Catalin Chirilov, Andrea Maggio \\ \hline
+        \textbf{Redattori} & Catalin Chirilov, Andrea Maggio, Davide Colabove \\ \hline
         \textbf{Verificatori} & Nicolò Beltrame, Alberto Cavalletto, Pietro Brocadello \\ \hline
     \end{tabularx}
     \vfill
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.4.0 & 2026/12/09 & Davide Colabove & / & Aggiunti i casi d'uso dell'Area 5: Dashboard e configurazione \\ \hline
     0.3.0 & 2026/12/09 & Andrea Maggio & / & Aggiunti i casi d'uso dell'Area 2 (UC-16 -- UC-26) \\ \hline
     0.2.1 & 2026/12/07 & Andrea Maggio & Pietro Brocadello & Eliminati riferimenti alla generazione di codice di cui SpechCheck non si occupa; aggiornati riferimenti informativi \\ \hline
     0.2.0 & 2026/12/06 & Catalin Chirilov & Alberto Cavalletto & Aggiunta dei casi d'uso (UC-02 -- UC-15) per l'Area 1: Acquisizione e validazione delle specifiche \\ \hline
@@ -694,6 +695,118 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
         \item \textbf{3a. Percorso non scrivibile o errore di I/O}: il sistema interrompe l'esportazione e restituisce un messaggio diagnostico allo Sviluppatore.
+    \end{itemize}
+\end{schedauc}
+
+\subsection{Area 5 -- Dashboard e configurazione}
+
+\begin{schedauc}{UC-27}{Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo e sono disponibili i dati di analisi o tracciabilità generati dal \glossario{Sidecar}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato sulla \glossario{Dashboard} testuale (\glossario{TUI}) lo stato di avanzamento complessivo, la copertura tra casi d'uso, specifiche e codice sorgente e le discrepanze rilevate a partire dalla fonte dati condivisa.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia la \glossario{Dashboard} testuale (\glossario{TUI}) dal terminale o tramite il relativo \glossario{Comando} o \glossario{Tool} nell'\glossario{Agente CLI}.
+        \item Il sistema legge il modello dati condiviso prodotto dal \glossario{Sidecar} e ne verifica la conformità strutturale.
+        \item La \glossario{TUI} calcola e presenta lo stato di avanzamento, la ripartizione della copertura tra casi d'uso, specifiche e codice sorgente e mette in evidenza le discrepanze (quali casi d'uso non coperti, requisiti o specifiche non implementati, implementazioni non conformi e parti di codice non tracciate).
+        \item Lo Sviluppatore consulta il riepilogo a terminale senza dover abbandonare il contesto operativo dell'agente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Report assente o non valido}: il sistema segnala che non sono disponibili dati di analisi aggiornati e indica come avviare o rigenerare la verifica prima di aprire la \glossario{TUI}.
+        \item \textbf{3a. Nessuna discrepanza rilevata}: la \glossario{TUI} mostra il completamento delle verifiche senza anomalie e riporta il totale degli elementi analizzati.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-28}{Ispezione del dettaglio di copertura e delle discrepanze}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-27} o \uc{UC-29}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha ispezionato i dettagli puntuali di copertura, le motivazioni dell'esito e i riferimenti alle specifiche o al codice sorgente per gli elementi selezionati.
+    \item \textbf{Inclusioni}: \uc{UC-27} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-29} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore seleziona una categoria di copertura o una specifica discrepanza evidenziata sulla \glossario{Dashboard}.
+        \item Il sistema filtra i risultati del modello dati condiviso e mostra l'elenco dei casi d'uso, dei requisiti o delle porzioni di codice coinvolte.
+        \item Lo Sviluppatore apre il dettaglio di un singolo elemento per visualizzarne lo stato, la motivazione dell'esito e i riferimenti ai file o alle sezioni di origine.
+        \item Lo Sviluppatore torna alla vista complessiva o prosegue l'ispezione su altri elementi.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Filtro senza corrispondenze}: il sistema informa che nessun elemento soddisfa il criterio selezionato e consente di reimpostare i filtri.
+        \item \textbf{3a. Evidenza o riferimento sorgente non più disponibile sul file system}: il sistema visualizza comunque i dati salvati nel report e segnala che il file sorgente originale è stato spostato o modificato.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-29}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È disponibile un report strutturato valido generato dal \glossario{Sidecar} e sono soddisfatte le precondizioni per l'accesso alla \glossario{Dashboard}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha generato o aperto la \glossario{Dashboard} grafica (report HTML autocontenuto o interfaccia servita tramite \glossario{Bridge} locale) alimentata dallo stesso modello dati della \glossario{TUI}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la generazione del report grafico o l'avvio della \glossario{Dashboard} grafica tramite \glossario{Bridge} locale.
+        \item Il sistema legge il modello dati condiviso e produce il report HTML autocontenuto oppure avvia il \glossario{Bridge} locale in ascolto sull'interfaccia di loopback (\texttt{127.0.0.1}) con token di sessione.
+        \item Il sistema espone i dati in modo coerente con la \glossario{TUI} (e, se attiva la modalità con server locale, propaga gli aggiornamenti tramite \glossario{Server-Sent Events} sanitizzando i contenuti).
+        \item Lo Sviluppatore consulta la panoramica grafica, le metriche di copertura e i dettagli archiviabili o condivisibili.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Porta locale già occupata o errore di bind}: il sistema tenta automaticamente una porta libera o segnala l'errore impedendo l'esposizione su interfacce non sicure.
+        \item \textbf{3a. Disconnessione del canale di aggiornamento in tempo reale}: il client segnala l'interruzione temporanea dello stream e tenta la riconnessione senza perdere i dati già caricati.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-30}{Selezione e configurazione del modello LLM (locale o remoto)}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: L'ambiente di progetto \textbf{SpecCheck} è inizializzato (\uc{UC-02}) e accessibile tramite l'\glossario{Agente CLI} o la configurazione della \glossario{Toolchain}.
+    \item \textbf{Postcondizioni}: Il modello \glossario{LLM} (locale oppure remoto) e i relativi parametri operativi sono salvati nella configurazione del progetto e adottati per le successive esecuzioni.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore accede alla configurazione dei modelli \glossario{LLM} di \textbf{SpecCheck}.
+        \item Il sistema elenca i profili disponibili, distinguendo tra modelli locali (es. \textit{Gemma 4 26B}, \textit{Qwen 3.8 27B} eseguibili senza limiti di utilizzo) e modelli remoti di grandi dimensioni (soggetti a vincoli di costo o budget).
+        \item Lo Sviluppatore seleziona il modello desiderato e, se necessario, specifica i parametri di connessione o le preferenze d'uso.
+        \item Il sistema valida la configurazione, verifica la raggiungibilità del modello selezionato, aggiorna la configurazione persistente e conferma l'impostazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{4a. Modello locale non disponibile o runtime non raggiungibile}: il sistema segnala l'errore di connessione o di caricamento del modello e mantiene attiva la configurazione precedente o propone un fallback.
+        \item \textbf{4b. Credenziali o endpoint remoto mancanti o non validi}: il sistema blocca l'attivazione del modello remoto senza esporre segreti nei log e richiede una configurazione valida.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-31}{Monitoraggio del consumo di token e del budget per i modelli remoti}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: È configurato un modello \glossario{LLM} remoto soggetto a un tetto massimo di costo o budget ed è attiva la rilevazione dei consumi.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato il consumo di token e la spesa stimata o rilevata rispetto al tetto impostato, oppure l'esecuzione è stata limitata o bloccata al raggiungimento della soglia.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Durante o a valle di un'esecuzione che utilizza un modello remoto, il sistema contabilizza i token consumati e aggiorna la stima del costo cumulato rispetto al tetto di budget.
+        \item Il sistema verifica che il consumo rientri nei limiti configurati e mostra il riepilogo dell'utilizzo nella \glossario{Dashboard} o nell'esito dell'operazione.
+        \item Lo Sviluppatore consulta il residuo di budget disponibile per le analisi successive.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Soglia di avviso raggiunta}: il sistema notifica allo Sviluppatore l'avvicinarsi al tetto di costo e suggerisce il passaggio a un modello locale (quale \textit{Gemma 4 26B} o \textit{Qwen 3.8 27B}).
+        \item \textbf{1b. Tetto di budget esaurito}: il sistema interrompe o blocca ulteriori chiamate al modello remoto non autorizzate e segnala la necessità di aumentare il limite o cambiare modello.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-32}{Configurazione dei parametri della Dashboard e del Bridge locale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente \textbf{SpecCheck} è installato e la configurazione del progetto è accessibile.
+    \item \textbf{Postcondizioni}: Le impostazioni della \glossario{Dashboard} e del \glossario{Bridge} locale sono aggiornate e validate secondo i vincoli di sicurezza del sistema.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore apre la configurazione relativa alla \glossario{Dashboard} (testuale o grafica) e al \glossario{Bridge} locale.
+        \item Il sistema mostra i parametri configurabili (quali porta locale, modalità di generazione report o aggiornamento e opzioni di visualizzazione).
+        \item Lo Sviluppatore modifica i valori desiderati e conferma il salvataggio.
+        \item Il sistema valida i parametri, applica le regole di sicurezza (incluso il vincolo su \texttt{127.0.0.1} per l'ascolto locale) e salva la configurazione aggiornata.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Valore non valido o fuori intervallo (es. numero di porta non valido)}: il sistema rifiuta la modifica, indica il parametro errato e conserva la configurazione precedente.
+        \item \textbf{4a. Tentativo di esposizione su interfaccia esterna non consentita}: il sistema impedisce il binding non sicuro su interfacce pubbliche e mantiene la configurazione locale su \texttt{127.0.0.1}.
     \end{itemize}
 \end{schedauc}
 
