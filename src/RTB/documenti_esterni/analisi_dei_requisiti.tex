@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.2.1 \\ \hline
+        \textbf{Versione} & 0.3.0 \\ \hline
         \textbf{Stato} & In Verifica \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.3.0 & 2026/12/09 & Andrea Maggio & / & Aggiunti i casi d'uso dell'Area 2 (UC-16 -- UC-26) \\ \hline
     0.2.1 & 2026/12/07 & Andrea Maggio & Pietro Brocadello & Eliminati riferimenti alla generazione di codice di cui SpechCheck non si occupa; aggiornati riferimenti informativi \\ \hline
     0.2.0 & 2026/12/06 & Catalin Chirilov & Alberto Cavalletto & Aggiunta dei casi d'uso (UC-02 -- UC-15) per l'Area 1: Acquisizione e validazione delle specifiche \\ \hline
     0.1.0 & 2026/11/24 & Catalin Chirilov & Nicolò Beltrame & Prima stesura dell'Analisi dei Requisiti: impianto generale, introduzione e attori \\ \hline
@@ -491,6 +492,208 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \begin{itemize}
         \item \textbf{2a. Specifiche non ancora validate}: il sistema avvisa che sono presenti errori di validazione non risolti e chiede conferma prima di esportare una bozza non validata.
         \item \textbf{3a. Percorso di destinazione non scrivibile}: il sistema interrompe il salvataggio e notifica l'errore di accesso al file system.
+    \end{itemize}
+\end{schedauc}
+
+\subsection{Area 2 -- Mappatura e tracciamento deterministico}
+
+\begin{schedauc}{UC-16}{Estrazione degli identificativi e delle relazioni dei Casi d'Uso}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È presente una \glossario{Rappresentazione intermedia} valida contenente uno o più casi d'uso normalizzati.
+    \item \textbf{Postcondizioni}: L'elenco canonico degli identificativi dei casi d'uso e delle relative relazioni strutturali (inclusione, estensione, generalizzazione) è estratto e reso disponibile per il tracciamento.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia l'estrazione degli identificativi e delle relazioni dei casi d'uso dal progetto corrente.
+        \item Il sistema legge la \glossario{Rappresentazione intermedia} tramite componente deterministico.
+        \item Il sistema estrae e normalizza gli identificativi dei casi d'uso e le relazioni rilevati, verificandone l'univocità.
+        \item Il sistema presenta allo Sviluppatore l'elenco degli identificativi estratti, le relazioni individuate e il relativo conteggio.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Rappresentazione intermedia assente o non valida}: il sistema interrompe l'operazione e segnala la necessità di acquisire o validare previamente le specifiche.
+        \item \textbf{3a. Identificativi duplicati o relazioni non conformi}: il sistema segnala le anomalie riscontrate e registra un avviso diagnostico prima di procedere alla mappatura.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-17}{Acquisizione e segmentazione delle specifiche dei requisiti}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di specifica del progetto è inizializzato ed è disponibile almeno un documento contenente le specifiche dei requisiti (requisiti funzionali, non funzionali e vincoli).
+    \item \textbf{Postcondizioni}: Le specifiche dei requisiti sono state lette, segmentate in unità identificabili e caricate nel modello di tracciamento del progetto.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore indica il percorso del file o della directory contenente le specifiche dei requisiti.
+        \item Il sistema verifica l'esistenza, la leggibilità e il formato dei documenti indicati.
+        \item Il sistema analizza il testo e segmenta le singole specifiche dei requisiti preservandone identificativo, testo e riferimento alla fonte.
+        \item Il sistema notifica allo Sviluppatore l'avvenuta acquisizione e il numero di requisiti censiti.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. File o directory non trovati o non leggibili}: il sistema blocca l'operazione e restituisce un messaggio diagnostico con il percorso interessato.
+        \item \textbf{3a. Struttura dei requisiti non riconoscibile o ambigua}: il sistema segnala le sezioni non segmentabili e chiede conferma o correzione allo Sviluppatore.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-18}{Associazione esplicita tra Caso d'Uso e Requisito}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Sono disponibili sia i casi d'uso estratti sia le specifiche dei requisiti acquisite.
+    \item \textbf{Postcondizioni}: Il collegamento di tracciabilità tra il caso d'uso e il requisito (anche in cardinalità molti-a-molti) è registrato e reso persistente nello stato di tracciamento del progetto.
+    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore indica l'associazione da creare o aggiornare tra un identificativo di caso d'uso e uno o più identificativi di requisito (o viceversa).
+        \item Il sistema verifica deterministicamente che gli identificativi coinvolti esistano nei rispettivi insiemi censiti.
+        \item Il sistema crea o aggiorna l'associazione di tracciabilità registrando i relativi metadati di riferimento.
+        \item Il sistema include \texttt{UC-25} per salvare lo stato aggiornato e conferma l'avvenuta registrazione allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Riferimento a caso d'uso o requisito inesistente}: il sistema rifiuta l'associazione orfana e segnala l'identificativo non trovato.
+        \item \textbf{3a. Associazione già presente}: il sistema evita duplicati ridondanti e notifica che il collegamento è già censito.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-19}{Generazione assistita di proposte di mappatura}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Precondizioni}: Sono disponibili i casi d'uso estratti e le specifiche dei requisiti acquisite.
+    \item \textbf{Postcondizioni}: È stato prodotto un elenco di proposte di associazione tra casi d'uso e requisiti, corredato da motivazione o livello di confidenza, in attesa di validazione o applicazione da parte dello Sviluppatore.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la generazione assistita di collegamenti tra casi d'uso e requisiti.
+        \item Il sistema recupera i testi e i metadati dei casi d'uso e delle specifiche dei requisiti rilevanti.
+        \item L'Agente AI analizza la corrispondenza semantica tra descrizioni dei casi d'uso e specifiche dei requisiti e formula proposte di mappatura.
+        \item Il sistema presenta allo Sviluppatore le proposte generate affinché possa accettarle, modificarle o scartarle.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Nessuna corrispondenza plausibile individuata}: il sistema informa lo Sviluppatore che non sono emerse proposte affidabili e suggerisce l'associazione esplicita.
+        \item \textbf{3b. Risposta non valida o non conforme dell'Agente AI}: il sistema segnala l'errore di elaborazione senza alterare lo stato di tracciamento esistente.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-20}{Rimozione o aggiornamento di un'associazione}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Esiste almeno un'associazione registrata nello stato di tracciamento del progetto.
+    \item \textbf{Postcondizioni}: L'associazione selezionata è stata rimossa oppure il suo stato o metadato di copertura è stato aggiornato e reso persistente.
+    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore seleziona un'associazione esistente tra caso d'uso e requisito e sceglie se rimuoverla o aggiornarne lo stato.
+        \item Il sistema verifica che l'associazione selezionata sia presente nell'archivio di tracciamento.
+        \item Il sistema elimina il collegamento oppure aggiorna lo stato e i metadati associati.
+        \item Il sistema include \texttt{UC-25} per rendere persistente la modifica e conferma l'esito allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Associazione non trovata}: il sistema notifica che il collegamento indicato non è presente nello stato corrente.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-21}{Invalidazione dei collegamenti per modifica delle fonti}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Esistono associazioni di tracciamento precedentemente registrate e sono state aggiornate le specifiche dei casi d'uso o dei requisiti.
+    \item \textbf{Postcondizioni}: I collegamenti coinvolti da modifiche alle fonti sono marcati come da rivedere (\textit{stale}) e lo stato aggiornato è reso persistente.
+    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia il controllo di impatto delle modifiche sulle associazioni esistenti.
+        \item Il sistema confronta deterministicamente lo stato corrente di casi d'uso e requisiti con le impronte o versioni registrate al momento dell'ultima mappatura.
+        \item Il sistema contrassegna come da rivedere tutte le associazioni collegate a casi d'uso o requisiti modificati o rimossi.
+        \item Il sistema include \texttt{UC-25} per salvare lo stato aggiornato e presenta allo Sviluppatore l'elenco dei collegamenti invalidati.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessuna modifica rilevata rispetto all'ultimo tracciamento}: il sistema comunica allo Sviluppatore che tutte le associazioni risultano allineate alle fonti correnti.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-22}{Verifica di copertura e coerenza di un singolo Caso d'Uso}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Precondizioni}: Il caso d'uso indicato è presente nella \glossario{Rappresentazione intermedia} e sono state acquisite le specifiche dei requisiti.
+    \item \textbf{Postcondizioni}: È stato prodotto l'esito di verifica puntuale per il singolo caso d'uso, comprensivo di copertura dei requisiti, dipendenze relazionali e coerenza semantica.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la verifica di un singolo caso d'uso specificandone l'identificativo.
+        \item Il sistema recupera il caso d'uso, le sue eventuali relazioni strutturali e i requisiti associati.
+        \item L'Agente AI valuta la rispondenza tra la descrizione del caso d'uso e le specifiche dei requisiti collegati, segnalando coperture parziali, omissioni o contraddizioni.
+        \item Il sistema restituisce allo Sviluppatore l'esito della verifica puntuale per il caso d'uso selezionato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Identificativo del caso d'uso non trovato}: il sistema interrompe la verifica e segnala l'identificativo inesistente.
+        \item \textbf{2a. Nessun requisito associato al caso d'uso}: il sistema segnala il caso d'uso come non coperto e indica i requisiti potenzialmente attinenti se disponibili.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-23}{Verifica globale di copertura e coerenza del progetto}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Precondizioni}: Sono presenti casi d'uso normalizzati nella \glossario{Rappresentazione intermedia} e specifiche dei requisiti acquisite.
+    \item \textbf{Postcondizioni}: È stato prodotto un report complessivo di verifica che evidenzia casi d'uso non coperti, requisiti non tracciati, coperture parziali, collegamenti da rivedere e contraddizioni o disallineamenti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia la verifica globale di tracciamento e coerenza sul progetto.
+        \item Il sistema individua deterministicamente i casi d'uso privi di requisiti associati, i requisiti non tracciati e i collegamenti marcati come da rivedere.
+        \item Per i collegamenti attivi, il sistema e l'Agente AI valutano la copertura e la coerenza semantica tra casi d'uso e specifiche dei requisiti.
+        \item Il sistema genera e presenta allo Sviluppatore il report globale dei rilievi e degli indicatori di copertura.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Matrice di tracciamento vuota}: il sistema segnala che non sono presenti associazioni e riporta l'elenco completo di casi d'uso e requisiti non tracciati.
+        \item \textbf{3a. Esito non verificabile automaticamente su uno o più elementi}: il sistema isola i relativi rilievi per revisione manuale senza bloccare la verifica degli altri elementi.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-24}{Consultazione e filtraggio dello stato di tracciabilità}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'archivio di tracciamento del progetto è inizializzato.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato lo stato delle associazioni e gli indicatori di tracciamento secondo i criteri di ricerca o filtro selezionati.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la consultazione dello stato di tracciabilità, impostando eventualmente filtri per caso d'uso, requisito o stato di copertura.
+        \item Il sistema legge lo stato persistito tramite componente deterministico.
+        \item Il sistema applica i filtri richiesti e organizza la vista delle associazioni e delle relative anomalie.
+        \item Il sistema mostra allo Sviluppatore i risultati della consultazione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessun dato di tracciamento presente}: il sistema comunica che non sono ancora registrate associazioni e suggerisce di avviare la mappatura.
+        \item \textbf{3a. Nessun elemento corrispondente ai filtri}: il sistema informa che nessun record soddisfa i criteri impostati.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-25}{Persistenza dello stato di tracciamento}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È disponibile una struttura aggiornata dello stato di tracciamento del progetto.
+    \item \textbf{Postcondizioni}: Lo stato di tracciamento è salvato in modo persistente e integro nell'archivio del progetto.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Il sistema valida la consistenza dello stato di tracciamento da salvare (integrità dei riferimenti e formato dei dati).
+        \item Il sistema serializza e scrive in modo atomico lo stato di tracciamento nell'archivio del progetto.
+        \item Il sistema aggiorna il metadato dell'ultimo salvataggio e conferma l'esito positivo.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Dati di tracciamento non consistenti}: il sistema annulla il salvataggio e segnala l'anomalia strutturale rilevata.
+        \item \textbf{2a. Errore di scrittura o permessi insufficienti}: il sistema interrompe la scrittura per preservare l'integrità dello stato precedente e notifica l'errore allo Sviluppatore.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-26}{Esportazione della matrice e del report di tracciabilità}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È disponibile uno stato di tracciamento del progetto ed è indicato un percorso di destinazione valido.
+    \item \textbf{Postcondizioni}: La matrice e il report di tracciabilità sono generati e salvati nel formato e nel percorso richiesti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'esportazione del tracciamento indicando formato di output e percorso di destinazione.
+        \item Il sistema recupera i dati di tracciamento e gli esiti di verifica disponibili.
+        \item Il sistema formatta il documento secondo il profilo richiesto e lo salva nel percorso indicato.
+        \item Il sistema conferma allo Sviluppatore l'avvenuta esportazione riportando il percorso del file generato.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Percorso non scrivibile o errore di I/O}: il sistema interrompe l'esportazione e restituisce un messaggio diagnostico allo Sviluppatore.
     \end{itemize}
 \end{schedauc}
 
