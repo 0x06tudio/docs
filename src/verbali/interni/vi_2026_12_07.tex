@@ -1,0 +1,144 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+
+% Margini
+\geometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- Verbale di Riunione}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{#1}}}
+\newcommand{\issueSpecCheck}[1]{\href{https://github.com/0x06tudio/SpecCheck/issues/#1}{\textit{#1}}}
+\newcommand{\linksott}[2]{\href{#1}{\uline{#2}}}
+
+\begin{minipage}{0.6\textwidth}
+    \vspace{-2cm}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \raggedleft
+    \vspace{0pt}
+    \includegraphics[width=6cm]{../../media/logo.png}
+    \vspace{1cm}
+    \small
+    \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{center}
+    {\LARGE \textbf{Verbale Riunione}}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{tabularx}{\textwidth}{l X}
+    \textbf{Versione:} & 0.2.0 \\
+    \textbf{Stato:} & Approvato \\
+    \textbf{Data:} & 2026/12/07 \\
+    \textbf{Uso:} & Interno \\
+    \textbf{Partecipanti (Presenti):} & Nicolò Beltrame, Pietro Brocadello, Alberto Cavalletto, Catalin Chirilov, Davide Colabove, Andrea Maggio \\
+    \textbf{Destinatari:} & 0x06tudio \\
+    \textbf{Modalità / Luogo:} & Online / Discord \\
+    \textbf{Ora inizio:} & 14:15 \\
+    \textbf{Ora fine:} & 17:30 \\
+    \textbf{Durata totale:} & 3 ore e 15 minuti \\
+\end{tabularx}
+
+\section*{Ordine del giorno}
+\begin{enumerate}
+    \item Suddivisione dei ruoli e avanzamento nella stesura dei documenti\vspace{-0.2cm}
+    \item Definizione degli obiettivi iniziali per il Proof of Concept (PoC)\vspace{-0.2cm}
+    \item Ridistribuzione delle ore svolte nel secondo sprint\vspace{-0.2cm}
+    \item Aggiornamento del documento \textit{Benchmark SpecCheck} delle tecnologie esplorative\vspace{-0.2cm}
+    \item Convenzioni di nomenclatura dei file per l'aggiornamento del sito web\vspace{-0.2cm}
+    \item Procedura di verifica, approvazione e merge dei documenti esterni
+\end{enumerate}
+\vspace{-0.5cm}
+
+\section*{Registro delle modifiche}
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Verificatore} & \textbf{Autore} \\ \hline
+    0.2.0 & 2026/12/09 & Correzione inerente alle versioni dei documenti descritti nel resoconto & Pietro Brocadello & Catalin Chirilov \\ \hline
+    0.1.0 & 2026/12/08 & Stesura del documento & Pietro Brocadello & Catalin Chirilov \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Resoconto della discussione}
+
+\subsection{Suddivisione dei ruoli e avanzamento dei documenti}
+Il gruppo ha fatto il punto sull'avanzamento della documentazione di baseline in vista della revisione RTB, delineando gli interventi svolti su ciascun documento:
+\begin{itemize}
+    \item \textbf{Analisi dei Requisiti (v. 0.2.1):} attività svolta da Andrea Maggio, riguardante l'eliminazione dei riferimenti alla generazione di codice (non di competenza di SpecCheck) e l'aggiornamento dei riferimenti informativi;
+    \item \textbf{Piano di Progetto (v. 0.1.2):} attività svolta da Pietro Brocadello, con il completamento della Sezione 4.2.2 (fino alla sottosezione 4.2.2.9 relativa allo Sprint 2) e la modifica della Sezione 4.2.3 (Sprint 3);
+    \item \textbf{Piano di Qualifica (v. 0.2.0):} attività svolta da Catalin Chirilov, con l'aggiunta della sottosezione 2.4 dedicata all'ambiente di validazione sperimentale (\textit{Toy Project eANCI}) e la predisposizione del capitolo 4 sugli obiettivi di qualità del prodotto;
+    \item \textbf{Norme di Progetto (v. 0.2.1):} attività svolta da Davide Colabove, relativa all'integrazione degli standard di formalizzazione dei casi d'uso, dei livelli di formalismo e dello schema intermedio.
+\end{itemize}
+
+\subsection{Obiettivi iniziali per il Proof of Concept (PoC)}
+Per avviare lo sviluppo del Proof of Concept, il gruppo ha definito l'obiettivo iniziale della pipeline di acquisizione: realizzare il parsing dei casi d'uso a partire dai formati \texttt{Mermaid}, testo e immagini \texttt{PNG}, trasformando i dati estratti in una struttura normalizzata in formato \texttt{JSON}.
+
+\subsection{Ridistribuzione delle ore svolte nel secondo sprint}
+Il gruppo ha discusso e approvato la ridistribuzione delle ore consuntivate nel corso del secondo sprint (Sprint 2). Lo scostamento rispetto al preventivo iniziale è dovuto al carico di lavoro consistente richiesto dalla preparazione e normalizzazione del dataset \textit{eANCI} per il \textit{toy project}, che ha assorbito parte delle risorse inizialmente destinate alla progettazione del PoC.
+
+\subsection{Aggiornamento del documento \textit{Benchmark SpecCheck}}
+Davide Colabove ha provveduto a sistemare i collegamenti presenti nel documento \textit{Benchmark SpecCheck} (nell'ambito degli approfondimenti sulle tecnologie esplorative) e ha aggiunto la sezione dedicata all'istanziazione del \textit{Golden Dataset} sul progetto \textit{eANCI} in sostituzione di \textit{iTrust}.
+
+\subsection{Nomenclatura dei file per l'aggiornamento del sito web}
+Per facilitare il processo automatico di generazione e aggiornamento del sito web della documentazione, il gruppo ha stabilito di adottare una convenzione uniforme per la nomenclatura dei file, utilizzando esclusivamente caratteri minuscoli e sostituendo gli spazi con il carattere underscore (\texttt{\_}).
+
+\subsection{Procedura di merge per i documenti esterni}
+In merito alla gestione del flusso di lavoro per i documenti esterni (quali \textit{Analisi dei Requisiti}, \textit{Piano di Progetto} e \textit{Piano di Qualifica}), si è deciso di procedere alla verifica e all'approvazione delle singole versioni tramite Pull Request, eseguendo tuttavia il merge sul branch principale soltanto a documento ultimato.
+
+\newpage
+
+\section{Riepilogo delle decisioni e degli impegni (To-Do)}
+
+\begin{tabularx}{\textwidth}{|c|X|X|}
+    \hline
+    \textbf{ID Decisione} & \textbf{Descrizione} & \textbf{Motivazione} \\ \hline
+    D 11.1 & Definizione dell'obiettivo iniziale del PoC: parsing da Mermaid, testo e PNG verso una struttura JSON & Stabilire una base comune e strutturata per la validazione tecnica della pipeline di acquisizione \\ \hline
+    D 11.2 & Ridistribuzione delle ore svolte nel secondo sprint & Riallineare il consuntivo all'impegno effettivamente dedicato alla preparazione del \textit{toy project eANCI} \\ \hline
+    D 11.3 & Adozione della nomenclatura dei file in formato \texttt{snake\_case} (tutto minuscolo con \texttt{\_} al posto degli spazi) & Agevolare l'aggiornamento e la pubblicazione automatica dei documenti sul sito web \\ \hline
+    D 11.4 & Verifica e approvazione delle singole versioni dei documenti esterni, con merge finale solo a documento ultimato & Garantire controllo incrementale sulla qualità evitando integrazioni parziali sul branch principale \\ \hline
+\end{tabularx}
+
+\vspace{1.5cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|c|X|c|c|c|}
+    \hline
+    \textbf{Task ID} & \textbf{Descrizione} & \textbf{Assegnato a} & \textbf{Scadenza} & \textbf{Issue} \\ \hline
+    TD 11.1 & Proseguimento documento \textit{Analisi dei Requisiti} & A rotazione* & 2026/12/18 & \issue{105} \\ \hline
+    TD 11.2 & Proseguimento documento \textit{Piano di Qualifica} & A rotazione* & 2026/12/18 & \issue{104} \\ \hline
+    TD 11.3 & Proseguimento documento \textit{Piano di Progetto} & A rotazione* & 2026/12/18 & \issue{106} \\ \hline
+    TD 11.4 & Proseguimento documento \textit{Norme di Progetto} & A rotazione* & 2026/12/18 & \issue{108} \\ \hline
+\end{tabularx}
+
+\vspace{0.3cm}
+\noindent
+{\footnotesize *L'assegnazione puntuale dei task avverrà a rotazione tra tutti i membri del gruppo in base alla pianificazione delle singole versioni.}
+
+\end{document}
