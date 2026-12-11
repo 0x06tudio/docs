@@ -21,9 +21,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Piano di Progetto}
 \newcommand{\DocSubtitle}{Capitolato C9 -- SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.1.2}
-\newcommand{\DocStatus}{Verificato}
-\newcommand{\DocDate}{2026/12/07}
+\newcommand{\DocVersion}{0.1.3}
+\newcommand{\DocStatus}{Da verificare}
+\newcommand{\DocDate}{2026/12/11}
 \newcommand{\DocUsage}{Esterno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio \\ Zucchetti S.p.A. \\ Prof. Tullio Vardanega \\ Prof. Riccardo Cardin}
 % ==============================================================================
@@ -140,6 +140,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.1.3 & 2026/12/11 & Calcolo delle ore e dei costi del preventivo dello Sprint 3 e stesura delle relative sezioni su attività, decisioni apprese e rischi attesi (Sezione 4.2.3) & Catalin Chirilov & / \\ \hline
     0.1.2 & 2026/12/07 & Ultimata Sezione 4.2.2 fino a 4.2.2.9 e modificata Sezione 4.2.3 & Pietro Brocadello & Andrea Maggio \\ \hline
     0.1.1 & 2026/11/22 & Completamento Sezione 4.2.2 e aggiunta Sezione 4.2.3 & Pietro Brocadello & Davide Colabove \\ \hline
     0.1.0 & 2026/11/22 & Stesura iniziale del documento (Sezioni 1, 2, 3, 4.1, 4.2.1 e inizio 4.2.2) & Pietro Brocadello & Nicolò Beltrame\\ \hline
@@ -710,18 +711,38 @@ la progettazione del PoC.
 \end{tabular}
 \end{table}
 
-Le attività da svolgere, definite nel verbale interno del 2026/12/07, sono:
+Questo terzo sprint è finalizzato al consolidamento della documentazione di baseline in vista della revisione RTB (prevista per il 2026/12/18) e all'avvio concreto della pipeline di acquisizione del \term{Proof of Concept}.
+
+Le attività da svolgere e le decisioni operative apprese dal \vint{2026}{12}{07} sono:
 \begin{itemize}[noitemsep]
-    \item \tbd{Da definire}
+    \item Proseguimento e completamento dei documenti della baseline RTB in vista della consegna del 2026/12/18:
+    \begin{itemize}[noitemsep]
+        \item \textit{Analisi dei Requisiti} (\issue{105}): completamento dei casi d'uso e dei requisiti, con rimozione dei riferimenti alla generazione di codice (non di competenza di SpecCheck);
+        \item \textit{Piano di Qualifica} (\issue{104}): consolidamento della sezione sull'ambiente di validazione sperimentale (\textit{Toy Project eANCI}) e completamento degli obiettivi di qualità del prodotto;
+        \item \textit{Piano di Progetto} (\issue{106}): pianificazione e consuntivazione dello Sprint 3;
+        \item \textit{Norme di Progetto} (\issue{108}): perfezionamento degli standard di formalizzazione dei casi d'uso, dei livelli di formalismo e dello schema intermedio;
+    \end{itemize}
+    \item Avvio dello sviluppo del \term{Proof of Concept} (decisione D\,11.1): implementazione della pipeline iniziale di acquisizione e parsing dei casi d'uso dai formati \texttt{Mermaid}, testo e immagini \texttt{PNG} verso una struttura normalizzata in formato \texttt{JSON};
+    \item Aggiornamento del documento \textit{Benchmark SpecCheck} delle tecnologie esplorative, completando l'istanziazione del \textit{Golden Dataset} sul progetto \textit{eANCI} in sostituzione di \textit{iTrust};
+    \item Applicazione delle decisioni organizzative e di processo stabilite dal gruppo:
+    \begin{itemize}[noitemsep]
+        \item Adozione della convenzione di nomenclatura \texttt{snake\_case} (tutto minuscolo con carattere underscore \texttt{\_} al posto degli spazi) per i file destinati all'aggiornamento automatico del sito web della documentazione (decisione D\,11.3);
+        \item Applicazione della procedura di verifica e approvazione incrementale delle singole versioni dei documenti esterni tramite Pull Request, effettuando il merge sul branch principale solo a documento ultimato (decisione D\,11.4).
+    \end{itemize}
 \end{itemize}
 
 \paragraph{Rischi attesi}
+I possibili rischi attesi per lo Sprint 3 sono:
 \begin{itemize}[noitemsep]
-    \item \tbd{Da definire}
+    \item RE1: difficoltà tecniche nello sviluppo della pipeline di ingestion e parsing multi-formato (\texttt{Mermaid}, testo e immagini \texttt{PNG}) verso lo schema \texttt{JSON} del \term{Proof of Concept};
+    \item RE2: sovraccarico o stima errata del lavoro dovuto all'elevato impegno orario pianificato (73 ore) in concomitanza con la scadenza di consegna della RTB (2026/12/18);
+    \item RE3: variabilità e non determinismo nell'estrazione strutturata da input non formalizzati (testo libero e immagini \texttt{PNG}) tramite modelli linguistici;
+    \item RP1: riduzione della disponibilità individuale dei componenti a causa degli impegni legati agli altri corsi universitari nel periodo pre-natalizio;
+    \item RA2: possibili disallineamenti o raffinamenti tardivi nella definizione dei requisiti e dei casi d'uso prima del congelamento per la RTB.
 \end{itemize}
 
 \paragraph{Preventivo}
-Inserire le ore previste per ciascun componente e ruolo:
+Si prospetta l'utilizzo delle seguenti risorse:
 
 \begin{table}[H]
 \centering
@@ -729,17 +750,25 @@ Inserire le ore previste per ciascun componente e ruolo:
 \begin{tabular}{|l|c|c|c|c|c|c|}
     \hline
     & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
-    D. Colabove &  &  & 14 &  & &  \\ \hline
-    C. Chirilov &  &  &  &  &  & 14 \\ \hline
-    A. Maggio &  &  &  & 15 &  &  \\ \hline
-    P. Brocadello &  &  &  &  & 14 &  \\ \hline
-    A. Cavalletto & 8 & &  &  &  &  \\ \hline
-    N. Beltrame &  & 8 &  &  &  &  \\ \hline
+    D. Colabove & -- & -- & 14 & -- & -- & -- \\ \hline
+    C. Chirilov & -- & -- & -- & -- & -- & 14 \\ \hline
+    A. Maggio & -- & -- & -- & 15 & -- & -- \\ \hline
+    P. Brocadello & -- & -- & -- & -- & 14 & -- \\ \hline
+    A. Cavalletto & 8 & -- & -- & -- & -- & -- \\ \hline
+    N. Beltrame & -- & 8 & -- & -- & -- & -- \\ \hline
 \end{tabular}
 \caption{Sprint 3: Preventivo}
 \end{table}
 
-Il totale preventivato per lo sprint è \textbf{73}.
+Il totale preventivato per lo sprint è \textbf{73 ore}, per un costo complessivo di \textbf{1.535\,\texteuro}, così ripartito per ruolo:
+\begin{itemize}[noitemsep]
+    \item \term{Responsabile}: 8 ore $\times$ 30\,\texteuro/h = 240\,\texteuro;
+    \item \term{Amministratore}: 8 ore $\times$ 20\,\texteuro/h = 160\,\texteuro;
+    \item \term{Analista}: 14 ore $\times$ 25\,\texteuro/h = 350\,\texteuro;
+    \item \term{Progettista}: 14 ore $\times$ 25\,\texteuro/h = 350\,\texteuro;
+    \item \term{Verificatore}: 14 ore $\times$ 15\,\texteuro/h = 210\,\texteuro;
+    \item \term{Programmatore}: 15 ore $\times$ 15\,\texteuro/h = 225\,\texteuro.
+\end{itemize}
 
 \paragraph{Consuntivo}
 Da compilare al termine dello sprint, inserendo le ore effettivamente svolte:
