@@ -1,0 +1,147 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+
+% Margini
+\geometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- Verbale di Riunione}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{#1}}}
+\newcommand{\issueSpecCheck}[1]{\href{https://github.com/0x06tudio/SpecCheck/issues/#1}{\textit{#1}}}
+\newcommand{\linksott}[2]{\href{#1}{\uline{#2}}}
+
+\begin{minipage}{0.6\textwidth}
+    \vspace{-2cm}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \raggedleft
+    \vspace{0pt}
+    \includegraphics[width=6cm]{../../media/logo.png}
+    \vspace{1cm}
+    \small
+    \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{center}
+    {\LARGE \textbf{Verbale Riunione}}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{tabularx}{\textwidth}{l X}
+    \textbf{Versione:} & 0.1.0 \\
+    \textbf{Stato:} & Approvato \\
+    \textbf{Data:} & 2026/12/11 \\
+    \textbf{Uso:} & Interno \\
+    \textbf{Partecipanti (Presenti):} & Nicolò Beltrame, Pietro Brocadello, Catalin Chirilov, Davide Colabove, Andrea Maggio \\
+    \textbf{Destinatari:} & 0x06tudio \\
+    \textbf{Modalità / Luogo:} & Online / Discord \\
+    \textbf{Ora inizio:} & 15:30 \\
+    \textbf{Ora fine:} & 16:15 \\
+    \textbf{Durata totale:} & 45 minuti \\
+\end{tabularx}
+
+\section*{Ordine del giorno}
+\begin{enumerate}
+    \item Revisione di gruppo dello stato di avanzamento del Proof of Concept (PoC)\vspace{-0.2cm}
+    \item Allineamento con il Proponente\vspace{-0.2cm}
+    \item Valutazione utilizzo di ulteriore toy project\vspace{-0.2cm}
+    \item Aggiornamento documento \textit{Analisi dei Requisiti (AdR)} con integrazione diagrammi per Area 2 (sezione 2.5) \vspace{-0.2cm}
+    \item Aggiornamento \textit{Norme di Progetto} per normare l'utilizzo di LLM nello sviluppo software\vspace{-0.2cm}
+\end{enumerate}
+\vspace{-0.5cm}
+
+\section*{Registro delle modifiche}
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Verificatore} & \textbf{Autore} \\ \hline
+    0.1.0 & 2026/12/11 & Prima stesura del documento & Pietro Brocadello & Davide Colabove \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Resoconto della discussione}
+
+\subsection{Revisione di gruppo dello stato di avanzamento del Proof of Concept (PoC)}
+Il gruppo ha fatto il punto sull'avanzamento dello sviluppo del Proof of Concept (PoC) revisionando le modifiche alla codebase presentate da Pietro Broccadello:
+\begin{itemize}
+    \item \textbf{\textit{Main} branch:} in data odierna nessun aggiornamento proposto dal membro sopraccitato alla codebase ha raggiunto il branch di produzione, l'ultima modifica riportata sono stati i merge dai precedenti branch \textit{develop} e \textit{feat/close-toy-project-eanci};
+    \item \textbf{\textit{feat/uc-req-poc-vertical} branch:} viene definita per la prima volta la struttura d'elezione della repository come segue:
+    \begin{itemize}
+        \item \textbf{\texttt{commands/}:} contiene il file \texttt{speccheck-uc-req.md} e definisce i comandi personalizzati attivabili in OpenCode per avviare il flusso di verifica verticale tra casi d'uso e requisiti;
+        \item \textbf{\texttt{plugins/}:} contiene il file \texttt{speccheck.ts} e implementa il plugin TypeScript per OpenCode destinato alle operazioni deterministiche di analisi e alla presentazione dei risultati;
+        \item \textbf{\texttt{scripts/}:} contiene gli script Bash e PowerShell (\texttt{install-opencode.sh}, \texttt{install-opencode.ps1}, \texttt{speccheck-sidecar.sh}, \texttt{speccheck-sidecar.ps1}) per installare in modo unitario i componenti di SpecCheck in OpenCode e gestire l'eseguibile esterno di supporto (\textit{sidecar});
+        \item \textbf{\texttt{skills/}:} include la sottocartella \texttt{speccheck-uc-req/} con il file \texttt{SKILL.md}, che raccoglie le istruzioni dichiarative per guidare l'agente LLM nella lettura e verifica di rispondenza tra casi d'uso e requisiti;
+        \item \textbf{\texttt{tools/}:} contiene il file \texttt{speccheck\_uc\_req.ts} e implementa i tool programmatici richiamabili dall'agente a supporto della pipeline di verifica tra casi d'uso e requisiti.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Allineamento con il Proponente}
+Il gruppo ha valutato lo stato di avanzamento del Proof of Concept (PoC) essere abbastanza maturo da poter richiedere una revisione informale con il Proponente Zucchetti S.p.A. in particolare per allinearci sulla dimostrazione della funzionalità attraverso il solo \textit{toy project} d'elezione: \textit{eAnci}. 
+In caso contrario il gruppo dovrà provvedere ad individuare (o creare) un ulteriore \textit{toy project} per dimostrare la natura modulare del Proof of Concept (PoC) di \textit{SpecCheck}.
+Il gruppo si riserva metà della settimana del 2026/12/14 - 2026/12/20 per ultimare il progetto e richiedere un'incontro online con il Proponente.
+
+\subsection{Valutazione utilizzo di ulteriore toy project}
+Come introdotto al punto precedente il gruppo ha valutato necessario chiarire con il Proponente se l'utilizzo di un unico \textit{toy project} sia sufficiente per la fase PoC.
+Cio' nasce dalla naturale obbiezione che potrebbe sorgere in sede di RTB per quanto riguarda l'utilizzo di un solo \textit{toy project}, facendo trasparire la possibilità che \textit{SpecCheck} possa essere solo un hard-coded tool per \textit{eAnci}.
+
+\subsection{Aggiornamento documento \textit{Analisi dei Requisiti (AdR)} con integrazione diagrammi per Area 2 (sezione 2.5)}
+Il membro del gruppo Andrea Maggio durante l'incontro odierno ha mostrato per fini educativi e portato a termine l'inserimento dei diagrammi Mermaid per i casi d'uso della sezione a cui egli stesso ha lavorato (2.5): Area 2.
+
+\subsection{Aggiornamento \textit{Norme di Progetto} per normare l'utilizzo di LLM nello sviluppo software}
+Come discusso nella lezione pratica odierna di Ingegneria della Software, il gruppo ha deciso di comune accordo di aggiornare le \textit{Norme di Progetto} al fine di normare l'utilizzo di LLM ed Agenti nell'ambito dello sviluppo software del progetto SpecCheck.
+Alcuni suggerimenti annotati: 
+\begin{itemize}
+        \item \textbf{Complessità ciclomatica:} metrica che misura il numero di cammini linearmente indipendenti nel flusso di controllo, utile a limitare la complessità strutturale e mantenere il codice generato semplice e manutenibile.
+        \item \textbf{Mutation test:} tecnica che introduce piccole alterazioni artificiali nel codice per verificare che i test riescano a rilevarle, misurando l'efficacia reale della suite oltre la semplice copertura.
+        \item \textbf{Coverage test:} misurazione della percentuale di codice (istruzioni e rami decisionali) esercitata dalla suite di test, per garantire un'adeguata verifica del comportamento prodotto.
+\end{itemize}
+Questi componenti forniranno la base per la creazione di un gate per la complessità ciclomatica.
+\newpage
+
+\section{Riepilogo delle decisioni e degli impegni (To-Do)}
+
+\begin{tabularx}{\textwidth}{|c|X|X|}
+    \hline
+    \textbf{ID Decisione} & \textbf{Descrizione} & \textbf{Motivazione} \\ \hline
+    D 12.1 & Definizione della struttura d'elezione della repository \textit{SpecCheck} (\texttt{commands/}, \texttt{plugins/}, \texttt{scripts/}, \texttt{skills/}, \texttt{tools/}) & Organizzare in modo modulare comandi, plugin, script di installazione/sidecar, skill e tool programmatici per la pipeline del PoC in OpenCode \\ \hline
+    D 12.2 & Richiesta di revisione informale con il Proponente (Zucchetti S.p.A.) nella settimana 2026/12/14 -- 2026/12/20 & Validare lo stato di avanzamento del PoC e chiarire se il solo \textit{toy project eAnci} sia sufficiente in vista della RTB o se sia necessario introdurne un secondo \\ \hline
+    D 12.3 & Aggiornamento delle \textit{Norme di Progetto} per normare l'utilizzo di LLM e Agenti nello sviluppo software & Definire regole e metriche di controllo (complessità ciclomatica, mutation test, coverage test) come base per un quality gate sul codice prodotto \\ \hline
+\end{tabularx}
+
+\vspace{1.5cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|c|X|c|c|c|}
+    \hline
+    \textbf{Task ID} & \textbf{Descrizione} & \textbf{Assegnato a} & \textbf{Scadenza} & \textbf{Issue} \\ \hline
+    TD 12.1 & Rinominare Assets/ in assets/ per uniformarla alle altre cartelle & Nicolò Beltrame & 2026/12/18 & \issueSpecCheck{7} \\ \hline
+    TD 12.2 & Contattare proponente per dimostrazione stato di avanzamento & Alberto Cavalletto & 2026/12/15 & \issue{112} \\ \hline
+    TD 12.3 & Aggiornare \textit{Norme di Progetto} per normare utilizzo degli LLM nello sviluppo software & Pietro Broccadello & 2026/12/16 & \issue{113} \\ \hline
+\end{tabularx} 
+
+\end{document}
