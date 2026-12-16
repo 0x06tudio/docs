@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.6.0 \\ \hline
+        \textbf{Versione} & 0.7.0 \\ \hline
         \textbf{Stato} & In Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,7 +105,8 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
-    0.6.0 & 2026/12/15 & Catalin Chirilov & / & Aggiunti casi d'uso per l'Area 3 con i relativi diagrammi UML e tabella che descrive gli elementi dei casi d'uso \\ \hline
+    0.7.0 & 2026/12/15 & Davide Colabove & / & Aggiunti casi d'uso per l'Area 4 e corretta sintassi per diagrammi UC-18, UC-20, UC-21 \\ \hline
+    0.6.0 & 2026/12/15 & Catalin Chirilov & Davide Colabove & Aggiunti casi d'uso per l'Area 3 con i relativi diagrammi UML e tabella che descrive gli elementi dei casi d'uso \\ \hline
     0.5.1 & 2026/12/11 & Andrea Maggio & Davide Colabove & Aggiunti diagrammi UML per l'Area 2 \\ \hline 
     0.5.0 & 2026/12/09 & Catalin Chirilov & Davide Colabove & Aggiunti diagrammi UML per l'Area 1 \\ \hline
     0.4.0 & 2026/12/09 & Davide Colabove & / & Aggiunti i casi d'uso dell'Area 5: Dashboard e configurazione \\ \hline
@@ -689,13 +690,13 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Sono disponibili sia i casi d'uso estratti sia le specifiche dei requisiti acquisite.
     \item \textbf{Postcondizioni}: Il collegamento di tracciabilità tra il caso d'uso e il requisito (anche in cardinalità molti-a-molti) è registrato e reso persistente nello stato di tracciamento del progetto.
-    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Inclusioni}: \uc{UC-25} (Persistenza dello stato di tracciamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore indica l'associazione da creare o aggiornare tra un identificativo di caso d'uso e uno o più identificativi di requisito (o viceversa).
         \item Il sistema verifica deterministicamente che gli identificativi coinvolti esistano nei rispettivi insiemi censiti.
         \item Il sistema crea o aggiorna l'associazione di tracciabilità registrando i relativi metadati di riferimento.
-        \item Il sistema include \texttt{UC-25} per salvare lo stato aggiornato e conferma l'avvenuta registrazione allo Sviluppatore.
+        \item Il sistema include \uc{UC-25} per salvare lo stato aggiornato e conferma l'avvenuta registrazione allo Sviluppatore.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -741,13 +742,13 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Esiste almeno un'associazione registrata nello stato di tracciamento del progetto.
     \item \textbf{Postcondizioni}: L'associazione selezionata è stata rimossa oppure il suo stato o metadato di copertura è stato aggiornato e reso persistente.
-    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Inclusioni}: \uc{UC-25} (Persistenza dello stato di tracciamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore seleziona un'associazione esistente tra caso d'uso e requisito e sceglie se rimuoverla o aggiornarne lo stato.
         \item Il sistema verifica che l'associazione selezionata sia presente nell'archivio di tracciamento.
         \item Il sistema elimina il collegamento oppure aggiorna lo stato e i metadati associati.
-        \item Il sistema include \texttt{UC-25} per rendere persistente la modifica e conferma l'esito allo Sviluppatore.
+        \item Il sistema include \uc{UC-25} per rendere persistente la modifica e conferma l'esito allo Sviluppatore.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -766,13 +767,13 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Esistono associazioni di tracciamento precedentemente registrate e sono state aggiornate le specifiche dei casi d'uso o dei requisiti.
     \item \textbf{Postcondizioni}: I collegamenti coinvolti da modifiche alle fonti sono marcati come da rivedere (\textit{stale}) e lo stato aggiornato è reso persistente.
-    \item \textbf{Inclusioni}: \texttt{UC-25} (\textit{Persistenza dello stato di tracciamento}).
+    \item \textbf{Inclusioni}: \uc{UC-25} (Persistenza dello stato di tracciamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia il controllo di impatto delle modifiche sulle associazioni esistenti.
         \item Il sistema confronta deterministicamente lo stato corrente di casi d'uso e requisiti con le impronte o versioni registrate al momento dell'ultima mappatura.
         \item Il sistema contrassegna come da rivedere tutte le associazioni collegate a casi d'uso o requisiti modificati o rimossi.
-        \item Il sistema include \texttt{UC-25} per salvare lo stato aggiornato e presenta allo Sviluppatore l'elenco dei collegamenti invalidati.
+        \item Il sistema include \uc{UC-25} per salvare lo stato aggiornato e presenta allo Sviluppatore l'elenco dei collegamenti invalidati.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -991,9 +992,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
 
 \begin{figure}[htbp]
     \centering
-    \makebox[\textwidth][c]{%
-        \includegraphics[width=1.25\textwidth, height=0.85\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-29.png}%
-    }
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-29.png}
     \caption{Diagramma dei casi d'uso -- UC-29: Attivazione contestuale autonoma di una Skill da linguaggio naturale}
     \label{fig:uc-29}
 \end{figure}
@@ -1229,10 +1228,125 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \caption{Diagramma dei casi d'uso -- UC-38: Diagnostica operativa (Health Check) della Toolchain nell'Harness}
     \label{fig:uc-38}
 \end{figure}
+
+\subsection{Area 4 -- Verifica di conformità}
+
+\begin{schedauc}{UC-39}{Analisi strutturale del codice sorgente e comprensione del comportamento}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo e il repository contiene codice sorgente accessibile nel perimetro del progetto.
+    \item \textbf{Postcondizioni}: La struttura sintattica del codice sorgente è stata estratta deterministicamente dal \glossario{Sidecar} e il comportamento effettivo dei moduli o delle funzioni analizzate è stato sintetizzato in modo strutturato senza saturare la \glossario{Context window}.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'analisi del comportamento del codice sorgente su un file, un modulo o l'intero perimetro di progetto.
+        \item Il \glossario{Sidecar} analizza deterministicamente i file sorgente (es. tramite \glossario{AST}) estraendo classi, funzioni, firme ed elementi strutturali rilevanti senza ricorrere all'\glossario{LLM} per il parsing sintattico.
+        \item Il sistema seleziona gli estratti strutturali pertinenti e invoca l'\glossario{LLM} (locale o remoto) con un prompt mirato e compatto per dedurre il comportamento effettivo implementato dal codice.
+        \item Il sistema valida e restituisce il riepilogo del comportamento osservato per ciascun elemento analizzato, corredato dai riferimenti ai file sorgente.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Linguaggio o file sorgente non supportato dal parser strutturale}: il \glossario{Sidecar} segnala il file non analizzabile deterministicamente e applica un fallback controllato o lo esclude dal perimetro notificandolo allo Sviluppatore.
+        \item \textbf{3a. Estratto troppo esteso rispetto al budget di token}: il sistema frammenta l'analisi per singole unità o funzioni mantenendo il payload entro i limiti di contesto del modello attivo.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-40}{Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Sono disponibili i casi d'uso acquisiti e le relative specifiche dei requisiti (o la \glossario{Rappresentazione intermedia} e lo stato di tracciamento) nonché il codice sorgente da verificare.
+    \item \textbf{Postcondizioni}: È stato eseguito il controllo informale di rispondenza tra il comportamento del codice prodotto, le specifiche dei requisiti e i casi d'uso, producendo rilievi classificati e salvati nel modello dati condiviso.
+    \item \textbf{Inclusioni}: \uc{UC-39} (Analisi strutturale del codice sorgente e comprensione del comportamento).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia la verifica di conformità del codice prodotto rispetto ai casi d'uso e alle specifiche dei requisiti (sull'intero progetto o su un sottoinsieme mirato).
+        \item Il sistema recupera i casi d'uso, le specifiche dei requisiti collegate e il comportamento del codice estratto tramite \uc{UC-39}.
+        \item Il sistema confronta il comportamento dedotto dal codice con quanto richiesto dalle specifiche e dai casi d'uso, valutando la rispondenza semantica anche in presenza di descrizioni informali dei casi d'uso.
+        \item Il sistema assegna a ciascun elemento verificato uno stato di conformità (conformità piena, copertura parziale, contraddizione o non conformità) e salva l'esito nel report condiviso del \glossario{Sidecar}.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Specifiche dei requisiti o tracciamento assenti}: il sistema segnala la mancanza delle specifiche di riferimento e consente di procedere a un controllo esplorativo diretto sui soli casi d'uso disponibili con apposito avviso.
+        \item \textbf{3a. Risposta dell'LLM non conforme allo schema strutturato}: il sistema tenta una nuova generazione vincolata o isola l'elemento come non verificato automaticamente senza interrompere l'intero controllo.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-41}{Rilevazione di porzioni di codice non tracciate da specifiche}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: È in corso o è stata completata l'analisi del codice sorgente (\uc{UC-39}) ed è disponibile l'insieme delle specifiche o dei casi d'uso censiti nel progetto.
+    \item \textbf{Postcondizioni}: Le funzionalità, i moduli o gli endpoint presenti nel codice sorgente ma privi di corrispondenza nelle specifiche sono stati individuati e registrati come rilievi di codice non tracciato.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Durante la verifica del codice sorgente, il sistema incrocia gli elementi o comportamenti individuati nel codice con i casi d'uso e i requisiti censiti.
+        \item Il sistema individua le porzioni di codice che implementano funzionalità o comportamenti non riconducibili ad alcuna specifica formale o caso d'uso.
+        \item Il sistema classifica tali elementi come codice non tracciato e registra il rilievo con il riferimento al file sorgente e alla sintesi del comportamento rilevato.
+        \item Il sistema rende disponibili i rilievi di codice non tracciato per la consultazione e la gestione da parte dello Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessun comportamento non tracciato rilevato}: il sistema registra che tutto il codice analizzato è riconducibile alle specifiche censite.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-42}{Consultazione e ispezione dei rilievi di conformità}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È stata eseguita almeno una verifica di conformità (\uc{UC-40} o \uc{UC-41}) ed è disponibile un report di esito salvato dal \glossario{Sidecar}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha consultato i rilievi di conformità, i relativi stati, le motivazioni e i riferimenti puntuali a casi d'uso, requisiti e codice sorgente.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede la visualizzazione dei rilievi emersi dalla verifica di conformità, filtrando eventualmente per stato (coperto, parziale, in contraddizione, non tracciato), caso d'uso, requisito o file sorgente.
+        \item Il \glossario{Sidecar} legge il report dei risultati e restituisce l'elenco dei rilievi coerenti con i criteri selezionati.
+        \item Lo Sviluppatore ispeziona il dettaglio di un singolo rilievo per esaminarne la motivazione dell'esito, l'eventuale discrepanza riscontrata e i riferimenti alle fonti e al codice.
+        \item Lo Sviluppatore prosegue l'ispezione su altri rilievi o passa alla gestione delle non conformità (\uc{UC-43}).
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Nessun report di verifica disponibile}: il sistema informa che non sono presenti rilievi salvati e suggerisce di avviare la verifica (\uc{UC-40}).
+        \item \textbf{2a. Nessun rilievo corrispondente ai filtri impostati}: il sistema notifica l'assenza di elementi per il filtro scelto e consente di ampliare la ricerca.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-43}{Gestione e tracciamento delle non conformità rilevate}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: Sono presenti rilievi di non conformità, copertura parziale, contraddizione o codice non tracciato (\uc{UC-40} o \uc{UC-41}) ispezionabili dal sistema.
+    \item \textbf{Postcondizioni}: Per ciascuna non conformità trattata è stato registrato o aggiornato lo stato di gestione, una nota o decisione operativa e l'eventuale intervento correttivo su codice o specifiche è stato avviato o verificato.
+    \item \textbf{Inclusioni}: \uc{UC-42} (Consultazione e ispezione dei rilievi di conformità).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore seleziona una o più non conformità emerse dalla verifica (\uc{UC-42}).
+        \item Il sistema mostra le opzioni di gestione disponibili per il rilievo (es. segnare come da correggere, accettare/giustificare lo scostamento o rinviare la revisione) e consente di annotare una motivazione.
+        \item Lo Sviluppatore indica l'azione scelta: se l'anomalia deriva dal codice o dalla specifica, applica o richiede l'intervento correttivo sul relativo artefatto; se deriva da una specifica incompleta o obsoleta, aggiorna la specifica o il tracciamento.
+        \item Il \glossario{Sidecar} aggiorna in modo persistente lo stato della non conformità e, su richiesta dello Sviluppatore, riesegue la verifica sull'elemento interessato per confermare la risoluzione.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Codice non tracciato riconosciuto come legittimo}: lo Sviluppatore contrassegna il rilievo come revisionato/accettato o avvia l'allineamento delle specifiche affinché il comportamento sia formalmente tracciato.
+        \item \textbf{4a. Riesecuzione con non conformità ancora presente}: il sistema mantiene il rilievo aperto, aggiorna la motivazione con l'esito più recente e lo evidenzia per ulteriori interventi.
+    \end{itemize}
+\end{schedauc}
+
+\begin{schedauc}{UC-44}{Esportazione del report di verifica di conformità}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È disponibile un esito di verifica di conformità generato dal \glossario{Sidecar} ed è indicato un percorso di destinazione valido.
+    \item \textbf{Postcondizioni}: Il report contenente stati di conformità, rilievi, motivazioni e riferimenti ai file è stato generato e salvato nel formato e nel percorso richiesti.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'esportazione del report di verifica di conformità indicando formato (es. JSON, \glossario{SARIF} o formato leggibile) e percorso di output.
+        \item Il \glossario{Sidecar} recupera i dati consolidati della verifica e ne verifica la completezza strutturale.
+        \item Il sistema serializza il report nel formato richiesto e lo scrive nel percorso indicato.
+        \item Il sistema conferma l'avvenuta esportazione riportando il percorso del file generato e il riepilogo dei rilievi inclusi.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Nessun dato di verifica disponibile}: il sistema interrompe l'esportazione e segnala che occorre eseguire prima il controllo di conformità (\uc{UC-40}).
+        \item \textbf{3a. Errore di scrittura o percorso non accessibile}: il sistema annulla il salvataggio e notifica l'errore di file system allo Sviluppatore.
+    \end{itemize}
+\end{schedauc}
+
 \newpage
 \subsection{Area 5 -- Dashboard e configurazione}
 
-\begin{schedauc}{UC-39}{Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
+\begin{schedauc}{UC-45}{Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo e sono disponibili i dati di analisi o tracciabilità generati dal \glossario{Sidecar}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato sulla \glossario{Dashboard} testuale (\glossario{TUI}) lo stato di avanzamento complessivo, la copertura tra casi d'uso, specifiche e codice sorgente e le discrepanze rilevate a partire dalla fonte dati condivisa.
@@ -1250,11 +1364,11 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-40}{Ispezione del dettaglio di copertura e delle discrepanze}
+\begin{schedauc}{UC-46}{Ispezione del dettaglio di copertura e delle discrepanze}
     \item \textbf{Attore principale}: Sviluppatore.
-    \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-39} o \uc{UC-41}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
+    \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-45} o \uc{UC-47}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha ispezionato i dettagli puntuali di copertura, le motivazioni dell'esito e i riferimenti alle specifiche o al codice sorgente per gli elementi selezionati.
-    \item \textbf{Inclusioni}: \uc{UC-39} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-41} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
+    \item \textbf{Inclusioni}: \uc{UC-45} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-47} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore seleziona una categoria di copertura o una specifica discrepanza evidenziata sulla \glossario{Dashboard}.
@@ -1269,7 +1383,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-41}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
+\begin{schedauc}{UC-47}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: È disponibile un report strutturato valido generato dal \glossario{Sidecar} e sono soddisfatte le precondizioni per l'accesso alla \glossario{Dashboard}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha generato o aperto la \glossario{Dashboard} grafica (report HTML autocontenuto o interfaccia servita tramite \glossario{Bridge} locale) alimentata dallo stesso modello dati della \glossario{TUI}.
@@ -1287,7 +1401,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-42}{Selezione e configurazione del modello LLM (locale o remoto)}
+\begin{schedauc}{UC-48}{Selezione e configurazione del modello LLM (locale o remoto)}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: L'ambiente di progetto \textbf{SpecCheck} è inizializzato (\uc{UC-02}) e accessibile tramite l'\glossario{Agente CLI} o la configurazione della \glossario{Toolchain}.
@@ -1306,7 +1420,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-43}{Monitoraggio del consumo di token e del budget per i modelli remoti}
+\begin{schedauc}{UC-49}{Monitoraggio del consumo di token e del budget per i modelli remoti}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: È configurato un modello \glossario{LLM} remoto soggetto a un tetto massimo di costo o budget ed è attiva la rilevazione dei consumi.
@@ -1324,7 +1438,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-44}{Configurazione dei parametri della Dashboard e del Bridge locale}
+\begin{schedauc}{UC-50}{Configurazione dei parametri della Dashboard e del Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente \textbf{SpecCheck} è installato e la configurazione del progetto è accessibile.
     \item \textbf{Postcondizioni}: Le impostazioni della \glossario{Dashboard} e del \glossario{Bridge} locale sono aggiornate e validate secondo i vincoli di sicurezza del sistema.
