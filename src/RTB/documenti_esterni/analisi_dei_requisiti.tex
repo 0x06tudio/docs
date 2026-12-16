@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.5.1 \\ \hline
+        \textbf{Versione} & 0.6.0 \\ \hline
         \textbf{Stato} & In Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.6.0 & 2026/12/15 & Catalin Chirilov & / & Aggiunti casi d'uso per l'Area 3 con i relativi diagrammi UML e tabella che descrive gli elementi dei casi d'uso \\ \hline
     0.5.1 & 2026/12/11 & Andrea Maggio & Davide Colabove & Aggiunti diagrammi UML per l'Area 2 \\ \hline 
     0.5.0 & 2026/12/09 & Catalin Chirilov & Davide Colabove & Aggiunti diagrammi UML per l'Area 1 \\ \hline
     0.4.0 & 2026/12/09 & Davide Colabove & / & Aggiunti i casi d'uso dell'Area 5: Dashboard e configurazione \\ \hline
@@ -225,6 +226,35 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \item \textbf{Area 5 -- Dashboard e configurazione}: visualizzazione dello stato di avanzamento e della copertura sulla dashboard, selezione dei modelli LLM (locali o remoti).
 \end{enumerate}
 
+\subsection{Riepilogo degli elementi citati nei Casi d'Uso}
+La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti, componenti architetturali e meccanismi di controllo richiamati all'interno delle schede dei casi d'uso, sintetizzandone il ruolo nel contesto operativo di \textbf{SpecCheck}.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabularx}{\textwidth}{|p{3.4cm}|p{2.5cm}|X|}
+        \hline
+        \textbf{\textcolor{primaryColor}{Elemento}} & \textbf{\textcolor{primaryColor}{Categoria}} & \textbf{\textcolor{primaryColor}{Descrizione e ruolo nei Casi d'Uso}} \\ \hline
+        Sviluppatore & Attore principale & Utente tecnico che avvia i flussi di specifica, configura i modelli e consulta gli esiti di tracciamento e verifica tramite CLI o dashboard. \\ \hline
+        LLM / Agente AI & Attore secondario & Modello linguistico (locale o remoto) orchestrato dal sistema per estrazione multimodale, proposte di mappatura, pianificazione e analisi semantica. \\ \hline
+        Harness / Agente CLI & Ambiente ospite & Ambiente di esecuzione dell'agente da riga di comando (es. \glossario{OpenCode}) che gestisce la \glossario{Context window} e ospita le estensioni di \textbf{SpecCheck}. \\ \hline
+        Toolchain SpecCheck & Pacchetto estensioni & Insieme unitario composto da \glossario{Skill}, \glossario{Comando}{Comandi}, \glossario{Tool} e \glossario{Sidecar} / \glossario{Plugin} installato nell'ambiente di sviluppo. \\ \hline
+        Sidecar / Plugin & Componente deterministico & Eseguibile o plug-in locale che gestisce in modo deterministico parsing, validazione, checksum, persistenza dello stato e slicing del contesto. \\ \hline
+        Skill & Artefatto procedurale & File Markdown in linguaggio naturale che istruisce l'agente sulle best practice e sulle procedure operative, caricato dinamicamente nel contesto. \\ \hline
+        Comando & Flusso vincolato & Skill attivata esplicitamente dall'utente tramite sintassi dedicata per imporre all'agente una sequenza determinata di passi operativi. \\ \hline
+        Tool & Interfaccia deterministica & Funzione esposta all'agente tramite \glossario{JSON Schema} per interrogare o modificare in modo controllato lo stato del progetto tramite il Sidecar. \\ \hline
+        Rappresentazione intermedia (IR) & Modello dati canonico & Documento JSON normalizzato e indipendente dal formato sorgente (Markdown, Mermaid, PlantUML, XMI, PNG) che raccoglie attori, casi d'uso e relazioni. \\ \hline
+        JSON Schema & Vincolo strutturale & Schema formale utilizzato per validare sia l'integrità della Rappresentazione intermedia sia i parametri delle chiamate ai Tool. \\ \hline
+        Matrice e stato di tracciamento & Archivio persistente & Struttura dati gestita dal Sidecar che mantiene i collegamenti molti-a-molti tra casi d'uso, requisiti e relative impronte di integrità. \\ \hline
+        AGENTS.md & File di guida contesto & Documento di progetto mantenuto sincronizzato da \textbf{SpecCheck} per fornire all'agente i vincoli architetturali e le regole di specifica. \\ \hline
+        Checksum & Meccanismo di integrità & Impronta crittografica (es. \texttt{SHA-256}) usata per garantire l'\glossario{Idempotenza}, rilevare modifiche incrementali e invalidare collegamenti obsoleti. \\ \hline
+        Dashboard (TUI / Grafica) e Bridge & Interfaccia di consultazione & Viste testuali a terminale o grafiche in HTML (alimentate tramite \glossario{Bridge} locale su \texttt{127.0.0.1}) per esplorare copertura e discrepanze. \\ \hline
+    \end{tabularx}
+    \caption{Elementi, attori e componenti architetturali richiamati nei Casi d'Uso.}
+    \label{tab:elementi-casi-uso}
+\end{table}
+
+\newpage
 \subsection{Area 1 -- Acquisizione e validazione delle specifiche}
 
 \begin{schedauc}{UC-01}{Caricamento specifica dei Casi d'Uso in formato Markdown}
@@ -244,7 +274,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-01.jpg}
     \caption{Diagramma dei casi d'uso -- UC-01: Caricamento specifica dei Casi d'Uso in formato Markdown}
@@ -269,7 +299,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-02.jpg}
     \caption{Diagramma dei casi d'uso -- UC-02: Inizializzazione dell'ambiente di specifica nel progetto}
@@ -294,7 +324,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-03.jpg}
     \caption{Diagramma dei casi d'uso -- UC-03: Acquisizione batch di una directory di specifiche}
@@ -319,7 +349,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-04.jpg}
     \caption{Diagramma dei casi d'uso -- UC-04: Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
@@ -345,7 +375,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-05.jpg}
     \caption{Diagramma dei casi d'uso -- UC-05: Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
@@ -371,7 +401,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-06.jpg}
     \caption{Diagramma dei casi d'uso -- UC-06: Importazione modello UML in formato XMI}
@@ -398,7 +428,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-07.jpg}
     \caption{Diagramma dei casi d'uso -- UC-07: Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
@@ -423,7 +453,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-08.jpg}
     \caption{Diagramma dei casi d'uso -- UC-08: Conversione e normalizzazione nella Rappresentazione intermedia JSON}
@@ -448,7 +478,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-09.jpg}
     \caption{Diagramma dei casi d'uso -- UC-09: Validazione strutturale tramite JSON Schema}
@@ -473,7 +503,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-10.jpg}
     \caption{Diagramma dei casi d'uso -- UC-10: Verifica di completezza e coerenza semantica delle specifiche}
@@ -497,7 +527,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-11.jpg}
     \caption{Diagramma dei casi d'uso -- UC-11: Sanitizzazione delle specifiche contro Prompt Injection}
@@ -522,7 +552,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-12.jpg}
     \caption{Diagramma dei casi d'uso -- UC-12: Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
@@ -547,7 +577,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-13.jpg}
     \caption{Diagramma dei casi d'uso -- UC-13: Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
@@ -571,7 +601,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-14.jpg}
     \caption{Diagramma dei casi d'uso -- UC-14: Consultazione e ispezione delle specifiche acquisite}
@@ -596,7 +626,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-15.jpg}
     \caption{Diagramma dei casi d'uso -- UC-15: Esportazione della Rappresentazione intermedia validata}
@@ -623,7 +653,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-16.png}
     \caption{Diagramma dei casi d'uso -- UC-16: Estrazione degli identificativi e delle relazioni dei Casi d'Uso}
@@ -648,7 +678,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-17.png}
     \caption{Diagramma dei casi d'uso -- UC-17: Acquisizione e segmentazione delle specifiche dei requisiti}
@@ -674,10 +704,10 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-18.png}
-    \caption{Diagramma dei casi d'uso -- UC-18: Associazoine esplicita tra Caso d'Uso e Requisito}
+    \caption{Diagramma dei casi d'uso -- UC-18: Associazione esplicita tra Caso d'Uso e Requisito}
     \label{fig:uc-18}
 \end{figure}
 
@@ -700,7 +730,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-19.png}
     \caption{Diagramma dei casi d'uso -- UC-19: Generazione assistita di proposte di mappatura}
@@ -725,7 +755,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-20.png}
     \caption{Diagramma dei casi d'uso -- UC-20: Rimozione o aggiornamento di un'associazione}
@@ -750,7 +780,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-21.png}
     \caption{Diagramma dei casi d'uso -- UC-21: Invalidazione dei collegamenti per modifica delle fonti}
@@ -776,7 +806,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-22.png}
     \caption{Diagramma dei casi d'uso -- UC-22: Verifica di copertura e coerenza di un singolo Caso d'Uso}
@@ -802,7 +832,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-23.png}
     \caption{Diagramma dei casi d'uso -- UC-23: Verifica globale di copertura e coerenza del progetto}
@@ -827,7 +857,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-24.png}
     \caption{Diagramma dei casi d'uso -- UC-24: Consultazione e filtraggio dello stato di tracciabilità}
@@ -851,13 +881,12 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-25.png}
     \caption{Diagramma dei casi d'uso -- UC-25: Persistenza dello stato di tracciamento}
     \label{fig:uc-25}
 \end{figure}
-
 
 \begin{schedauc}{UC-26}{Esportazione della matrice e del report di tracciabilità}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -876,16 +905,334 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-26.png}
     \caption{Diagramma dei casi d'uso -- UC-26: Esportazione della matrice e del report di tracciabilità}
     \label{fig:uc-26}
 \end{figure}
 \newpage
+\subsection{Area 3 -- Orchestrazione e gestione dei flussi di specifica}
+
+\begin{schedauc}{UC-27}{Installazione e registrazione unitaria della Toolchain nell'Harness}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} (\glossario{OpenCode} o strumento compatibile) è installato sul sistema e il pacchetto di distribuzione di \textbf{SpecCheck} è disponibile localmente.
+    \item \textbf{Postcondizioni}: Le \glossario{Skill}, i comandi strutturati, gli schemi dei \glossario{Tool} e il componente deterministico \glossario{Sidecar} / \glossario{Plugin} sono installati, registrati e pronti all'uso nell'ambiente dell'agente.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia lo script unitario di installazione (Bash o PowerShell) fornito con \textbf{SpecCheck}.
+        \item Il sistema rileva il sistema operativo e l'installazione dell'\glossario{Harness}, verificando i prerequisiti di runtime necessari.
+        \item Il sistema copia i file Markdown delle \glossario{Skill} e dei \glossario{Comando} nelle directory riconosciute dall'\glossario{Agente CLI}.
+        \item Il sistema installa l'eseguibile o \glossario{Plugin} deterministico (\glossario{Sidecar}) e registra gli schemi \glossario{JSON Schema} dei \glossario{Tool} nella configurazione dell'\glossario{Harness}.
+        \item Il sistema esegue una verifica post-installazione della raggiungibilità del \glossario{Sidecar} e conferma l'attivazione unitaria allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Ambiente Harness non rilevato o prerequisiti assenti}: il sistema interrompe l'installazione e segnala i componenti mancanti o il percorso di configurazione da specificare esplicitamente.
+        \item \textbf{3a. Installazione precedente già presente}: il sistema aggiorna i soli artefatti gestiti da \textbf{SpecCheck} preservando le configurazioni personali preesistenti dello Sviluppatore.
+        \item \textbf{5a. Controllo di integrità post-installazione fallito}: il sistema segnala il sottosistema non registrato correttamente ed esegue il rollback delle modifiche apportate.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-27.png}
+    \caption{Diagramma dei casi d'uso -- UC-27: Installazione e registrazione unitaria della Toolchain nell'Harness}
+    \label{fig:uc-27}
+\end{figure}
+
+\begin{schedauc}{UC-28}{Invocazione esplicita di un Comando strutturato di flusso operativo}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: La \glossario{Toolchain} di \textbf{SpecCheck} è installata nell'\glossario{Harness} (\uc{UC-27}) e l'ambiente di specifica del progetto è inizializzato (\uc{UC-02}).
+    \item \textbf{Postcondizioni}: L'\glossario{Agente AI} ha eseguito il flusso operativo vincolato associato al comando invocato, aggiornando gli artefatti di specifica o di verifica previsti.
+    \item \textbf{Inclusioni}: \uc{UC-30} (Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore digita nell'\glossario{Agente CLI} un \glossario{Comando} esplicito di \textbf{SpecCheck} (ad esempio con prefisso dedicato per acquisizione, pianificazione o controllo) corredato dagli eventuali argomenti.
+        \item L'\glossario{Harness} carica integralmente nel contesto dell'\glossario{LLM} il documento procedurale della \glossario{Skill} associata al comando, vincolando la sequenza dei passi.
+        \item L'\glossario{Agente AI} esegue il flusso prescritto invocando ordinatamente i \glossario{Tool} deterministici del \glossario{Sidecar} (\uc{UC-30}) per leggere, validare o persistere lo stato del progetto.
+        \item Il sistema verifica il completamento delle fasi obbligatorie del flusso e restituisce allo Sviluppatore il riepilogo operativo e i passi successivi consigliati.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Sintassi del comando o argomenti non validi}: il sistema respinge l'invocazione mostrando la firma corretta del comando e gli esempi d'uso.
+        \item \textbf{3a. Fallimento di un passo intermedio del flusso}: il sistema arresta la catena operativa preservando l'ultimo stato consistente su disco e mostra la diagnostica dell'errore.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-28.png}
+    \caption{Diagramma dei casi d'uso -- UC-28: Invocazione esplicita di un Comando strutturato di flusso operativo}
+    \label{fig:uc-28}
+\end{figure}
+
+\begin{schedauc}{UC-29}{Attivazione contestuale autonoma di una Skill da linguaggio naturale}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Le descrizioni sintetiche delle \glossario{Skill} di \textbf{SpecCheck} sono indicizzate nel contesto base dell'\glossario{Harness}.
+    \item \textbf{Postcondizioni}: La \glossario{Skill} pertinente è stata caricata dinamicamente nel contesto e applicata dall'\glossario{Agente AI} per soddisfare la richiesta dello Sviluppatore.
+    \item \textbf{Inclusioni}: \uc{UC-30} (Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente).
+    \item \textbf{Estensioni}: \uc{UC-28} (Invocazione esplicita di un Comando strutturato di flusso operativo).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore formula una richiesta in linguaggio naturale relativa alle specifiche o al tracciamento senza richiamare un comando esplicito.
+        \item L'\glossario{Agente AI} valuta le descrizioni sintetiche delle \glossario{Skill} presenti nel prompt e individua quella pertinente all'intento rilevato.
+        \item L'\glossario{Agente AI} richiede all'\glossario{Harness} il caricamento completo del contenuto Markdown della \glossario{Skill} selezionata.
+        \item L'\glossario{Agente AI} segue le regole e le \glossario{Best practice} della \glossario{Skill}, appoggiandosi ai \glossario{Tool} deterministici del \glossario{Sidecar} (\uc{UC-30}) per interrogare o aggiornare i dati di progetto.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Mancata attivazione autonoma della Skill}: l'\glossario{Agente AI} risponde con il solo contesto generale; lo Sviluppatore può vincolare l'esecuzione rigorosa invocando esplicitamente il relativo \glossario{Comando} (\uc{UC-28}).
+        \item \textbf{4a. Ambiguità operativa nell'applicazione della Skill}: l'\glossario{Agente AI} sospende eventuali modifiche su disco e chiede conferma esplicita allo Sviluppatore.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \makebox[\textwidth][c]{%
+        \includegraphics[width=1.25\textwidth, height=0.85\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-29.png}%
+    }
+    \caption{Diagramma dei casi d'uso -- UC-29: Attivazione contestuale autonoma di una Skill da linguaggio naturale}
+    \label{fig:uc-29}
+\end{figure}
+
+\begin{schedauc}{UC-30}{Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente}
+    \item \textbf{Attore principale}: Sviluppatore (tramite orchestrazione dell'agente).
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Gli schemi \glossario{JSON Schema} dei \glossario{Tool} di \textbf{SpecCheck} sono esposti nel prompt dell'\glossario{LLM} e il processo \glossario{Sidecar} è operativo.
+    \item \textbf{Postcondizioni}: L'operazione deterministica richiesta è stata validata ed eseguita dal \glossario{Sidecar}, restituendo all'\glossario{Agente AI} un payload strutturato.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Durante un flusso di lavoro, l'\glossario{Agente AI} seleziona un \glossario{Tool} deterministico e genera una chiamata strutturata conforme al relativo \glossario{JSON Schema}.
+        \item L'\glossario{Harness} valida sintatticamente e per tipi i parametri generati dall'\glossario{LLM} prima di inoltrare la chiamata.
+        \item Il \glossario{Sidecar} esegue l'elaborazione deterministica sul file system o sulla \glossario{Rappresentazione intermedia} senza ricorrere a inferenza probabilistica.
+        \item Il \glossario{Sidecar} serializza l'esito in formato JSON strutturato (dati richiesti, metadati e codici diagnostici) e lo inserisce nel contesto dell'\glossario{Agente AI}.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Parametri non conformi al JSON Schema}: l'\glossario{Harness} blocca l'invocazione e restituisce all'\glossario{LLM} il dettaglio della violazione affinché corregga i parametri.
+        \item \textbf{3a. Eccezione interna o errore di I/O nel Sidecar}: il \glossario{Sidecar} gestisce l'errore in modo atomico senza corrompere lo stato persistito e restituisce un oggetto diagnostico strutturato.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-30.png}
+    \caption{Diagramma dei casi d'uso -- UC-30: Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente}
+    \label{fig:uc-30}
+\end{figure}
+
+\begin{schedauc}{UC-31}{Generazione di un documento di pianificazione guidato dai Casi d'Uso}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Nel progetto è presente una \glossario{Rappresentazione intermedia} validata (\uc{UC-09}) contenente almeno un caso d'uso.
+    \item \textbf{Postcondizioni}: È stato prodotto e salvato un documento strutturato di pianificazione operativa ancorato agli identificativi dei casi d'uso e ai requisiti associati, pronto per la revisione dello Sviluppatore.
+    \item \textbf{Inclusioni}: \uc{UC-28} (Invocazione esplicita di un Comando strutturato di flusso operativo), \uc{UC-34} (Slicing deterministico del contesto per l'ottimizzazione della Context Window).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia il comando di pianificazione indicando l'intero progetto oppure un sottoinsieme mirato di identificativi di casi d'uso.
+        \item Il sistema estrae tramite \uc{UC-34} il contesto ridotto dei casi d'uso selezionati, delle relative dipendenze relazionali e dei requisiti mappati.
+        \item L'\glossario{Agente AI} elabora una proposta di pianificazione strutturata che scompone i compiti di verifica e allineamento per ciascun caso d'uso, esplicitando prerequisiti e criteri di accettazione.
+        \item Il sistema salva la bozza di pianificazione nella cartella di lavoro di \textbf{SpecCheck} e richiede l'approvazione dello Sviluppatore prima di avviare verifiche estese o modifiche.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Specifiche con ambiguità o incompletezze rilevanti}: il sistema segnala i casi d'uso carenti e suggerisce di eseguire la risoluzione guidata (\uc{UC-13}) prima di consolidare il piano.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-31.png}
+    \caption{Diagramma dei casi d'uso -- UC-31: Generazione di un documento di pianificazione guidato dai Casi d'Uso}
+    \label{fig:uc-31}
+\end{figure}
+
+\begin{schedauc}{UC-32}{Creazione guidata di una nuova scheda Caso d'Uso in formato standard}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: L'ambiente di specifica del progetto è inizializzato (\uc{UC-02}).
+    \item \textbf{Postcondizioni}: È stato generato un nuovo file Markdown di specifica conforme al formato del progetto, acquisito e validato nella \glossario{Rappresentazione intermedia}.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione e normalizzazione nella Rappresentazione intermedia JSON), \uc{UC-09} (Validazione strutturale tramite JSON Schema).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia il flusso guidato di creazione di un nuovo caso d'uso fornendo una descrizione sintetica della funzionalità desiderata.
+        \item L'\glossario{Agente AI} conduce un'intervista strutturata ponendo domande mirate sugli elementi mancanti (attori coinvolti, precondizioni, postcondizioni, flusso principale e scenari alternativi).
+        \item L'\glossario{Agente AI} compila la scheda nel template Markdown standardizzato del progetto assegnando un identificativo univoco coerente con la numerazione esistente.
+        \item Il sistema acquisisce la nuova scheda nella \glossario{Rappresentazione intermedia} (\uc{UC-08}), ne valida lo schema (\uc{UC-09}) e conferma l'inserimento allo Sviluppatore.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. Collisione sull'identificativo proposto}: il \glossario{Sidecar} rileva che l'identificativo è già assegnato e propone automaticamente il primo codice disponibile.
+        \item \textbf{4a. Validazione strutturale non superata}: il sistema evidenzia i campi incompleti della scheda e consente all'\glossario{Agente AI} di correggerli prima del salvataggio definitivo.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-32.png}
+    \caption{Diagramma dei casi d'uso -- UC-32: Creazione guidata di una nuova scheda Caso d'Uso in formato standard}
+    \label{fig:uc-32}
+\end{figure}
+
+\begin{schedauc}{UC-33}{Aggiornamento controllato di una specifica e propagazione dell'impatto}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Esiste almeno un caso d'uso acquisito nella \glossario{Rappresentazione intermedia} (\uc{UC-01} -- \uc{UC-07}).
+    \item \textbf{Postcondizioni}: La modifica alla specifica è stata applicata, normalizzata e validata, i checksum sono aggiornati e gli eventuali collegamenti di tracciabilità impattati sono stati marcati come da rivedere.
+    \item \textbf{Inclusioni}: \uc{UC-12} (Rilevamento modifiche tramite Checksum e aggiornamento incrementale), \uc{UC-21} (Invalidazione dei collegamenti per modifica delle fonti).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede l'aggiornamento di un caso d'uso esistente (aggiunta di scenari alternativi, revisione di pre/postcondizioni o modifica di relazioni).
+        \item Il sistema recupera la versione corrente del caso d'uso, applica le variazioni concordate sul documento sorgente e mostra il riepilogo delle differenze.
+        \item Il sistema esegue l'aggiornamento incrementale tramite \glossario{Checksum} (\uc{UC-12}) e rivalida la \glossario{Rappresentazione intermedia}.
+        \item Il sistema avvia il controllo di impatto (\uc{UC-21}) invalidando i collegamenti di tracciabilità associati al caso d'uso modificato e notifica le dipendenze da riverificare.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Caso d'uso indicato inesistente}: il sistema segnala l'identificativo non trovato e propone l'elenco dei casi d'uso censiti nel progetto.
+        \item \textbf{3a. Rottura dell'integrità referenziale}: se la modifica invalida relazioni di inclusione o estensione con altri casi d'uso, il sistema blocca il consolidamento e richiede la risoluzione del conflitto.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-33.png}
+    \caption{Diagramma dei casi d'uso -- UC-33: Aggiornamento controllato di una specifica e propagazione dell'impatto}
+    \label{fig:uc-33}
+\end{figure}
+
+\begin{schedauc}{UC-34}{Slicing deterministico del contesto per l'ottimizzazione della Context Window}
+    \item \textbf{Attore principale}: Sviluppatore (tramite invocazione dei flussi dell'agente).
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Il progetto dispone di una \glossario{Rappresentazione intermedia} valida e il modello \glossario{LLM} configurato opera con una \glossario{Context window} finita.
+    \item \textbf{Postcondizioni}: Nel contesto dell'\glossario{Agente AI} è stato iniettato esclusivamente il sottoinsieme pertinente di casi d'uso, relazioni collegate e requisiti mappati entro la soglia di token configurata.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Un flusso orchestrato o l'\glossario{Agente AI} richiede il contesto operativo relativo a uno specifico caso d'uso o sottoinsieme funzionale.
+        \item Il \glossario{Sidecar} attraversa deterministicamente il grafo delle relazioni nella \glossario{Rappresentazione intermedia} (attori, relazioni \texttt{include}, \texttt{extend}, generalizzazioni e requisiti associati).
+        \item Il \glossario{Sidecar} costruisce una vista compatta e normalizzata (\textit{context slice}) contenente i soli nodi raggiungibili e i relativi metadati essenziali.
+        \item Il sistema verifica che la dimensione stimata dello slice rispetti il budget di token del modello attivo (inclusi modelli locali compatti) e lo inietta nel prompt.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{4a. Dimensione dello slice superiore alla soglia configurata}: il sistema applica una potatura dei metadati secondari o partiziona l'elaborazione in più iterazioni atomiche per singolo caso d'uso.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-34.png}
+    \caption{Diagramma dei casi d'uso -- UC-34: Slicing deterministico del contesto per l'ottimizzazione della Context Window}
+    \label{fig:uc-34}
+\end{figure}
+
+\begin{schedauc}{UC-35}{Sincronizzazione idempotente delle direttive di specifica in AGENTS.md}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente \textbf{SpecCheck} è inizializzato (\uc{UC-02}) ed è presente una \glossario{Rappresentazione intermedia} aggiornata.
+    \item \textbf{Postcondizioni}: Il file \glossario{AGENTS.md} del repository riporta le direttive aggiornate sui vincoli di specifica, sulle convenzioni degli identificativi e sui comandi disponibili, preservando le sezioni personalizzate dell'utente.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore avvia la sincronizzazione delle direttive di progetto (oppure conferma l'aggiornamento automatico a valle di un'importazione di specifiche).
+        \item Il \glossario{Sidecar} raccoglie il riepilogo strutturale dei casi d'uso attivi, le regole di tracciabilità e i riferimenti ai comandi della \glossario{Toolchain}.
+        \item Il sistema individua i delimitatori riservati a \textbf{SpecCheck} nel file \glossario{AGENTS.md} e aggiorna in modo idempotente la sezione gestita senza alterare le istruzioni scritte manualmente dallo Sviluppatore.
+        \item Il sistema conferma l'avvenuto allineamento del file di guida architetturale per l'\glossario{Harness}.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{3a. File AGENTS.md assente nella radice del repository}: il sistema crea il file \glossario{AGENTS.md} inizializzandolo con la sezione standard di \textbf{SpecCheck}.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-35.png}
+    \caption{Diagramma dei casi d'uso -- UC-35: Sincronizzazione idempotente delle direttive di specifica in AGENTS.md}
+    \label{fig:uc-35}
+\end{figure}
+
+\begin{schedauc}{UC-36}{Orchestrazione di una pipeline completa di verifica end-to-end}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Precondizioni}: Nel repository sono presenti le specifiche dei casi d'uso, le specifiche dei requisiti e il codice sorgente da sottoporre a verifica.
+    \item \textbf{Postcondizioni}: L'intera catena di verifica (sincronizzazione incrementale delle specifiche, controllo copertura UC $\leftrightarrow$ Requisiti, valutazione di conformità sul codice e aggiornamento del report condiviso) è stata completata.
+    \item \textbf{Inclusioni}: \uc{UC-12} (Rilevamento modifiche tramite Checksum e aggiornamento incrementale), \uc{UC-23} (Verifica globale di copertura e coerenza del progetto).
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore invoca il comando orchestratore di verifica end-to-end sull'intero progetto o su un perimetro selezionato.
+        \item Il sistema sincronizza in modo incrementale i casi d'uso (\uc{UC-12}) e le specifiche dei requisiti rilevando eventuali file aggiornati.
+        \item Il sistema esegue la verifica globale di copertura e coerenza tra casi d'uso e requisiti (\uc{UC-23}) e coordina la valutazione di conformità comportamentale rispetto al codice sorgente.
+        \item Il sistema consolida gli esiti deterministico-inferenziali nel modello dati condiviso del \glossario{Sidecar}, rendendoli immediatamente consultabili sulla \glossario{Dashboard}.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Errore bloccante nella validazione sintattica delle specifiche}: il sistema interrompe la pipeline prima di invocare l'\glossario{LLM}, evitando consumo inutile di token e indicando i file da correggere.
+        \item \textbf{3a. Errore o timeout su un singolo modulo durante la verifica}: il sistema salva i risultati parziali già validati e segnala puntualmente gli elementi rimasti da riesaminare.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-36.png}
+    \caption{Diagramma dei casi d'uso -- UC-36: Orchestrazione di una pipeline completa di verifica end-to-end}
+    \label{fig:uc-36}
+\end{figure}
+
+\begin{schedauc}{UC-37}{Storicizzazione e confronto differenziale di baseline di specifica}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: È disponibile uno stato valido della \glossario{Rappresentazione intermedia} e della matrice di tracciamento del progetto.
+    \item \textbf{Postcondizioni}: È stata salvata un'istantanea immutabile (\textit{snapshot}) dello stato corrente associata a un'etichetta di baseline ed è eventualmente visualizzato il confronto differenziale con una revisione precedente.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore richiede il salvataggio di una baseline delle specifiche indicando un identificativo di versione o milestone e una nota descrittiva.
+        \item Il \glossario{Sidecar} verifica l'integrità dello stato corrente (rappresentazione intermedia, associazioni di tracciabilità e ultimo report di verifica).
+        \item Il \glossario{Sidecar} archivia lo snapshot immutabile nell'archivio storico locale senza alterare lo stato di lavoro attivo.
+        \item Su richiesta dello Sviluppatore, il \glossario{Sidecar} calcola deterministicamente il confronto differenziale rispetto a una baseline precedente, evidenziando casi d'uso aggiunti, modificati o rimossi e variazioni negli indicatori di copertura.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{1a. Identificativo di baseline già esistente}: il sistema segnala la collisione e richiede un nome univoco o conferma esplicita prima di sovrascrivere lo snapshot.
+        \item \textbf{4a. Nessuna baseline precedente disponibile per il confronto}: il sistema conferma la creazione della prima baseline e informa che il confronto differenziale sarà disponibile dalle revisioni successive.
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-37.png}
+    \caption{Diagramma dei casi d'uso -- UC-37: Storicizzazione e confronto differenziale di baseline di specifica}
+    \label{fig:uc-37}
+\end{figure}
+
+\begin{schedauc}{UC-38}{Diagnostica operativa (Health Check) della Toolchain nell'Harness}
+    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Precondizioni}: L'ambiente di progetto contiene o prevede un'installazione di \textbf{SpecCheck}.
+    \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato lo stato di salute dei componenti deterministici e inferenziali della \glossario{Toolchain} e gli eventuali interventi correttivi consigliati.
+    \item \textbf{Scenario principale}:
+    \begin{enumerate}
+        \item Lo Sviluppatore invoca il comando diagnostico di stato (\textit{health check}) della \glossario{Toolchain} nell'\glossario{Agente CLI}.
+        \item Il sistema verifica la presenza e la compatibilità di versione tra \glossario{Sidecar}, \glossario{Skill}, \glossario{Comando} e schemi \glossario{JSON Schema} dei \glossario{Tool}.
+        \item Il sistema controlla l'integrità dell'archivio locale di progetto (validità della \glossario{Rappresentazione intermedia}, assenza di lock pendenti o file orfani) e la raggiungibilità del provider \glossario{LLM} configurato.
+        \item Il sistema presenta un report diagnostico strutturato con l'esito per ciascun sottosistema e i comandi suggeriti per risolvere eventuali anomalie.
+    \end{enumerate}
+    \item \textbf{Scenari alternativi}:
+    \begin{itemize}
+        \item \textbf{2a. Disallineamento di versione tra Skill e Sidecar}: il sistema evidenzia l'incompatibilità e suggerisce l'aggiornamento tramite lo script unitario (\uc{UC-27}).
+        \item \textbf{3a. Rappresentazione intermedia corrotta o incoerente}: il sistema segnala il file danneggiato e propone la rigenerazione incrementale a partire dalle sorgenti (\uc{UC-12}).
+    \end{itemize}
+\end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-38.png}
+    \caption{Diagramma dei casi d'uso -- UC-38: Diagnostica operativa (Health Check) della Toolchain nell'Harness}
+    \label{fig:uc-38}
+\end{figure}
+\newpage
 \subsection{Area 5 -- Dashboard e configurazione}
 
-\begin{schedauc}{UC-27}{Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
+\begin{schedauc}{UC-39}{Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo e sono disponibili i dati di analisi o tracciabilità generati dal \glossario{Sidecar}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato sulla \glossario{Dashboard} testuale (\glossario{TUI}) lo stato di avanzamento complessivo, la copertura tra casi d'uso, specifiche e codice sorgente e le discrepanze rilevate a partire dalla fonte dati condivisa.
@@ -903,11 +1250,11 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-28}{Ispezione del dettaglio di copertura e delle discrepanze}
+\begin{schedauc}{UC-40}{Ispezione del dettaglio di copertura e delle discrepanze}
     \item \textbf{Attore principale}: Sviluppatore.
-    \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-27} o \uc{UC-29}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
+    \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-39} o \uc{UC-41}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha ispezionato i dettagli puntuali di copertura, le motivazioni dell'esito e i riferimenti alle specifiche o al codice sorgente per gli elementi selezionati.
-    \item \textbf{Inclusioni}: \uc{UC-27} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-29} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
+    \item \textbf{Inclusioni}: \uc{UC-39} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-41} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore seleziona una categoria di copertura o una specifica discrepanza evidenziata sulla \glossario{Dashboard}.
@@ -922,7 +1269,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-29}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
+\begin{schedauc}{UC-41}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: È disponibile un report strutturato valido generato dal \glossario{Sidecar} e sono soddisfatte le precondizioni per l'accesso alla \glossario{Dashboard}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha generato o aperto la \glossario{Dashboard} grafica (report HTML autocontenuto o interfaccia servita tramite \glossario{Bridge} locale) alimentata dallo stesso modello dati della \glossario{TUI}.
@@ -940,7 +1287,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-30}{Selezione e configurazione del modello LLM (locale o remoto)}
+\begin{schedauc}{UC-42}{Selezione e configurazione del modello LLM (locale o remoto)}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: L'ambiente di progetto \textbf{SpecCheck} è inizializzato (\uc{UC-02}) e accessibile tramite l'\glossario{Agente CLI} o la configurazione della \glossario{Toolchain}.
@@ -959,7 +1306,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-31}{Monitoraggio del consumo di token e del budget per i modelli remoti}
+\begin{schedauc}{UC-43}{Monitoraggio del consumo di token e del budget per i modelli remoti}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: È configurato un modello \glossario{LLM} remoto soggetto a un tetto massimo di costo o budget ed è attiva la rilevazione dei consumi.
@@ -977,7 +1324,7 @@ Per mantenere una granularità orientata agli obiettivi dell'utente ed evitare f
     \end{itemize}
 \end{schedauc}
 
-\begin{schedauc}{UC-32}{Configurazione dei parametri della Dashboard e del Bridge locale}
+\begin{schedauc}{UC-44}{Configurazione dei parametri della Dashboard e del Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente \textbf{SpecCheck} è installato e la configurazione del progetto è accessibile.
     \item \textbf{Postcondizioni}: Le impostazioni della \glossario{Dashboard} e del \glossario{Bridge} locale sono aggiornate e validate secondo i vincoli di sicurezza del sistema.
