@@ -87,8 +87,8 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.2.0 \\ \hline
-        \textbf{Stato} & Approvato \\ \hline
+        \textbf{Versione} & 0.3.0 \\ \hline
+        \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
@@ -106,6 +106,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.3.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il secondo progetto di collaudo (iTrust); aggiornati automazione in CI e stato della strategia di test. \\ \hline
     0.2.0 & 2026/12/07 & Catalin Chirilov & Pietro Brocadello & Aggiunta della sottosezione sull'ambiente di validazione sperimentale (Toy Project eANCI) e predisposizione del capitolo sugli obiettivi di qualità del prodotto. \\ \hline
     0.1.0 & 2026/11/24 & Davide Colabove & Pietro Brocadello & Prima stesura del documento: introduzione, strategia di Verifica e Validazione e obiettivi di qualità dei processi. \\ \hline
 \end{longtable}
@@ -138,7 +139,7 @@ Il progetto \textbf{SpecCheck} affronta il nuovo collo di bottiglia introdotto d
 
 Lo scopo del prodotto è realizzare un pacchetto unitario di estensioni per l'agente di \glossario{harness} \glossario{OpenCode} --- comprendente \glossario{skill}, \glossario{tool}, \glossario{comandi} e almeno un \glossario{plugin} (o componente \glossario{sidecar} deterministico), capace di verificare la \glossario{tracciabilità} end-to-end di un progetto software esterno lungo tre livelli:
 \begin{itemize}
-    \item lettura dei diagrammi dei \glossario{casi d'uso} (in formati strutturati quali \glossario{Mermaid} o \glossario{XMI} ed eventualmente tramite modelli multimodali) e della relativa documentazione testuale;
+    \item lettura dei diagrammi dei \glossario{Casi d'uso} (in formati strutturati quali \glossario{Mermaid}, \glossario{PlantUML} o \glossario{XMI} ed eventualmente tramite modelli multimodali) e della relativa documentazione testuale;
     \item confronto tra i casi d'uso e le \glossario{specifiche dei requisiti}, segnalando mancanze, contraddizioni o scostamenti semantici;
     \item analisi del codice sorgente per dedurne il comportamento effettivo, confronto con i requisiti e presentazione delle discrepanze tramite una \glossario{dashboard} integrata in interfaccia \glossario{TUI} (e opzionalmente grafica in HTML).
 \end{itemize}
@@ -159,6 +160,7 @@ Per evitare ambiguità terminologiche tra i membri del gruppo e gli \glossario{S
         \item Verbale interno del 2026/11/13 (\texttt{vi\_2026\_11\_13.pdf});
         \item Verbale esterno del 2026/11/13 (\texttt{ve\_2026\_11\_13.pdf});
         \item Verbale interno del 2026/11/19 (\texttt{vi\_2026\_11\_19.pdf}).
+        \item Verbale interno del 2026/12/07 (\texttt{vi\_2026\_12\_07.pdf}).
     \end{itemize}
 \end{itemize}
 
@@ -206,7 +208,7 @@ Sul piano organizzativo, ogni modifica a documenti o codice segue un flusso disc
 \begin{enumerate}
     \item \textbf{Separazione dei ruoli}: l'autore di un artefatto non può mai rivestire il ruolo di \glossario{Verificatore} sullo stesso contributo;
     \item \textbf{Continuità delle approvazioni}: come deliberato nella riunione interna del 2026/11/19, il gruppo prevede le figure di \textit{Responsabile sostitutivo} e \textit{Verificatore sostitutivo} (individuate tra i ruoli previsti per lo sprint successivo), così da evitare colli di bottiglia nelle revisioni e nelle approvazioni rapide senza compromettere l'indipendenza del controllo;
-    \item \textbf{Automazione in \glossario{CI/CD}}: i controlli ripetitivi e deterministici, tra cui compilazione \LaTeX{}, verifica ortografica, calcolo dell'\glossario{Indice di Gulpease}, formattazione e analisi statica del codice del repository \texttt{SpecCheck}, vengono delegati progressivamente a pipeline automatiche attivate su ogni \textit{Pull Request}.
+    \item \textbf{Automazione in \glossario{CI/CD}}: i controlli ripetitivi e deterministici vengono delegati progressivamente a pipeline automatiche. Alla RTB, nella repository \texttt{SpecCheck} la pipeline \texttt{ci.yml} esegue su ogni Pull Request verso \texttt{main} il controllo di coerenza del dataset (\texttt{scripts/check.py}), la suite \texttt{pytest}, una prova del Sidecar su entrambi i progetti di collaudo e una prova di installazione e disinstallazione; nella repository \texttt{docs} la pipeline \texttt{pages.yml} rigenera e pubblica il sito. La compilazione \LaTeX{}, la verifica ortografica, il calcolo dell'Indice di \glossario{Gulpease} e l'analisi statica del codice Python sono pianificati per le iterazioni successive.
 \end{enumerate}
 
 \subsection{Impostazione della Verifica dinamica e della Validazione}
@@ -220,6 +222,14 @@ Come richiesto dal capitolato, il sistema sarà soggetto a numerose revisioni es
     \item \textbf{Test di Regressione}: riesecuzione automatizzata della suite di test in pipeline CI/CD a ogni modifica del codice sorgente, per garantire che nuovi incrementi non compromettano funzionalità già verificate;
     \item \textbf{Test di Accettazione}: scenari di validazione eseguiti con il \glossario{Committente} per confermare l'idoneità d'uso del prodotto nel contesto reale di sviluppo.
 \end{itemize}
+
+Alla RTB la suite automatica del PoC conta 78 test \texttt{pytest}: 57 eseguiti in ogni ambiente e 21 che richiedono il corpus eANCI originale (variabile \texttt{EANCI\_PATH}) e vengono altrimenti saltati. Essi coprono:
+\begin{itemize}
+    \item \textbf{Test di unità}: parser dei requisiti, retrieval ibrido, diagnosi NLI con modelli simulati, metriche di classificazione (\texttt{test\_semantic\_trace.py}, \texttt{test\_trace\_diagnosis.py});
+    \item \textbf{Test di integrazione}: acquisizione multi-formato, validazione dello schema, \texttt{lint}, rilevamento di \glossario{Prompt injection}, CLI di prodotto ed esiti attesi sui due progetti di collaudo (\texttt{test\_vertical\_flow.py}, \texttt{test\_project\_agnostic.py}), integrità del dataset versionato (\texttt{test\_dataset\_outputs.py}) e della pipeline eANCI (\texttt{test\_pipeline.py});
+    \item \textbf{Test di regressione}: l'intera suite, il controllo \texttt{check.py}, l'esecuzione del Sidecar su eANCI e iTrust e la prova dell'installer sono ripetuti in integrazione continua su ogni Pull Request.
+\end{itemize}
+I test di sistema e di accettazione saranno definiti in vista dell'MVP, insieme ai test di integrazione con l'agente OpenCode.
 
 Coerentemente con la progressione prevista dal capitolato C9, la validazione si articola in due momenti distinti:
 \begin{enumerate}
@@ -238,7 +248,7 @@ Il dataset originale comprende \textbf{139} \glossario{Casi d'uso} (più un file
     \item \textbf{Difetti di formattazione e riferimenti:} il testo RTF originale presenta righe spezzate, glifi proprietari, passi fuori sequenza e due riferimenti a un caso d'uso assente dal corpus (\textit{RicercaCittadino} in \texttt{EA4} ed \texttt{EA11}).
 \end{itemize}
 
-Per rendere il toy project idoneo alla verifica end-to-end prevista dal \glossario{Capitolato} C9, è stata realizzata una pipeline deterministica di normalizzazione e arricchimento (cartella \texttt{prototype}) che produce:
+Per rendere il toy project idoneo alla verifica end-to-end prevista dal \glossario{Capitolato} C9 è stata realizzata una pipeline deterministica di normalizzazione e arricchimento (\texttt{prototype/speccheck/datasets/eanci}, separata dai comandi di prodotto e rieseguibile con \texttt{python -m speccheck.datasets.eanci all}) che produce:
 \begin{itemize}
     \item \textbf{139} casi d'uso normalizzati a livello di formalismo \texttt{L2} (\texttt{uc\_valid.jsonl}), con \textbf{0} errori di validazione rispetto a \glossario{JSON Schema}, \textbf{33} correzioni manuali tracciate (\texttt{overrides/}) e \textbf{0} salti nella numerazione dei passi (\textbf{584} passi atomici, \textbf{203} relazioni \textit{include}, \textbf{40} \textit{extend}, \textbf{192} flussi alternativi, \textbf{100} requisiti di qualità);
     \item \textbf{139} diagrammi in sintassi \glossario{Mermaid} (\texttt{.mmd}), \textbf{139} schede complete in formato Markdown con diagrammi incorporati e due modelli conformi allo standard \glossario{XMI (XML Metadata Interchange)} 2.1 (\texttt{eanci\_all.xmi} sull'intero corpus ed \texttt{eanci\_dev.xmi} sul sottoinsieme di sviluppo);
@@ -246,6 +256,18 @@ Per rendere il toy project idoneo alla verifica end-to-end prevista dal \glossar
     \item una partizione riproducibile (\texttt{seed = 42}) dei 39 casi d'uso annotati verso il codice in \textbf{12} casi d'uso di sviluppo (\texttt{dev}) e \textbf{27} di test (\texttt{test});
     \item un \glossario{Benchmark} controllato sul sottoinsieme \texttt{dev} composto da una specifica dei requisiti in stile propositivo priva di difetti (\texttt{dev\_requirements\_clean.md}) e da una variante con anomalie iniettate e \textit{ground truth} annotata (\texttt{dev\_requirements\_anomalies.md}, \texttt{dev\_anomalies\_truth.json}) per misurare il rilevamento di coperture complete, coperture parziali, contraddizioni, omissioni e requisiti non tracciati.
 \end{itemize}
+
+\subsection{Secondo progetto di collaudo: sottoinsieme iTrust}
+Per verificare che \textbf{SpecCheck} non dipenda dal toy project, il gruppo affianca a eANCI un sottoinsieme del dataset pubblico \textbf{iTrust} (raccolta CoEST), riscritto a partire dagli scenari testuali originali. Il progetto differisce da eANCI in ogni dimensione rilevante:
+\begin{itemize}
+    \item \textbf{lingua}: inglese anziché italiano;
+    \item \textbf{formato del diagramma}: \glossario{PlantUML} con alias, inclusioni e generalizzazione tra attori;
+    \item \textbf{identificativi}: \texttt{UC1}, \texttt{FR-01}, \texttt{NFR-02};
+    \item \textbf{tracciamento}: dichiarato nei requisiti (\texttt{Source: UC1}) anziché inferito.
+\end{itemize}
+Il progetto comprende 8 casi d'uso e 11 requisiti, una specifica pulita e una variante con anomalie iniettate e ground truth (\texttt{benchmark/truth.json}): 3 casi d'uso coperti, 2 parziali, 2 in contraddizione, 1 mancante, un requisito non tracciato e una traccia verso un caso d'uso inesistente.
+
+Entrambi i progetti sono organizzati come \textit{progetti esterni} (\texttt{prototype/examples/eanci}, \texttt{prototype/examples/itrust}) con la stessa struttura e la stessa configurazione, e vengono verificati con gli stessi comandi. Si tratta di benchmark di sviluppo, su cui le regole sono state messe a punto: dimostrano fattibilità e portabilità, non costituiscono una stima di generalizzazione, che richiede una valutazione sullo split \texttt{test} di eANCI con una specifica indipendente.
 
 \newpage
 
@@ -378,14 +400,22 @@ Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli o
     \label{tab:prod-qualita}
 \end{table}
 
+Modalità di misura:
+\begin{itemize}
+    \item \req{MPD-01}: percentuale di record conformi a \texttt{uc.schema.json} e di rappresentazioni intermedie conformi a \texttt{ir.schema.json} su tutti i casi d'uso acquisiti;
+    \item \req{MPD-02}, \req{MPD-03}: retrieval lessicale BM25 ($k_1 = 1{,}5$, $b = 0{,}75$, $k = 5$) dai 39 casi d'uso annotati di eANCI verso le 55 classi Java; costituiscono la baseline per la verifica requisiti $\rightarrow$ codice dell'MVP;
+    \item \req{MPD-04}, \req{MPD-05}: calcolate a livello di caso d'uso, considerando \textit{anomalo} ogni esito diverso da \texttt{COVERED}, sulle specifiche pulite e con anomalie dei progetti di collaudo eANCI e iTrust;
+    \item \req{MPD-06}: rigenerazione del dataset byte per byte identica e superamento della suite automatica.
+\end{itemize}
+
 \newpage
 
 % ==============================================================================
 % CAPITOLO 5: CRUSCOTTO DI VALUTAZIONE E RISULTATI DELLA BASELINE
 % ==============================================================================
-\section{Cruscotto di Valutazione: Baseline sul Toy Project eANCI}
+\section{Cruscotto di Valutazione: Baseline del PoC}
 
-Alla data del \texttt{2026/12/05}, l'esecuzione automatica della pipeline di preparazione su \textbf{eANCI} e della suite di \glossario{Verifica} (\texttt{scripts/check.py} e \texttt{pytest}) registra i seguenti valori di riferimento della baseline:
+Alla data del \texttt{2026/12/17}, l'esecuzione della pipeline di preparazione su \textbf{eANCI}, della suite di \glossario{Verifica} (\texttt{scripts/check.py} e \texttt{pytest}) e del Sidecar sui due progetti di collaudo registra i seguenti valori:
 
 \begin{table}[htbp]
     \centering
@@ -393,14 +423,38 @@ Alla data del \texttt{2026/12/05}, l'esecuzione automatica della pipeline di pre
     \begin{tabularx}{\textwidth}{|l|P{2.8cm}|X|}
         \hline
         \textbf{\textcolor{primaryColor}{Indicatore / Test}} & \textbf{\textcolor{primaryColor}{Valore misurato}} & \textbf{\textcolor{primaryColor}{Note di verifica}} \\ \hline
-        Casi d'uso normalizzati a livello \texttt{L2} & $139 / 139$ ($100\%$) & Tutti i record includono diagramma Mermaid collegato e validazione JSON Schema superata \\ \hline
-        Buchi nei flussi principali & $0$ & Risolti tramite 33 override verificati rispetto ai testi originali in \texttt{raw/} \\ \hline
+        Casi d'uso eANCI normalizzati a livello \texttt{L2} & $139 / 139$ ($100\%$) & Tutti i record includono diagramma Mermaid collegato e superano la validazione JSON Schema \\ \hline
+        Buchi nei flussi principali & $0$ & Risolti tramite 33 override verificati rispetto ai testi originali \\ \hline
         Relazioni non risolte residue & $2$ & Riferimenti a \textit{RicercaCittadino} in \texttt{EA4} e \texttt{EA11}, assente dal corpus originale COEST \\ \hline
         Retrieval baseline BM25 ($k=5$, 39 UC) & \texttt{Hit@5} = $0{,}8974$ & \texttt{Precision@5} = $0{,}5641$, \texttt{Recall@5} = $0{,}2204$, \texttt{MRR} = $0{,}7128$, \texttt{Hit@1} = $0{,}5897$ \\ \hline
-        Suite di regressione (\texttt{pytest} + \texttt{check.py}) & $21 / 21$ test superati & Eseguiti dopo il consolidamento di \texttt{L2}, export Markdown/XMI e benchmark \texttt{dev} \\ \hline
+        Suite automatica (\texttt{pytest}) & $57 / 57$ superati, 21 saltati & I 21 test saltati richiedono il corpus eANCI originale; con \texttt{EANCI\_PATH} impostato la suite conta 78 test \\ \hline
+        Controllo del dataset (\texttt{check.py}) & superato & Inventario coerente con la baseline del 2026/12/05 \\ \hline
+        Verifica UC $\rightarrow$ requisiti, eANCI (anomalie) & accuracy $100\%$ & 6 \texttt{COVERED}, 3 \texttt{PARTIAL}, 2 \texttt{CONTRADICTION}, 1 \texttt{MISSING}, 2 \texttt{GOLD\_PLATING}; precisione dei collegamenti $92{,}3\%$, recall $100\%$ \\ \hline
+        Verifica UC $\rightarrow$ requisiti, eANCI (pulita) & accuracy $91{,}7\%$ & 11 \texttt{COVERED}, 1 \texttt{PARTIAL} (\texttt{UC-EA-019}: precondizione non riportata nella specifica, considerata coperta dalla ground truth) \\ \hline
+        Verifica UC $\rightarrow$ requisiti, iTrust (anomalie) & accuracy $100\%$ & 3 \texttt{COVERED}, 2 \texttt{PARTIAL}, 2 \texttt{CONTRADICTION}, 1 \texttt{MISSING}, 1 \texttt{GOLD\_PLATING}, 1 \texttt{DANGLING\_TRACE}; esiti identici senza tracce dichiarate \\ \hline
+        Verifica UC $\rightarrow$ requisiti, iTrust (pulita) & accuracy $100\%$ & 8 \texttt{COVERED} \\ \hline
     \end{tabularx}
-    \caption{Misurazioni di baseline sul toy project eANCI (2026/12/05).}
+    \caption{Misurazioni di baseline del PoC (2026/12/17).}
     \label{tab:baseline-eanci}
 \end{table}
 
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|P{1.8cm}|X|P{3.0cm}|P{2.4cm}|}
+        \hline
+        \textbf{\textcolor{primaryColor}{Codice}} & \textbf{\textcolor{primaryColor}{Valore misurato}} & \textbf{\textcolor{primaryColor}{Soglia accettabile}} & \textbf{\textcolor{primaryColor}{Esito}} \\ \hline
+        \req{MPD-01} & $100\%$ (139/139 eANCI, 8/8 iTrust) & $100\%$ & Ottimo \\ \hline
+        \req{MPD-02} & $89{,}74\%$ & $\ge 85\%$ & Accettabile \\ \hline
+        \req{MPD-03} & $0{,}7128$ & $\ge 0{,}65$ & Accettabile \\ \hline
+        \req{MPD-04} & $91{,}7\%$ (11 su 12 segnalati; unico falso positivo \texttt{UC-EA-019}); solo eANCI: $85{,}7\%$ & $\ge 80\%$ & Ottimo \\ \hline
+        \req{MPD-05} & $100\%$ (11/11 casi d'uso anomali) & $\ge 80\%$ & Ottimo \\ \hline
+        \req{MPD-06} & $100\%$ (dataset rigenerato identico, suite superata) & $100\%$ & Ottimo \\ \hline
+        \req{MP-13} & $100\%$ dei test eseguiti superati & $\ge 85\%$ & Ottimo \\ \hline
+    \end{tabularx}
+    \caption{Metriche di prodotto e di verifica misurate alla RTB.}
+    \label{tab:metriche-rtb}
+\end{table}
+
+I valori di \req{MPD-04} e \req{MPD-05} sono ottenuti su benchmark di sviluppo, su cui le regole di verifica sono state messe a punto: dimostrano la fattibilità e la portabilità dell'approccio, non una stima di generalizzazione.
 \end{document}
