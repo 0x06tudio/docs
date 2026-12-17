@@ -126,6 +126,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.3.0 & 2026/12/17 & Aggiunta la sezione Gestione della configurazione; aggiornate le convenzioni di diagrammi, schede e requisiti e le norme di sviluppo del PoC; corretta la data di fine progetto & Davide Colabove & / \\ \hline
     0.2.1 & 2026/12/07 & Aggiunti Standard di Formalizzazione dei Casi d'Uso, Livelli di formalismo e Schema Intermedio & Davide Colabove & / \\ \hline
     0.2.0 & 2026/12/01 & Continuazione stesura introduzione, redazione sezione documentazione & Andrea Maggio & Pietro Brocadello \\ \hline
     0.1.0 & 2026/11/25 & Creazione e prima stesura del documento. Redazione sezione introduzione & Andrea Maggio & Pietro Brocadello \\ \hline
@@ -156,15 +157,14 @@ Con la crescente diffusione di strumenti di sviluppo assistiti dall'Intelligenza
 
 Il capitolato \textbf{C9 -- SpecCheck}, proposto da \textbf{Zucchetti S.p.A.}, richiede di sviluppare un insieme di estensioni (\term{skill} e \term{tool}) per l'agente di \term{harness} \textbf{OpenCode}, affiancate da un motore deterministico esterno, al fine di garantire la \textbf{tracciabilità end-to-end} lungo l'intero ciclo di sviluppo:
 \begin{enumerate}[noitemsep]
-    \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni semantiche dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid/XMI o documentazione descrittiva) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche o requisiti non tracciati;
+    \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid, PlantUML o XMI e schede descrittive in Markdown) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche, casi d'uso non coperti e requisiti non tracciati;
     \item \textbf{Da Specifiche dei Requisiti a Codice Sorgente:} analisi statica deterministica del codice tramite \term{Abstract Syntax Tree} (\term{AST}) e inferenza comportamentale per verificare che l'implementazione soddisfi effettivamente i requisiti specificati;
     \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso un'interfaccia interattiva da terminale (\term{TUI}) e una dashboard web aggiornata in tempo reale.
 \end{enumerate}
 
 L'architettura del prodotto separa nettamente il ragionamento probabilistico degli \term{LLM} (inclusi \term{Small Language Models} locali come Gemma 4 e Qwen 3.8) dall'esecuzione deterministica affidata a \textit{tool} esterni e pipeline \term{RAG} ibride, assicurando affidabilità, determinismo e riproducibilità.
 
-% [DA COMPLETARE A CURA DEL GRUPPO: Inserire scadenza finale concordata per la consegna e budget totale preventivo]
-L'obiettivo del gruppo \textbf{0x06tudio} è completare la realizzazione e la validazione del prodotto entro il \textbf{2027/03/27}, rispettando il preventivo di spesa fissato a \textbf{Euro 11.540}.
+L'obiettivo del gruppo \textbf{0x06tudio} è completare la realizzazione e la validazione del prodotto entro il \textbf{2027/03/24}, rispettando il preventivo di spesa fissato a \textbf{Euro 11.540}.
 
 \subsection{Glossario}
 La realizzazione di un sistema basato su metodologie \term{Spec-Driven}, analisi semantica e agenti software richiede l'uso di una terminologia tecnica specifica e condivisa. Al fine di prevenire ambiguità interpretative tra i membri del gruppo, i committenti e l'azienda proponente, il gruppo \textbf{0x06tudio} ha istituito un \textbf{Glossario} ufficiale (avviato come deliberato nella riunione interna del \texttt{2026/11/03}).
@@ -212,7 +212,7 @@ Il processo di documentazione ha lo scopo di pianificare, produrre, verificare, 
 Come deliberato fin dalla riunione interna del \texttt{2026/10/16}, il gruppo \textbf{0x06tudio} adotta \term{LaTeX} come linguaggio di markup standard per la redazione di tutta la documentazione ufficiale. L'impiego di \LaTeX{} garantisce:
 \begin{itemize}[noitemsep]
     \item separazione netta tra contenuto e formattazione tipografica;
-    \item uniformità stilistica su tutti gli artefatti grazie all'uso di template e macro condivise (es. `\verb|\term{}|` per i termini di glossario e `\verb|\issue{}|` per i riferimenti alle issue GitHub);
+    \item uniformità stilistica su tutti gli artefatti grazie all'uso di template e macro condivise: \texttt{\textbackslash term\{\}} (o l'equivalente \texttt{\textbackslash glossario\{\}} nei documenti esterni) per i termini di glossario, \texttt{\textbackslash issue\{\}} per i riferimenti alle issue GitHub, \texttt{\textbackslash uc\{\}} e \texttt{\textbackslash req\{\}} per gli identificativi di casi d'uso e requisiti;
     \item facilità di gestione dei file sorgente testuali (`.tex`) tramite sistemi di controllo versione.
 \end{itemize}
 
@@ -281,7 +281,7 @@ In conformità al workflow \term{Gitflow} adottato dal gruppo (formalizzato nell
     \item \textbf{Sviluppo su branch dedicato:} il redattore crea un branch dedicato a partire da \texttt{main} (secondo le convenzioni di nomenclatura definite nella Gestione della Configurazione), redige il sorgente `.tex`, compila il relativo PDF in \texttt{out/} e aggiorna il \textit{Registro delle modifiche}.
     \item \textbf{Pull Request e Verifica indipendente:} al termine della stesura, viene aperta una \term{Pull Request} (\term{PR}) verso il branch \texttt{main}. Un membro del team con ruolo di \textbf{Verificatore} (diverso dall'autore, o il \textit{Verificatore sostitutivo} in caso di indisponibilità temporanea del titolare) esamina il contenuto, la forma ortografica/grammaticale, il rispetto dei template e la compilazione del PDF. In caso di esito negativo vengono richieste modifiche; in caso positivo il Verificatore approva la PR e aggiorna la propria colonna nel Registro delle modifiche.
     \item \textbf{Approvazione e Merge:} il \textbf{Responsabile} di periodo (o il \textit{Responsabile sostitutivo} per garantire continuità e rapidità nelle approvazioni) effettua l'approvazione finale e il \term{merge} nel branch \texttt{main}, chiudendo la relativa issue.
-    \item \textbf{Pubblicazione automatica sul sito web:} ogni push o merge sul branch \texttt{main} (oltre a un'esecuzione pianificata giornaliera alle 05:00 UTC) attiva automaticamente la pipeline \term{CI/CD} tramite \textbf{GitHub Actions} (\texttt{pages.yml}). Un apposito script Python ispeziona l'albero dei file PDF in \texttt{out/}, rigenera da zero i file statici nella cartella \texttt{site/} (\texttt{html/}, \texttt{css/}, \texttt{js/}) e aggiorna il sito web della documentazione (\url{https://0x06tudio.github.io/docs/html/index.html}).
+    \item \textbf{Pubblicazione automatica sul sito web:} la pipeline \term{CI/CD} \textbf{GitHub Actions} (\texttt{pages.yml}) si attiva a ogni push sui branch \texttt{main} e \texttt{feature/**}, a ogni Pull Request verso \texttt{main}, con un'esecuzione pianificata giornaliera alle 05:00 UTC e su avvio manuale. Lo script \texttt{build-site.py} interroga l'albero dei file del branch \texttt{main}, rigenera da zero i file statici nella cartella \texttt{site/} (\texttt{html/}, \texttt{css/}, \texttt{js/}) e aggiorna il sito della documentazione (\url{https://0x06tudio.github.io/docs/html/index.html}); il deploy avviene solo per gli eventi sul branch \texttt{main}.
 \end{enumerate}
 
 \subsubsection{Nomenclatura dei file}
@@ -299,6 +299,27 @@ La manutenzione della documentazione è un'attività continua che viene attivata
 
 Il flusso operativo di manutenzione ricalca integralmente la procedura di stesura descritta nella sezione precedente: apertura di una \textit{issue} di tracciamento, creazione di un branch dedicato, aggiornamento del sorgente `.tex` e del corrispondente PDF in \texttt{out/}, incremento del numero di versione nel Registro delle modifiche, verifica indipendente tramite Pull Request e successivo merge in \texttt{main} con rigenerazione automatica del sito web.
 
+\subsection{Gestione della configurazione}
+
+\subsubsection{Repository}
+Il gruppo mantiene due repository nell'organizzazione GitHub \texttt{0x06tudio}:
+\begin{itemize}[noitemsep]
+    \item \texttt{docs}: sorgenti LaTeX, PDF pubblicati e generatore del sito della documentazione (sezione 2.1.2);
+    \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{skills/}, \texttt{commands/}, \texttt{plugins/}, \texttt{tools/} (componenti \term{OpenCode}), \texttt{prototype/} (\term{Sidecar} Python, test, dataset e progetti di collaudo), \texttt{scripts/} (installer e wrapper del sidecar) e \texttt{docs/} (manuale utente, manuale di estensione, stato del \term{PoC}).
+\end{itemize}
+
+\subsubsection{Branch e Pull Request}
+Il branch \texttt{main} è protetto: ogni modifica, a documenti o a codice, nasce su un branch dedicato e arriva su \texttt{main} esclusivamente tramite \term{Pull Request}. I branch seguono la convenzione \texttt{<tipo>/<descrizione-breve>}, con \texttt{<tipo>} pari a \texttt{feature}, \texttt{fix} o \texttt{docs} (es. \texttt{feature/verifica-uc-req}). Prima del \term{merge} la PR richiede:
+\begin{itemize}[noitemsep]
+    \item la revisione di un \textbf{Verificatore} diverso dall'autore;
+    \item l'approvazione di un \textbf{Responsabile} distinto dal Verificatore;
+    \item l'esito positivo della pipeline di integrazione continua (sezione 2.4).
+\end{itemize}
+Dopo il merge la PR viene chiusa, il branch dedicato eliminato e la issue collegata chiusa.
+
+\subsubsection{Versionamento del prodotto}
+La versione del Sidecar (\texttt{speccheck/\_\_init\_\_.py}) segue il formato \texttt{MAJOR.MINOR.PATCH}. Il protocollo tra plugin e Sidecar ha una versione separata (\texttt{PROTOCOL\_VERSION}, attualmente \texttt{1.0}): una modifica incompatibile dei contratti dati (\texttt{uc.schema.json}, \texttt{ir.schema.json}, formato del report) richiede l'incremento della versione maggiore del protocollo e l'aggiornamento del controllo \texttt{SUPPORTED\_PROTOCOL\_MAJOR} nel plugin.
+
 \subsection{Standard di Formalizzazione dei Casi d'Uso e Dati del Toy Project}
 In conformità con le raccomandazioni emerse negli studi tecnologici preliminari e con le indicazioni del referente di Zucchetti S.p.A., il gruppo formalizza una rappresentazione intermedia unica per i \term{Casi d'uso} e le convenzioni sintattiche dei relativi diagrammi, adottate sul toy project \textbf{eANCI} e vincolanti per il \term{Proof of Concept}.
 
@@ -307,27 +328,45 @@ Ogni caso d'uso normalizzato è rappresentato in formato JSON (\texttt{uc.schema
 \begin{itemize}[noitemsep]
     \item \textbf{L0 (Testo grezzo):} sorgente originale non strutturato o estratto da formati binari/RTF senza segmentazione garantita;
     \item \textbf{L1 (Struttura normalizzata):} testo segmentato nelle sezioni canoniche (\textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} con passi atomici numerati ed etichettati per soggetto \texttt{SISTEMA} o \texttt{ACT-*}, \textit{Flussi alternativi}, \textit{Postcondizioni}, \textit{Requisiti di qualità} con tipologia di controllo inferita, \textit{Relazioni});
-    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record \texttt{L1} corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). La regola semantica di validazione vieta l'esistenza di record \texttt{L2} privi di diagramma associato.
+    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record L1 corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). Nell'acquisizione di prodotto il livello è assegnato automaticamente (\texttt{L2} se sono presenti diagramma e flusso, \texttt{L1} con il solo flusso, \texttt{L0} altrimenti); nella pipeline del dataset eANCI un record \texttt{L2} privo di diagramma è un errore di validazione, controllato anche da \texttt{scripts/check.py}.
 \end{itemize}
 
-\subsubsection{Convenzioni di scrittura dei diagrammi Mermaid e XMI}
-Per eliminare l'ambiguità nell'ingestione automatica dei diagrammi dei casi d'uso in \term{Mermaid} e \term{XMI}, ogni artefatto generato o annotato per il progetto rispetta le seguenti regole:
+\subsubsection{Convenzioni di scrittura dei diagrammi e delle schede}
+Le convenzioni seguenti valgono per i diagrammi generati o annotati dal gruppo (toy project e progetti di collaudo). Il \term{Sidecar} accetta in ingresso una sintassi più ampia, descritta nel Manuale Utente.
+
+\paragraph{Mermaid}
 \begin{itemize}[noitemsep]
-    \item \textbf{Orientamento e confini di sistema:} dichiarazione \texttt{flowchart LR} con un blocco \texttt{subgraph SYS["<NomeSistema>"]} contenente il caso d'uso principale e gli eventuali casi inclusi o estesi;
-    \item \textbf{Identificativi e nodi:} gli attori usano prefisso \texttt{ACT\_<SLUG>} con forma stadium \texttt{([ACT-...])}; i casi d'uso usano identificativo \texttt{UC\_<CODICE>\_<NNN>} e nodo arrotondato \texttt{(UC-...|Nome)};
-    \item \textbf{Archi tipizzati:} associazione attore--caso d'uso con freccia continua \texttt{-->}; relazioni tra casi d'uso con freccia tratteggiata ed etichetta esplicita \texttt{-.->|include|} o \texttt{-.->|extend|};
-    \item \textbf{Esportazione XMI:} conformità a UML 2.1 / XMI 2.1 con \texttt{uml:Actor}, \texttt{uml:Component} per il sistema, \texttt{uml:UseCase}, elementi figli \texttt{uml:Include} / \texttt{uml:Extend} e \texttt{uml:Association} bidirezionali.
+    \item \textbf{Orientamento e confini di sistema:} dichiarazione \texttt{flowchart LR} con un blocco \texttt{subgraph SYS["<NomeSistema>"]} contenente il caso d'uso principale e gli eventuali casi inclusi o estesi (è accettata anche la sintassi \texttt{usecase-beta});
+    \item \textbf{Attori:} nodo con identificativo \texttt{ACT\_<SLUG>} e forma \textit{stadium} (\texttt{ACT\_CITTADINO([ACT-CITTADINO])});
+    \item \textbf{Casi d'uso:} nodo arrotondato con identificativo \texttt{UC\_<CODICE>\_<NNN>} ed etichetta \texttt{<ID><br/><Nome>} (\texttt{UC\_EA\_024(UC-EA-024<br/>RicercaImpiegato)});
+    \item \textbf{Archi tipizzati:} associazione attore--caso d'uso con freccia continua \texttt{-->}; relazioni tra casi d'uso con freccia tratteggiata ed etichetta esplicita \texttt{-.->|include|} o \texttt{-.->|extend|}; generalizzazione con etichetta \texttt{|generalizza|};
+    \item \textbf{Diagrammi trascritti da immagine:} prima riga \texttt{\%\% speccheck: extraction=vlm confidence=<0..1> source=<immagine>}; gli elementi incerti si annotano come commento \texttt{\%\% dubbio: ...}.
 \end{itemize}
+
+\paragraph{PlantUML}
+Delimitatori \texttt{@startuml}/\texttt{@enduml} obbligatori; attori e casi d'uso dichiarati con alias (\texttt{actor "Cliente" as C}, \texttt{usecase "UC-01 Ordina" as U1}); inclusione ed estensione con \texttt{..> : <<include>>} / \texttt{<<extend>>}; generalizzazione con \texttt{--|>}.
+
+\paragraph{XMI}
+Conformità a UML 2.1 / XMI 2.1 con \texttt{uml:Actor}, \texttt{uml:Component} per il sistema, \texttt{uml:UseCase}, elementi figli \texttt{uml:Include} / \texttt{uml:Extend} e \texttt{uml:Association} bidirezionali.
+
+\paragraph{Schede dei casi d'uso in Markdown}
+Titolo \texttt{\# <ID> — <Nome>} seguito dalle sezioni \textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} (passi numerati con soggetto \texttt{[SISTEMA]} o \texttt{[ACT-*]}), \textit{Flussi alternativi}, \textit{Postcondizioni} e \textit{Requisiti di qualità} (o le corrispondenti intestazioni in inglese). Diagramma e scheda con lo stesso identificativo vengono fusi in acquisizione.
+
+\paragraph{Specifiche dei requisiti in Markdown}
+Ogni requisito è un'intestazione \texttt{\#\#\# <ID> — <Titolo>} seguita dal testo e, quando nota, dalla riga \texttt{- **Fonte:** <ID caso d'uso>} (in inglese \texttt{Source:}), che dichiara il tracciamento e ha precedenza su quello inferito.
 
 \subsubsection{Gestione delle correzioni manuali e riproducibilità del dataset}
 Qualsiasi anomalia di estrazione dovuta a difetti del documento sorgente (es. colonne RTF fuori sequenza) non deve mai essere corretta modificando a mano i file derivati (\texttt{uc.jsonl}, \texttt{req.jsonl}). Le correzioni vanno isolate in file JSON dedicati nella directory \texttt{overrides/} mantenendo fedelmente la formulazione originale del testo sorgente, tracciate automaticamente nel campo \texttt{notes} e rigenerate integralmente tramite l'esecuzione end-to-end della pipeline e dei relativi controlli di integrità.
 
 \subsection{Norme di Sviluppo e Verifica per il Prototipo Python (PoC)}
-Per il codice Python sviluppato nella cartella \texttt{prototype/} (e base per il \term{sidecar} del PoC), il gruppo adotta le seguenti regole operative:
+Per il codice Python del \term{Sidecar} (cartella \texttt{prototype/} della repository \texttt{SpecCheck}) il gruppo adotta le seguenti regole operative:
 \begin{itemize}[noitemsep]
-    \item \textbf{Ambiente isolato:} esecuzione vincolata al virtual environment dedicato (\texttt{.venv-prototype} nella root di lavoro) con dipendenze fissate nel file \texttt{requirements.txt};
-    \item \textbf{Documentazione del codice:} ogni modulo, funzione pubblica e classe espone una \textit{docstring} sintetica in italiano conforme a PEP 257 e annotazioni di tipo esplicite (\texttt{from \_\_future\_\_ import annotations});
-    \item \textbf{Verifica automatizzata:} ogni modifica al parser o al generatore di artefatti richiede l'aggiornamento e il superamento integrale della suite di regressione (\texttt{pytest}) e dello script deterministico di controllo baseline (\texttt{scripts/check.py}).
+    \item \textbf{Ambiente:} Python 3.10 o superiore (la CI usa Python 3.12); ambiente virtuale \texttt{.venv} nella radice della repository, creato dall'installer con l'opzione \texttt{--venv}; dipendenze minime fissate in \texttt{prototype/requirements.txt} (\texttt{striprtf}, \texttt{jsonschema}, \texttt{pytest}). Le dipendenze per embedding e NLI (\texttt{torch}, \texttt{transformers}, \texttt{sentence-transformers}) sono opzionali e non devono essere richieste dai comandi di prodotto;
+    \item \textbf{Separazione prodotto/dataset:} la preparazione del toy project eANCI risiede in \texttt{speccheck/datasets/eanci/} e non è importata dai comandi di prodotto; un test ne verifica l'indipendenza;
+    \item \textbf{Indipendenza dal progetto analizzato:} nei moduli \texttt{compare/verify.py} e \texttt{lang/lexicon.py} non devono comparire termini di un progetto specifico (controllato dal test \texttt{test\_engine\_has\_no\_project\_specific\_vocabulary}); lingua, pattern degli identificativi e alias degli attori si configurano in \texttt{.speccheck/config.json};
+    \item \textbf{Interfaccia del Sidecar:} ogni comando offre l'uscita \texttt{--format json} e codici di uscita stabili (\texttt{0} esito positivo, \texttt{1} errore di input, \texttt{2} validazione non superata, \texttt{3} discrepanze con \texttt{--fail-on-discrepancies});
+    \item \textbf{Documentazione del codice:} ogni modulo espone una docstring in italiano conforme a PEP 257 e usa annotazioni di tipo esplicite (\texttt{from \_\_future\_\_ import annotations}); le funzioni e classi pubbliche nuove o modificate devono avere una docstring. L'adeguamento delle funzioni pubbliche esistenti è pianificato entro l'MVP;
+    \item \textbf{Verifica automatizzata:} ogni modifica richiede il superamento di \texttt{python -m pytest -q} e di \texttt{python prototype/scripts/check.py} dalla radice della repository; le modifiche al motore di verifica devono mantenere invariati gli esiti attesi sui progetti di collaudo eANCI e iTrust. La pipeline \texttt{.github/workflows/ci.yml} esegue questi controlli, una prova del Sidecar su entrambi i progetti e una prova dell'installer su ogni Pull Request verso \texttt{main}.
 \end{itemize}
 
 \end{document}
