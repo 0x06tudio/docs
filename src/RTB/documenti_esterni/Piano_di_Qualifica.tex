@@ -87,7 +87,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.3.0 \\ \hline
+        \textbf{Versione} & 0.4.0 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -106,6 +106,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.4.0 & 2026/12/19 & Davide Colabove & / & Aggiunti i test di accettazione per requisito con stato alla RTB, le metriche dell'MVP (\req{MPD-07}--\req{MPD-11}) e le metriche di processo misurate; aggiornato il riferimento ai progetti di collaudo. \\ \hline
     0.3.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il secondo progetto di collaudo (iTrust); aggiornati automazione in CI e stato della strategia di test. \\ \hline
     0.2.0 & 2026/12/07 & Catalin Chirilov & Pietro Brocadello & Aggiunta della sottosezione sull'ambiente di validazione sperimentale (Toy Project eANCI) e predisposizione del capitolo sugli obiettivi di qualità del prodotto. \\ \hline
     0.1.0 & 2026/11/24 & Davide Colabove & Pietro Brocadello & Prima stesura del documento: introduzione, strategia di Verifica e Validazione e obiettivi di qualità dei processi. \\ \hline
@@ -220,7 +221,7 @@ Come richiesto dal capitolato, il sistema sarà soggetto a numerose revisioni es
     \item \textbf{Test di Integrazione}: controllo dell'interazione tra \textit{skill}, \textit{tool}, \textit{plugin}, componente \textit{sidecar} e agente \textit{OpenCode};
     \item \textbf{Test di Sistema}: verifica end-to-end del soddisfacimento di ogni requisito funzionale e di qualità censito nell'\textit{Analisi dei Requisiti};
     \item \textbf{Test di Regressione}: riesecuzione automatizzata della suite di test in pipeline CI/CD a ogni modifica del codice sorgente, per garantire che nuovi incrementi non compromettano funzionalità già verificate;
-    \item \textbf{Test di Accettazione}: scenari di validazione eseguiti con il \glossario{Committente} per confermare l'idoneità d'uso del prodotto nel contesto reale di sviluppo.
+    \item \textbf{Test di Accettazione}: per ogni requisito dell'\textit{Analisi dei Requisiti}, criterio verificabile con il metodo indicato nel requisito (sezione~\ref{sec:test-accettazione}); quelli dell'MVP sono eseguiti con il proponente e con il committente.
 \end{itemize}
 
 Alla RTB la suite automatica del PoC conta 78 test \texttt{pytest}: 57 eseguiti in ogni ambiente e 21 che richiedono il corpus eANCI originale (variabile \texttt{EANCI\_PATH}) e vengono altrimenti saltati. Essi coprono:
@@ -229,7 +230,8 @@ Alla RTB la suite automatica del PoC conta 78 test \texttt{pytest}: 57 eseguiti 
     \item \textbf{Test di integrazione}: acquisizione multi-formato, validazione dello schema, \texttt{lint}, rilevamento di \glossario{Prompt injection}, CLI di prodotto ed esiti attesi sui due progetti di collaudo (\texttt{test\_vertical\_flow.py}, \texttt{test\_project\_agnostic.py}), integrità del dataset versionato (\texttt{test\_dataset\_outputs.py}) e della pipeline eANCI (\texttt{test\_pipeline.py});
     \item \textbf{Test di regressione}: l'intera suite, il controllo \texttt{check.py}, l'esecuzione del Sidecar su eANCI e iTrust e la prova dell'installer sono ripetuti in integrazione continua su ogni Pull Request.
 \end{itemize}
-I test di sistema e di accettazione saranno definiti in vista dell'MVP, insieme ai test di integrazione con l'agente OpenCode.
+I criteri di accettazione di ogni requisito, con l'evidenza e lo stato alla RTB, sono nella sezione~\ref{sec:test-accettazione}; i test di integrazione con l'agente OpenCode saranno automatizzati in vista dell'MVP.
+
 
 Coerentemente con la progressione prevista dal capitolato C9, la validazione si articola in due momenti distinti:
 \begin{enumerate}
@@ -269,6 +271,116 @@ Il progetto comprende 8 casi d'uso e 11 requisiti, una specifica pulita e una va
 
 Entrambi i progetti sono organizzati come \textit{progetti esterni} (\texttt{prototype/examples/eanci}, \texttt{prototype/examples/itrust}) con la stessa struttura e la stessa configurazione, e vengono verificati con gli stessi comandi. Si tratta di benchmark di sviluppo, su cui le regole sono state messe a punto: dimostrano fattibilità e portabilità, non costituiscono una stima di generalizzazione, che richiede una valutazione sullo split \texttt{test} di eANCI con una specifica indipendente.
 
+\section{Test di accettazione}\label{sec:test-accettazione}
+Ogni requisito dell'\textit{Analisi dei Requisiti} ha un test di accettazione con codice \req{TA-<codice del requisito>}. Il criterio descrive in forma verificabile quando il requisito è soddisfatto; l'evidenza indica il test automatico, la misura o la procedura che lo accerta; lo stato è quello rilevato alla RTB (2026/12/18):
+\begin{itemize}
+    \item \textbf{Superato}: l'evidenza conferma il criterio;
+    \item \textbf{Parziale}: il criterio è soddisfatto solo in parte; la nota nell'evidenza indica cosa manca;
+    \item \textbf{Da dimostrare}: il criterio richiede una dimostrazione in OpenCode non ancora registrata;
+    \item \textbf{Non superato}: l'evidenza contraddice il criterio;
+    \item \textbf{Non avviato}: il requisito appartiene a una consegna successiva e non è ancora realizzato.
+\end{itemize}
+Nell'evidenza i test \texttt{pytest} sono indicati con il file abbreviato: \texttt{PA} = \texttt{test\_project\_agnostic.py}, \texttt{VF} = \texttt{test\_vertical\_flow.py}, \texttt{ST} = \texttt{test\_semantic\_trace.py}, \texttt{TD} = \texttt{test\_trace\_diagnosis.py}, \texttt{DO} = \texttt{test\_dataset\_outputs.py}.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|X|P{1.8cm}|P{1.8cm}|P{2.2cm}|P{2.2cm}|P{2.0cm}|}
+        \hline
+        \textbf{\textcolor{primaryColor}{Consegna}} & \textbf{\textcolor{primaryColor}{Superato}} & \textbf{\textcolor{primaryColor}{Parziale}} & \textbf{\textcolor{primaryColor}{Da dimostrare}} & \textbf{\textcolor{primaryColor}{Non superato}} & \textbf{\textcolor{primaryColor}{Non avviato}} \\ \hline
+        PoC (RTB) & 33 & 4 & 2 & 0 & 0 \\ \hline
+        MVP (PB) & 0 & 11 & 0 & 1 & 17 \\ \hline
+        Successive & 0 & 0 & 0 & 0 & 8 \\ \hline
+    \end{tabularx}
+    \caption{Stato dei test di accettazione alla RTB, per consegna del requisito.}
+    \label{tab:stato-ta}
+\end{table}
+
+I requisiti con consegna PoC non ancora superati vanno chiusi prima del colloquio RTB: la dimostrazione in OpenCode del plugin attuale e delle skill (\req{TA-RF-08}, \req{TA-RF-14}, \req{TA-RF-23}, \req{TA-RF-36}), la prova registrata dell'installer PowerShell (\req{TA-RF-22}) e l'esecuzione della suite con Python 3.10 (\req{TA-RV-03}).
+
+\begin{longtable}{|P{1.8cm}|P{1.0cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|P{1.6cm}|}
+    \caption{Test di accettazione dei requisiti}\label{tab:test-accettazione}\\
+    \hline
+    \textbf{Test} & \textbf{Cons.} & \textbf{Criterio di accettazione} & \textbf{Evidenza alla RTB} & \textbf{Stato} \\ \hline
+    \endhead
+    \req{TA-RF-01} & PoC & Data una scheda Markdown in italiano e una in inglese, quando lo Sviluppatore le acquisisce, la rappresentazione intermedia contiene attori, precondizioni, flusso principale con passi numerati, flussi alternativi, postcondizioni e requisiti di qualità di entrambe. & VF: \texttt{test\_\allowbreak{}parse\_\allowbreak{}uc\_\allowbreak{}markdown\_\allowbreak{}extracts\_\allowbreak{}full\_\allowbreak{}structure}; PA: \texttt{test\_\allowbreak{}english\_\allowbreak{}markdown\_\allowbreak{}use\_\allowbreak{}case\_\allowbreak{}card} & Superato \\ \hline
+    \req{TA-RF-02} & PoC & Quando lo Sviluppatore esegue \texttt{init} due volte, \texttt{.speccheck/\allowbreak{}config.json} esiste e \texttt{AGENTS.md} contiene un solo blocco delimitato da \texttt{speccheck:begin}/\allowbreak{}\texttt{speccheck:end}. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}init\_\allowbreak{}is\_\allowbreak{}idempotent\_\allowbreak{}and\_\allowbreak{}protects\_\allowbreak{}existing\_\allowbreak{}config} & Superato \\ \hline
+    \req{TA-RF-03} & PoC & Quando esiste già una configurazione e \texttt{init} è eseguito senza \texttt{--force}, il comando termina con errore e il file resta invariato. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}init\_\allowbreak{}is\_\allowbreak{}idempotent\_\allowbreak{}and\_\allowbreak{}protects\_\allowbreak{}existing\_\allowbreak{}config} & Superato \\ \hline
+    \req{TA-RF-04} & PoC & Data una directory con file validi e un file malformato, quando viene acquisita, i casi d'uso validi sono presenti e il file malformato compare tra gli errori con il suo percorso. & PA: \texttt{test\_\allowbreak{}directory\_\allowbreak{}merges\_\allowbreak{}diagram\_\allowbreak{}and\_\allowbreak{}cards\_\allowbreak{}and\_\allowbreak{}keeps\_\allowbreak{}going\_\allowbreak{}on\_\allowbreak{}errors} & Superato \\ \hline
+    \req{TA-RF-05} & MVP & Dato un diagramma Mermaid \texttt{flowchart} o \texttt{usecase-beta} con attori e relazioni di ogni tipo, quando viene acquisito, tutti gli elementi sono nella rappresentazione intermedia; una riga non riconosciuta produce un avviso con il numero di riga. & VF: \texttt{test\_\allowbreak{}import\_\allowbreak{}mermaid\_\allowbreak{}diagram\_\allowbreak{}matches\_\allowbreak{}uc\_\allowbreak{}schema}; VF: \texttt{test\_\allowbreak{}import\_\allowbreak{}mermaid\_\allowbreak{}usecase\_\allowbreak{}beta\_\allowbreak{}syntax\_\allowbreak{}matches\_\allowbreak{}uc\_\allowbreak{}schema}; Manca l'avviso sulle righe non riconosciute & Parziale \\ \hline
+    \req{TA-RF-06} & PoC & Dato un diagramma PlantUML con alias, inclusioni, estensioni e generalizzazioni, quando viene acquisito, le relazioni sono risolte sugli identificativi; l'assenza di \texttt{@enduml} produce un errore. & PA: \texttt{test\_\allowbreak{}plantuml\_\allowbreak{}aliases\_\allowbreak{}relations\_\allowbreak{}and\_\allowbreak{}generalization}; PA: \texttt{test\_\allowbreak{}plantuml\_\allowbreak{}reports\_\allowbreak{}missing\_\allowbreak{}enduml} & Superato \\ \hline
+    \req{TA-RF-07} & PoC & Dato un modello XMI 2.x, quando viene importato, attori, casi d'uso e relazioni sono acquisiti; XML malformato, namespace sconosciuto o assenza di casi d'uso producono un messaggio diagnostico. & VF: \texttt{test\_\allowbreak{}import\_\allowbreak{}xmi\_\allowbreak{}with\_\allowbreak{}markdown\_\allowbreak{}docs\_\allowbreak{}matches\_\allowbreak{}uc\_\allowbreak{}schema}; VF: \texttt{test\_\allowbreak{}import\_\allowbreak{}xmi\_\allowbreak{}accepts\_\allowbreak{}alternate\_\allowbreak{}prefixes\_\allowbreak{}and\_\allowbreak{}direct\_\allowbreak{}uml\_\allowbreak{}elements}; Mancano i test dei tre casi di errore & Superato \\ \hline
+    \req{TA-RF-08} & PoC & Data l'immagine di un diagramma, quando lo Sviluppatore chiede l'acquisizione all'agente, la skill produce un file Mermaid con intestazione \texttt{extraction=vlm} e il Sidecar ne marca la provenienza. & PA: \texttt{test\_\allowbreak{}vlm\_\allowbreak{}header\_\allowbreak{}marks\_\allowbreak{}provenance}; Dimostrazione della skill in OpenCode & Parziale \\ \hline
+    \req{TA-RF-09} & PoC & Date sorgenti in formati diversi, quando vengono acquisite, la rappresentazione intermedia riporta per ogni file percorso, formato e SHA-256; due nomi diversi con lo stesso identificativo producono un avviso di conflitto. & VF: \texttt{test\_\allowbreak{}import\_\allowbreak{}xmi\_\allowbreak{}with\_\allowbreak{}markdown\_\allowbreak{}docs\_\allowbreak{}matches\_\allowbreak{}uc\_\allowbreak{}schema}; PA: \texttt{test\_\allowbreak{}ir\_\allowbreak{}is\_\allowbreak{}schema\_\allowbreak{}valid\_\allowbreak{}and\_\allowbreak{}diff\_\allowbreak{}detects\_\allowbreak{}changes}; Manca il test dell'avviso di conflitto & Superato \\ \hline
+    \req{TA-RF-10} & PoC & Data una rappresentazione intermedia che viola lo schema, quando viene acquisita, il comando termina con codice 2 e il file non viene salvato. & PA: \texttt{test\_\allowbreak{}ir\_\allowbreak{}is\_\allowbreak{}schema\_\allowbreak{}valid\_\allowbreak{}and\_\allowbreak{}diff\_\allowbreak{}detects\_\allowbreak{}changes}; DO: \texttt{test\_\allowbreak{}all\_\allowbreak{}committed\_\allowbreak{}records\_\allowbreak{}match\_\allowbreak{}schema} & Superato \\ \hline
+    \req{TA-RF-11} & PoC & Dato un modello con un ciclo di inclusioni, un caso d'uso senza attore e uno senza scenario, quando viene eseguito \texttt{lint}, il ciclo è un errore e gli altri due sono avvisi. & PA: \texttt{test\_\allowbreak{}lint\_\allowbreak{}detects\_\allowbreak{}cycles\_\allowbreak{}missing\_\allowbreak{}actor\_\allowbreak{}and\_\allowbreak{}scenario} & Superato \\ \hline
+    \req{TA-RF-12} & MVP & Data una scheda che contiene istruzioni rivolte all'agente, quando viene acquisita, il sistema la segnala e i contenuti restituiti all'agente riportano il testo neutralizzato; un testo ordinario non produce segnalazioni. & PA: \texttt{test\_\allowbreak{}prompt\_\allowbreak{}injection\_\allowbreak{}scan\_\allowbreak{}is\_\allowbreak{}conservative}; La funzione \texttt{neutralize} di \texttt{security.py} non è ancora chiamata: il testo viene solo segnalato & Parziale \\ \hline
+    \req{TA-RF-13} & PoC & Quando un file acquisito viene modificato e l'acquisizione è ripetuta, il sistema elenca i casi d'uso aggiunti, modificati e rimossi. & PA: \texttt{test\_\allowbreak{}ir\_\allowbreak{}is\_\allowbreak{}schema\_\allowbreak{}valid\_\allowbreak{}and\_\allowbreak{}diff\_\allowbreak{}detects\_\allowbreak{}changes} & Superato \\ \hline
+    \req{TA-RF-14} & PoC & Dato un avviso di \texttt{lint}, quando lo Sviluppatore chiede aiuto all'agente, la skill propone una domanda mirata e, dopo la correzione, una nuova acquisizione non riporta più l'avviso. & Dimostrazione della skill in OpenCode & Da dimostrare \\ \hline
+    \req{TA-RF-15} & PoC & Quando lo Sviluppatore esegue \texttt{show} e \texttt{show --id}, ottiene l'elenco dei casi d'uso e il dettaglio di quello richiesto. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}end\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}on\_\allowbreak{}external\_\allowbreak{}project} & Superato \\ \hline
+    \req{TA-RF-16} & PoC & Data una rappresentazione intermedia non valida, \texttt{export} termina con codice 2 senza scrivere il file; con \texttt{--force} lo scrive. & Prova manuale del 2026/\allowbreak{}12/\allowbreak{}18 (\texttt{export --ir} con IR priva di \texttt{actors}); manca un test automatico & Superato \\ \hline
+    \req{TA-RF-17} & PoC & Data una specifica con intestazioni \texttt{\#\#\# RF-NN --- Titolo}, quando viene acquisita, ogni requisito ha identificativo e testo; un identificativo duplicato produce un errore. & ST: \texttt{test\_\allowbreak{}parse\_\allowbreak{}requirements\_\allowbreak{}preserves\_\allowbreak{}markdown\_\allowbreak{}body\_\allowbreak{}and\_\allowbreak{}ids}; ST: \texttt{test\_\allowbreak{}parse\_\allowbreak{}requirements\_\allowbreak{}rejects\_\allowbreak{}duplicate\_\allowbreak{}ids} & Superato \\ \hline
+    \req{TA-RF-18} & PoC & Dato un requisito con la riga \texttt{Fonte}, quando viene eseguita la verifica, il collegamento dichiarato è usato al posto di quello inferito. & PA: \texttt{test\_\allowbreak{}requirement\_\allowbreak{}formats\_\allowbreak{}and\_\allowbreak{}declared\_\allowbreak{}traces} & Superato \\ \hline
+    \req{TA-RF-19} & PoC & Sulle specifiche con anomalie di eANCI e iTrust, ogni caso d'uso riceve l'esito atteso dalla \textit{ground truth} con le motivazioni per obbligo. & TD: \texttt{test\_\allowbreak{}diagnosis\_\allowbreak{}distinguishes\_\allowbreak{}partial\_\allowbreak{}missing\_\allowbreak{}and\_\allowbreak{}contradiction}; PA: \texttt{test\_\allowbreak{}eanci\_\allowbreak{}example\_\allowbreak{}project\_\allowbreak{}matches\_\allowbreak{}ground\_\allowbreak{}truth}; PA: \texttt{test\_\allowbreak{}itrust\_\allowbreak{}statuses\_\allowbreak{}match\_\allowbreak{}ground\_\allowbreak{}truth} & Superato \\ \hline
+    \req{TA-RF-20} & PoC & Sulle specifiche con anomalie, FR-90 e i due requisiti \texttt{GP} sono gold plating e FR-91 è una traccia pendente. & PA: \texttt{test\_\allowbreak{}itrust\_\allowbreak{}gold\_\allowbreak{}plating\_\allowbreak{}and\_\allowbreak{}dangling\_\allowbreak{}traces}; PA: \texttt{test\_\allowbreak{}eanci\_\allowbreak{}example\_\allowbreak{}project\_\allowbreak{}matches\_\allowbreak{}ground\_\allowbreak{}truth} & Superato \\ \hline
+    \req{TA-RF-21} & PoC & Quando lo Sviluppatore esegue la verifica con \texttt{--out} e \texttt{--html}, vengono scritti un report JSON valido e una pagina HTML. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}end\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}on\_\allowbreak{}external\_\allowbreak{}project} & Superato \\ \hline
+    \req{TA-RF-22} & PoC & In un progetto vuoto, lo script installa skill, comandi, plugin e Sidecar, \texttt{version} risponde e \texttt{--uninstall} rimuove quanto installato. & Job \texttt{installer} di \texttt{ci.yml} (Bash); PowerShell: manca una prova registrata & Parziale \\ \hline
+    \req{TA-RF-23} & PoC & In OpenCode, i quattro comandi \texttt{/\allowbreak{}speccheck-*} eseguono il flusso corrispondente sul progetto iTrust. & Prova della versione precedente su OpenCode 2.3.0; da ripetere con il plugin attuale & Parziale \\ \hline
+    \req{TA-RF-24} & PoC & Quando l'agente chiama un tool con argomenti errati, riceve un errore strutturato con codice; con argomenti corretti riceve JSON conforme e codice di uscita 0, 1, 2 o 3. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}version\_\allowbreak{}and\_\allowbreak{}structured\_\allowbreak{}errors}; Type-check del plugin su \texttt{@opencode/\allowbreak{}plugin} 2.6.1 & Superato \\ \hline
+    \req{TA-RF-25} & MVP & Dato il codice Java di eANCI, l'indice strutturale elenca tutte le classi e i metodi con firma, file e righe; l'estratto inviato al modello è limitato al perimetro richiesto. & -- & Non avviato \\ \hline
+    \req{TA-RF-26} & MVP & Sul benchmark requisiti $\rightarrow$ codice, ogni requisito riceve uno degli esiti previsti con almeno un riferimento a file e righe esistenti. & -- & Non avviato \\ \hline
+    \req{TA-RF-27} & Succ. & Dato codice con una funzionalità non descritta, il sistema la elenca tra le parti non derivate da specifiche. & -- & Non avviato \\ \hline
+    \req{TA-RF-28} & MVP & La dashboard mostra le tre metriche di avanzamento e le discrepanze raggruppate per gravità nell'ordine bloccanti, da completare, avvisi. & VF: \texttt{test\_\allowbreak{}terminal\_\allowbreak{}dashboard\_\allowbreak{}renders\_\allowbreak{}discrepancies\_\allowbreak{}and\_\allowbreak{}untraced}; Manca la parte requisiti $\rightarrow$ codice & Parziale \\ \hline
+    \req{TA-RF-29} & PoC & Quando lo Sviluppatore chiede il report HTML, la pagina mostra gli stessi esiti della dashboard testuale. & PA: \texttt{test\_\allowbreak{}cli\_\allowbreak{}end\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}on\_\allowbreak{}external\_\allowbreak{}project} & Superato \\ \hline
+    \req{TA-RF-30} & MVP & Cambiando il modello nella configurazione di OpenCode, le skill funzionano senza modifiche ai file di SpecCheck. & Prova della versione precedente con Ollama \texttt{qwen3-coder:30b} & Parziale \\ \hline
+    \req{TA-RF-31} & Succ. & Dato un PDF con casi d'uso, la rappresentazione intermedia coincide con quella della stessa scheda in Markdown. & -- & Non avviato \\ \hline
+    \req{TA-RF-32} & MVP & Quando una riga \texttt{Fonte} viene rimossa, la verifica successiva usa il collegamento inferito e l'esito del caso d'uso si aggiorna. & -- & Non avviato \\ \hline
+    \req{TA-RF-33} & MVP & Quando un caso d'uso collegato viene modificato o rimosso, i suoi collegamenti sono marcati da rivedere fino alla verifica successiva. & \texttt{ingest} avvisa che i collegamenti degli UC rimossi non sono più validi & Parziale \\ \hline
+    \req{TA-RF-34} & MVP & Con un filtro per stato, la dashboard mostra solo i casi d'uso con quello stato. & -- & Non avviato \\ \hline
+    \req{TA-RF-35} & MVP & Dopo una verifica, la dashboard aperta senza argomenti mostra gli esiti dell'ultima verifica con la data. & \texttt{verify-uc-req --out} e \texttt{dashboard --report} (report da indicare a mano, senza data) & Parziale \\ \hline
+    \req{TA-RF-36} & PoC & In OpenCode, una richiesta in linguaggio naturale sulla verifica delle specifiche attiva la skill di SpecCheck senza un comando. & Da dimostrare con il plugin attuale & Da dimostrare \\ \hline
+    \req{TA-RF-37} & MVP & Dati tre casi d'uso con diagramma, il comando produce un documento di pianificazione che cita ogni passo e relazione dei tre. & -- & Non avviato \\ \hline
+    \req{TA-RF-38} & Succ. & Il flusso guidato produce una scheda che supera \texttt{lint} senza avvisi. & -- & Non avviato \\ \hline
+    \req{TA-RF-39} & Succ. & Dopo la modifica di un caso d'uso, il sistema elenca i requisiti e gli esiti che ne dipendono. & -- & Non avviato \\ \hline
+    \req{TA-RF-40} & MVP & Per ogni chiamata al modello, il contesto inviato contiene solo il requisito, i casi d'uso collegati e gli estratti di codice selezionati. & -- & Non avviato \\ \hline
+    \req{TA-RF-41} & MVP & Un solo comando esegue acquisizione, verifica casi d'uso $\rightarrow$ requisiti, verifica requisiti $\rightarrow$ codice e apre la dashboard. & -- & Non avviato \\ \hline
+    \req{TA-RF-42} & Succ. & Due baseline salvate producono un confronto con elementi aggiunti, modificati e rimossi. & -- & Non avviato \\ \hline
+    \req{TA-RF-43} & MVP & Con un Sidecar di protocollo incompatibile o Python mancante, la diagnostica indica la causa e il rimedio. & Il plugin verifica la versione maggiore del protocollo all'avvio & Parziale \\ \hline
+    \req{TA-RF-44} & MVP & Dopo la verifica del codice, la consultazione di un rilievo mostra caso d'uso, requisito, file e righe. & -- & Non avviato \\ \hline
+    \req{TA-RF-45} & Succ. & Lo stato e la nota di una non conformità sono conservati tra due esecuzioni senza modificare file del progetto. & -- & Non avviato \\ \hline
+    \req{TA-RF-46} & PoC & Selezionato un caso d'uso parziale, la dashboard mostra gli obblighi non coperti con l'origine (passo, alternativa, vincolo). & VF: \texttt{test\_\allowbreak{}terminal\_\allowbreak{}dashboard\_\allowbreak{}renders\_\allowbreak{}discrepancies\_\allowbreak{}and\_\allowbreak{}untraced} & Superato \\ \hline
+    \req{TA-RF-47} & MVP & Con un limite di token inferiore al necessario, la verifica si interrompe al limite e il report la marca incompleta con i token consumati. & -- & Non avviato \\ \hline
+    \req{TA-RF-48} & Succ. & Le modifiche ai parametri della dashboard e del Bridge sono applicate al riavvio. & -- & Non avviato \\ \hline
+    \req{TA-RF-49} & MVP & Un metodo con \texttt{@req RF-01} è collegato a RF-01 anche senza termini in comune; \texttt{@req RF-99} inesistente è segnalato. & -- & Non avviato \\ \hline
+    \req{TA-RF-50} & MVP & Simulando una risposta del modello non conforme allo schema due volte di seguito, il requisito riceve «non giudicato» con il motivo. & -- & Non avviato \\ \hline
+    \req{TA-RF-51} & MVP & Una specifica OpenSpec con tre \texttt{\#\#\# Requirement:} produce tre requisiti con i rispettivi scenari. & Oggi \texttt{verify-uc-req} risponde «Nessun requisito trovato» & Non avviato \\ \hline
+    \req{TA-RQ-01} & PoC & Il workflow \texttt{ci.yml} esegue \texttt{check.py}, \texttt{pytest}, il Sidecar su eANCI e iTrust e l'installer a ogni push e Pull Request su \texttt{main}. & Ispezione di \texttt{.github/\allowbreak{}workflows/\allowbreak{}ci.yml} & Superato \\ \hline
+    \req{TA-RQ-02} & PoC & Due esecuzioni consecutive della verifica sugli stessi ingressi producono report identici a meno della data. & PA: \texttt{test\_\allowbreak{}eanci\_\allowbreak{}example\_\allowbreak{}project\_\allowbreak{}matches\_\allowbreak{}ground\_\allowbreak{}truth}; \req{MPD-06} & Superato \\ \hline
+    \req{TA-RQ-03} & PoC & Nessun termine dei progetti di collaudo compare nel motore; lingua e pattern degli identificativi si cambiano dalla configurazione. & PA: \texttt{test\_\allowbreak{}engine\_\allowbreak{}has\_\allowbreak{}no\_\allowbreak{}project\_\allowbreak{}specific\_\allowbreak{}vocabulary}; PA: \texttt{test\_\allowbreak{}configurable\_\allowbreak{}use\_\allowbreak{}case\_\allowbreak{}id\_\allowbreak{}pattern}; PA: \texttt{test\_\allowbreak{}language\_\allowbreak{}detection} & Superato \\ \hline
+    \req{TA-RQ-04} & MVP & Un componente del gruppo che non ha sviluppato il prodotto installa SpecCheck ed esegue il flusso completo seguendo solo il Manuale Utente. & Bozza in \texttt{docs/\allowbreak{}manuale\_\allowbreak{}utente.md} & Parziale \\ \hline
+    \req{TA-RQ-05} & MVP & Un componente del gruppo aggiunge un comando seguendo solo il manuale di estensione e la CI resta superata. & Bozza in \texttt{docs/\allowbreak{}manuale\_\allowbreak{}estensione.md} & Parziale \\ \hline
+    \req{TA-RQ-06} & PoC & \req{MPD-04} e \req{MPD-05} raggiungono almeno la soglia accettabile su eANCI e iTrust. & Cruscotto: \req{MPD-04} $91{,}7\%$, \req{MPD-05} $100\%$ & Superato \\ \hline
+    \req{TA-RQ-07} & MVP & \req{MPD-07} e \req{MPD-08} raggiungono almeno la soglia accettabile. & -- & Non avviato \\ \hline
+    \req{TA-RQ-08} & MVP & Con ciascun modello piccolo, ogni requisito del benchmark ha un esito o «non giudicato»; \req{MPD-10} è misurata. & -- & Non avviato \\ \hline
+    \req{TA-RQ-09} & PoC & Con \texttt{--no-color}, ogni riga di esito contiene l'etichetta testuale della sua gravità. & VF: \texttt{test\_\allowbreak{}terminal\_\allowbreak{}dashboard\_\allowbreak{}renders\_\allowbreak{}discrepancies\_\allowbreak{}and\_\allowbreak{}untraced} & Superato \\ \hline
+    \req{TA-RQ-10} & MVP & In un terminale di 80 colonne, la tabella degli esiti non va a capo e non perde colonne. & Oggi la larghezza è di 92 colonne (\texttt{WIDTH} in \texttt{report/\allowbreak{}dashboard.py}) & Non superato \\ \hline
+    \req{TA-RQ-11} & MVP & Il job di CI riporta una copertura delle istruzioni dei moduli di prodotto di almeno l'80\%. & Misura locale con \texttt{pytest-cov}: $89\%$; non ancora in CI & Parziale \\ \hline
+    \req{TA-RP-01} & PoC & Mediana di cinque esecuzioni di \texttt{ingest} sui 139 casi d'uso di eANCI $\le 5$ s. & Misura del 2026/\allowbreak{}12/\allowbreak{}18: $0{,}48$ s & Superato \\ \hline
+    \req{TA-RP-02} & PoC & Mediana di cinque esecuzioni di \texttt{verify-uc-req} sui 139 casi d'uso $\le 10$ s. & Misura del 2026/\allowbreak{}12/\allowbreak{}18: $1{,}0$ s & Superato \\ \hline
+    \req{TA-RP-03} & MVP & Tempo della verifica del codice sullo split \texttt{dev} con il modello grande $\le 15$ minuti. & -- & Non avviato \\ \hline
+    \req{TA-RP-04} & PoC & Mediana di cinque aperture di \texttt{dashboard --report} $\le 2$ s. & Misura del 2026/\allowbreak{}12/\allowbreak{}18: $0{,}10$ s & Superato \\ \hline
+    \req{TA-RV-01} & PoC & Il pacchetto installato contiene skill, comandi, tool e il plugin \texttt{speccheck.ts} registrati in OpenCode. & Ispezione della struttura del repository e dell'installer & Superato \\ \hline
+    \req{TA-RV-02} & PoC & Ogni esito di verifica è calcolato dal Sidecar; le skill non contengono regole di classificazione. & Ispezione di \texttt{skills/\allowbreak{}} e \texttt{compare/\allowbreak{}verify.py} & Superato \\ \hline
+    \req{TA-RV-03} & PoC & La suite di test passa con Python 3.10 e con l'ultima versione supportata. & CI su Python 3.12; 3.10 non è nella matrice & Parziale \\ \hline
+    \req{TA-RV-04} & PoC & L'installazione avviene con \texttt{install-opencode.sh} o \texttt{install-opencode.ps1}, senza altri passi manuali. & Job \texttt{installer} di \texttt{ci.yml} (Bash) & Superato \\ \hline
+    \req{TA-RV-05} & MVP & Le skill completano il flusso con un modello locale ridotto. & Prova della versione precedente con \texttt{qwen3-coder:30b} & Parziale \\ \hline
+    \req{TA-RV-06} & Succ. & Il Bridge rifiuta connessioni da un indirizzo diverso da \texttt{127.0.0.1}. & -- & Non avviato \\ \hline
+    \req{TA-RV-07} & MVP & La verifica del codice gira sui file \texttt{.java} di eANCI. & -- & Non avviato \\ \hline
+    \req{TA-RV-08} & PoC & Dopo un flusso completo, l'unico file modificato nel progetto fuori da \texttt{.speccheck/\allowbreak{}} è il blocco delimitato di \texttt{AGENTS.md}. & Ispezione di \texttt{cli.py} & Superato \\ \hline
+    \req{TA-RV-09} & PoC & Specifiche in italiano e in inglese sono acquisite; i messaggi del Sidecar sono in italiano. & PA: \texttt{test\_\allowbreak{}language\_\allowbreak{}detection}; PA: \texttt{test\_\allowbreak{}english\_\allowbreak{}markdown\_\allowbreak{}use\_\allowbreak{}case\_\allowbreak{}card} & Superato \\ \hline
+    \req{TA-RV-10} & MVP & Il repository \texttt{SpecCheck} è pubblico e contiene un file \texttt{LICENSE} open source. & Manca il file \texttt{LICENSE} & Non avviato \\ \hline
+\end{longtable}
+
 \newpage
 
 % ==============================================================================
@@ -284,7 +396,7 @@ Al fine di misurare oggettivamente \glossario{efficacia} ed \glossario{efficienz
 I processi primari costituiscono il nucleo operativo attraverso il quale il gruppo pianifica la fornitura e produce gli artefatti di valore per il committente.
 
 \subsubsection{Processo di Fornitura}
-Le metriche seguenti monitorano l'avanzamento economico e temporale del progetto mediante l'approccio \textit{Earned Value Management} (EVM), consentendo di verificare il rispetto del preventivo e delle scadenze fissate nel \textit{Piano di Progetto}.
+Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli obiettivi quantitativi sul comportamento di \textbf{SpecCheck}. Le metriche da \req{MPD-01} a \req{MPD-06} riguardano la fase di \glossario{POC (Proof of concept)} e sono misurate sulla catena di \glossario{Tracciabilità} dei progetti di collaudo \textbf{eANCI} e \textbf{iTrust}; le metriche da \req{MPD-07} a \req{MPD-10} riguardano la verifica requisiti $\rightarrow$ codice dell'MVP e si misurano a partire dalla \glossario{PB}; \req{MPD-11} riguarda il codice di SpecCheck.
 
 \begin{table}[htbp]
     \centering
@@ -395,6 +507,11 @@ Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli o
         \req{MPD-04} & \textit{Precision} sul rilevamento anomalie UC $\leftrightarrow$ Requisiti & $\ge 80\%$ & $\ge 90\%$ \\ \hline
         \req{MPD-05} & \textit{Recall} sul rilevamento anomalie UC $\leftrightarrow$ Requisiti & $\ge 80\%$ & $\ge 90\%$ \\ \hline
         \req{MPD-06} & Ripetibilità test automatici della pipeline dati & $100\%$ pass & $100\%$ pass \\ \hline
+        \req{MPD-07} & \textit{Recall} sulle non conformità requisiti $\rightarrow$ codice (MVP) & $\ge 80\%$ & $\ge 90\%$ \\ \hline
+        \req{MPD-08} & \textit{Precision} sulle non conformità requisiti $\rightarrow$ codice (MVP) & $\ge 70\%$ & $\ge 85\%$ \\ \hline
+        \req{MPD-09} & Stabilità degli esiti su ripetizioni (MVP) & $\ge 90\%$ & $100\%$ \\ \hline
+        \req{MPD-10} & Requisiti giudicati con modello piccolo (MVP) & $\ge 80\%$ & $\ge 95\%$ \\ \hline
+        \req{MPD-11} & Copertura delle istruzioni dei moduli di prodotto del Sidecar & $\ge 80\%$ & $\ge 90\%$ \\ \hline
     \end{tabularx}
     \caption{Obiettivi di qualità del prodotto per la fase PoC.}
     \label{tab:prod-qualita}
@@ -405,7 +522,11 @@ Modalità di misura:
     \item \req{MPD-01}: percentuale di record conformi a \texttt{uc.schema.json} e di rappresentazioni intermedie conformi a \texttt{ir.schema.json} su tutti i casi d'uso acquisiti;
     \item \req{MPD-02}, \req{MPD-03}: retrieval lessicale BM25 ($k_1 = 1{,}5$, $b = 0{,}75$, $k = 5$) dai 39 casi d'uso annotati di eANCI verso le 55 classi Java; costituiscono la baseline per la verifica requisiti $\rightarrow$ codice dell'MVP;
     \item \req{MPD-04}, \req{MPD-05}: calcolate a livello di caso d'uso, considerando \textit{anomalo} ogni esito diverso da \texttt{COVERED}, sulle specifiche pulite e con anomalie dei progetti di collaudo eANCI e iTrust;
-    \item \req{MPD-06}: rigenerazione del dataset byte per byte identica e superamento della suite automatica.
+    \item \req{MPD-06}: rigenerazione del dataset byte per byte identica e superamento della suite automatica;
+    \item \req{MPD-07}, \req{MPD-08}: calcolate a livello di requisito, considerando \textit{non conforme} ogni esito diverso da «implementato», sul benchmark requisiti $\rightarrow$ codice di eANCI (split \texttt{dev}) arricchito con non conformità iniettate nel codice (metodi rimossi o resi incoerenti con il requisito) ed elencate in una \textit{ground truth}; con il modello grande concordato;
+    \item \req{MPD-09}: percentuale di requisiti con lo stesso esito in almeno 4 esecuzioni su 5 della stessa verifica, con il modello grande concordato;
+    \item \req{MPD-10}: percentuale di requisiti con un esito diverso da «non giudicato», con ciascuno dei modelli piccoli indicati dal capitolato;
+    \item \req{MPD-11}: \texttt{pytest --cov} sui moduli di prodotto di \texttt{prototype/\allowbreak{}speccheck/} (esclusi \texttt{datasets/}, \texttt{normalize/}, \texttt{experiments.py} e gli esportatori del dataset in \texttt{report/}), eseguito in integrazione continua.
 \end{itemize}
 
 \newpage
@@ -450,6 +571,7 @@ Alla data del \texttt{2026/12/17}, l'esecuzione della pipeline di preparazione s
         \req{MPD-04} & $91{,}7\%$ (11 su 12 segnalati; unico falso positivo \texttt{UC-EA-019}); solo eANCI: $85{,}7\%$ & $\ge 80\%$ & Ottimo \\ \hline
         \req{MPD-05} & $100\%$ (11/11 casi d'uso anomali) & $\ge 80\%$ & Ottimo \\ \hline
         \req{MPD-06} & $100\%$ (dataset rigenerato identico, suite superata) & $100\%$ & Ottimo \\ \hline
+        \req{MPD-11} & $89\%$ (misura locale con \texttt{pytest-cov}; non ancora in CI) & $\ge 80\%$ & Accettabile \\ \hline
         \req{MP-13} & $100\%$ dei test eseguiti superati & $\ge 85\%$ & Ottimo \\ \hline
     \end{tabularx}
     \caption{Metriche di prodotto e di verifica misurate alla RTB.}
@@ -457,4 +579,32 @@ Alla data del \texttt{2026/12/17}, l'esecuzione della pipeline di preparazione s
 \end{table}
 
 I valori di \req{MPD-04} e \req{MPD-05} sono ottenuti su benchmark di sviluppo, su cui le regole di verifica sono state messe a punto: dimostrano la fattibilità e la portabilità dell'approccio, non una stima di generalizzazione.
+
+\subsection*{Metriche di processo alla RTB}
+Le metriche di processo sono misurate alla chiusura dello Sprint 2 (2026/12/06), ultimo sprint con consuntivo definitivo nel \textit{Piano di Progetto}. L'Earned Value assume concluse le attività dei primi due sprint, come riportato nelle rispettive retrospettive; il Responsabile la conferma alla chiusura dello Sprint 3.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|P{1.8cm}|X|P{3.0cm}|P{2.4cm}|}
+        \hline
+        \textbf{\textcolor{primaryColor}{Codice}} & \textbf{\textcolor{primaryColor}{Valore misurato}} & \textbf{\textcolor{primaryColor}{Soglia accettabile}} & \textbf{\textcolor{primaryColor}{Esito}} \\ \hline
+        \req{MP-01} & PV $= 1.485$\,\texteuro{} (Sprint 1 e 2) & $> 0$ & Ottimo \\ \hline
+        \req{MP-02} & EV $= 1.485$\,\texteuro{} & $\ge 0{,}8 \cdot \text{PV}$ & Ottimo \\ \hline
+        \req{MP-03} & AC $= 1.495$\,\texteuro{} & $\le 1{,}1 \cdot \text{EV}$ & Accettabile \\ \hline
+        \req{MP-04} & CPI $= 0{,}99$ & $\ge 0{,}9$ & Accettabile \\ \hline
+        \req{MP-05} & SPI $= 1{,}00$ & $\ge 0{,}9$ & Ottimo \\ \hline
+        \req{MP-06} & EAC $= \text{BAC}/\text{CPI} = 11.618$\,\texteuro{} & $\le 12.117$\,\texteuro & Accettabile \\ \hline
+        \req{MP-07} & ETC $= \text{EAC} - \text{AC} = 10.123$\,\texteuro{} & $\le 10.547$\,\texteuro & Accettabile \\ \hline
+        \req{MP-08} & TEAC $=$ 2027/03/24 (SPI $= 1{,}00$) & $\le 1{,}05 \cdot T_{\text{pianificato}}$ & Ottimo \\ \hline
+        \req{MP-10} & $100\%$ dei requisiti tracciati verso una fonte e $100\%$ dei casi d'uso tracciati verso un requisito & $100\%$ obbligatori & Ottimo \\ \hline
+        \req{MP-11} & AdR $46$, NdP $46$, PdP $51$, PdQ $44$ & $\ge 40$ & Accettabile \\ \hline
+    \end{tabularx}
+    \caption{Metriche di processo misurate alla RTB.}
+    \label{tab:metriche-processo-rtb}
+\end{table}
+
+\req{MP-11} è calcolato con la formula di Gulpease, $89 + (300 \cdot \text{frasi} - 10 \cdot \text{lettere}) / \text{parole}$, sul testo dei paragrafi esclusi tabelle, formule e codice, contando come frase ogni testo concluso da punto, punto interrogativo, punto esclamativo o punto e virgola. \req{MP-09}, \req{MP-12} e \req{MP-14} non sono ancora misurati: richiedono rispettivamente il conteggio delle issue chiuse per sprint, una revisione ortografica strumentale e lo storico delle esecuzioni di GitHub Actions, che il Responsabile raccoglie dallo Sprint 3.
+
+
 \end{document}
