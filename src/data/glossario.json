@@ -28,6 +28,10 @@
     "definizione": "Ruolo di progetto che redige l'Analisi dei Requisiti."
   },
   {
+    "termine": "AST (Abstract Syntax Tree)", 
+    "definizione": "Rappresentazione ad albero della struttura sintattica del codice sorgente, usata per analizzarlo in modo deterministico senza eseguirlo."
+  },
+  {
     "termine": "BAC (Budget at Completion)",
     "definizione": "Costo totale preventivato per il completamento dell'intero progetto."
   },
@@ -100,6 +104,10 @@
     "definizione": "Chi ordina qualcosa, vaglia le proposte e le espone ai fornitori."
   },
   {
+    "termine": "Context window", 
+    "definizione": "Quantità massima di testo (misurata in token) che un modello linguistico può considerare in una singola richiesta."
+  },
+  {
     "termine": "Controllo di configurazione",
     "definizione": "Ci dice come si fa a comporre il prodotto a partire dalle sue parti."
   },
@@ -164,6 +172,10 @@
     "definizione": "Metodologia impiegata dai sistemi di harness per mantenere la coerenza architetturale a lungo termine in progetti software assistiti da LLM, tipicamente tramite file strutturali persistenti e system prompt dinamici."
   },
   {
+    "termine": "Gitflow", 
+    "definizione": "Modello di gestione dei branch Git in cui ogni modifica nasce su un branch dedicato e confluisce nel branch principale tramite revisione."
+  },
+  {
     "termine": "Glossario",
     "definizione": "Spiega ogni termine specializzato del dominio di progetto."
   },
@@ -189,7 +201,7 @@
   },
   {
     "termine": "Indice di Gulpease",
-    "definizione": "Indice di leggibilità tarato sulla lingua italiana che valuta la facilità di lettura di un testo su scala da 0 a 100 in base alla lunghezza media di parole e frasi."
+    "definizione": "Indice di leggibilità per testi in lingua italiana, calcolato su lunghezza di parole e frasi; valori più alti indicano testi più leggibili."
   },
   {
     "termine": "Ingegneria del software",
@@ -212,6 +224,10 @@
     "definizione": "Protocollo leggero di chiamata di procedure remote che scambia messaggi in formato JSON."
   },
   {
+    "termine": "Kanban Board", 
+    "definizione": "Bacheca che rappresenta le attività come schede organizzate in colonne per stato di avanzamento."
+  },
+  {
     "termine": "LLM (Large Language Model)",
     "definizione": "Modello linguistico di grandi dimensioni addestrato su vasti corpora testuali, in grado di comprendere, generare e analizzare linguaggio naturale e codice sorgente."
   },
@@ -222,6 +238,10 @@
   {
     "termine": "MCP (Model Context Protocol)",
     "definizione": "Protocollo standard con cui un processo esterno espone strumenti e risorse a un agente basato su LLM."
+  },
+  {
+    "termine": "Merge", 
+    "definizione": "Operazione che integra le modifiche di un branch in un altro branch del repository."
   },
   {
     "termine": "Mermaid",
@@ -308,6 +328,10 @@
     "definizione": "Per provare e scegliere soluzioni, usa e getta o per incrementi."
   },
   {
+    "termine": "Pull Request (PR)", 
+    "definizione": "Richiesta di integrare le modifiche di un branch nel branch principale, soggetta a revisione e approvazione prima del merge."
+  },
+  {
     "termine": "PV (Planned Value)",
     "definizione": "Valore economico del lavoro pianificato che avrebbe dovuto essere completato entro una determinata data."
   },
@@ -356,6 +380,10 @@
     "definizione": "Convenzione di numerazione maggiore.minore.patch che segnala la compatibilità tra versioni."
   },
   {
+    "termine": "Server-Sent Events (SSE)", 
+    "definizione": "Meccanismo HTTP con cui un server invia a un client un flusso continuo di aggiornamenti su una connessione aperta."
+  },
+  {
     "termine": "Sidecar",
     "definizione": "Processo o eseguibile ausiliario che affianca l'applicazione principale e le fornisce funzionalità aggiuntive."
   },
@@ -366,6 +394,10 @@
   {
     "termine": "Skill",
     "definizione": "Nel contesto dell'agentic coding, documento scritto in linguaggio naturale (tipicamente in formato Markdown) caricato contestualmente nel prompt di un agente per fornirgli procedure, regole e best practice su come svolgere un compito specifico combinando i tool disponibili."
+  },
+  {
+    "termine": "Small Language Model (SLM)", 
+    "definizione": "Modello linguistico di dimensioni ridotte, eseguibile localmente con risorse limitate (es. Gemma 4 26B, Qwen 3.8 27B)."
   },
   {
     "termine": "Smoke test",
@@ -390,6 +422,10 @@
   {
     "termine": "SPI (Schedule Performance Index)",
     "definizione": "Indice di rispetto della pianificazione temporale, calcolato come rapporto tra Earned Value (EV) e Planned Value (PV); valori maggiori o uguali a 1 indicano il rispetto della schedulazione."
+  },
+  {
+    "termine": "Sprint", 
+    "definizione": "Periodo di lavoro di durata prefissata (per il gruppo, due settimane) al termine del quale si consuntivano attività e risultati."
   },
   {
     "termine": "SSE (Server-Sent Events)",

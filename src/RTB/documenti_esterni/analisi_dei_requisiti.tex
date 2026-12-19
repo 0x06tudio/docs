@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.8.0 \\ \hline
+        \textbf{Versione} & 0.9.0 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.9.0 & 2026/12/19 & Davide Colabove & / & Aggiunti fonti del capitolato, decisioni del proponente, assunzioni, perimetro delle consegne, fuori ambito e riepilogo dei casi d'uso; requisiti con consegna e metodo di verifica, requisiti per tutti i casi d'uso, requisiti prestazionali e requisiti MVP; riscritto UC-40; aggiunto il capitolo Tracciamento; corretti UC-10, UC-17, UC-39 \\ \hline
     0.8.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il capitolo dei requisiti con tracciamento verso casi d'uso e capitolato; UC-07, UC-11, UC-12, UC-19, UC-22 e UC-23 allineati al comportamento del PoC; rimossi i residui di generazione del codice; aggiunto iTrust tra i progetti di collaudo \\ \hline
     0.7.0 & 2026/12/15 & Davide Colabove & Catalin Chirilov & Aggiunti casi d'uso per l'Area 4 e corretta sintassi per diagrammi UC-18, UC-20, UC-21 \\ \hline
     0.6.0 & 2026/12/15 & Catalin Chirilov & Davide Colabove & Aggiunti casi d'uso per l'Area 3 con i relativi diagrammi UML e tabella che descrive gli elementi dei casi d'uso \\ \hline
@@ -144,7 +145,7 @@ Ogni \glossario{Requisito} è classificato secondo tre livelli di priorità:
 \subsection{Prospettiva del prodotto}
 \textbf{SpecCheck} si inserisce nel contesto dell'\glossario{Agentic Coding} assistito da \glossario{LLM} (\textit{Large Language Model}), con l'obiettivo di superare i limiti di informalità, ambiguità e scarsa riproducibilità tipici del \glossario{Vibe Coding}, in cui lo sviluppo è guidato esclusivamente da istruzioni libere in linguaggio naturale.
 
-Il sistema opera come estensione integrata in un ambiente di \glossario{Harness} per agenti da riga di comando (\glossario{Agente CLI}), con riferimento principale a \textbf{\glossario{OpenCode}} e compatibilità con strumenti analoghi quali \textit{Claude Code}. \textbf{SpecCheck} acquisisce specifiche dei casi d'uso e attraverso una \glossario{Toolchain} dedicata (composta da \glossario{Plugin}, \glossario{Sidecar}, \glossario{Skill}, \glossario{Tool} e comandi strutturati) verifica infine la conformità del prodotto realizzato rispetto ai casi d'uso dichiarati.
+Il sistema opera come estensione integrata in un ambiente di \glossario{Harness} per agenti da riga di comando (\glossario{Agente CLI}), con riferimento a \textbf{\glossario{OpenCode}}; il \glossario{Sidecar} che svolge le elaborazioni deterministiche resta invocabile da riga di comando e quindi riutilizzabile da altri strumenti. \textbf{SpecCheck} acquisisce le specifiche dei casi d'uso e, attraverso una \glossario{Toolchain} dedicata (composta da \glossario{Plugin}, \glossario{Sidecar}, \glossario{Skill}, \glossario{Tool} e comandi strutturati), ne verifica il riporto nei requisiti e la realizzazione nel codice.
 
 \subsection{Funzioni del prodotto}
 In accordo con il Capitolato C9 e con quanto emerso negli incontri con il referente aziendale di Zucchetti S.p.A., \textbf{SpecCheck} dovrà fornire le seguenti macro-funzionalità:
@@ -153,7 +154,7 @@ In accordo con il Capitolato C9 e con quanto emerso negli incontri con il refere
     \item \textbf{Mappatura e tracciamento deterministico}: associazione strutturata e persistente tra gli identificativi dei casi d'uso e i relativi requisiti per monitorare lo stato di avanzamento del progetto;
     \item \textbf{Orchestrazione e supporto ai comandi di specifica}: coordinamento delle invocazioni all'agente tramite comandi dedicati per la gestione e la consultazione delle specifiche e del tracciamento;
     \item \textbf{Verifica di conformità}: valutazione della rispondenza tra il software prodotto e i casi d'uso specificati, condotta tramite verifica informale e riscontro puntuale dei requisiti;
-    \item \textbf{Visualizzazione su dashboard}: esposizione dello stato di avanzamento, del tracciamento e degli esiti delle verifiche tramite una \glossario{Dashboard} (in formato \glossario{TUI} o web) alimentata tramite un componente \glossario{Bridge}.
+    \item \textbf{Visualizzazione su dashboard}: esposizione dello stato di avanzamento, del tracciamento e degli esiti delle verifiche tramite una \glossario{Dashboard} testuale (\glossario{TUI}) e un report HTML; una dashboard web servita da un \glossario{Bridge} locale è un'estensione opzionale.
     \item \textbf{Funzionalità opzionali}: lettura di casi d'uso e specifiche da file PDF e individuazione delle porzioni di codice non derivate da specifiche formali, come previsto dai requisiti opzionali del Capitolato C9.
 \end{itemize}
 
@@ -190,9 +191,99 @@ Nel dominio applicativo di \textbf{SpecCheck} assumono inoltre rilievo le seguen
     \item \textbf{\glossario{Glossario}} (Gruppo 0x06tudio, versione corrente);
     \item \textbf{Dispense del corso di Ingegneria del Software -- Analisi dei Requisiti (T05)}, Prof. Tullio Vardanega, Università degli Studi di Padova;
     \item \textbf{Standard ISO/IEC/IEEE 29148:2018} (\textit{Systems and software engineering -- Life cycle processes -- Requirements engineering});
+    \item \textbf{Standard ISO/IEC 25010:2023} (\textit{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model}), per la classificazione dei requisiti di qualità;
     \item \textbf{Progetti di collaudo}: dataset \textit{eANCI} (toy project principale, in italiano) e sottoinsieme del dataset \textit{iTrust} (secondo progetto, in inglese), entrambi provenienti dalla raccolta CoEST (\url{http://sarec.nd.edu/coest/datasets.html});
     \item \textbf{Repository SpecCheck}: \texttt{README.md}, \texttt{docs/stato\_poc.md}, \texttt{docs/manuale\_utente.md} (stato del \glossario{PoC} alla RTB).
 \end{itemize}
+
+\subsection{Fonti del capitolato}
+Il Capitolato C9 non assegna codici ai propri requisiti. Per tracciarli, la Tabella~\ref{tab:fonti-capitolato} assegna un codice a ciascun compito obbligatorio (\texttt{RO}), a ciascun vincolo (\texttt{CV}) e a ciascun requisito opzionale (\texttt{OPZ}); i requisiti del capitolo~\ref{sec:requisiti} li citano nella colonna \textit{Fonti}.
+
+\begin{longtable}{|P{1.8cm}|>{\raggedright\arraybackslash}p{13.0cm}|}
+    \caption{Fonti del capitolato e codici assegnati}\label{tab:fonti-capitolato}\\
+    \hline
+    \textbf{Codice} & \textbf{Contenuto nel capitolato} \\ \hline
+    \endhead
+    RO-1 & Lettura di file che rappresentano i diagrammi dei casi d'uso. \\ \hline
+    RO-2 & Lettura di documentazione aggiuntiva sui casi d'uso. \\ \hline
+    RO-3 & Lettura delle specifiche dei requisiti. \\ \hline
+    RO-4 & Confronto tra le informazioni ottenute dai casi d'uso e le specifiche dei requisiti. \\ \hline
+    RO-5 & Verifica della rispondenza delle specifiche dei requisiti con quanto indicato nei casi d'uso. \\ \hline
+    RO-6 & Lettura del codice sorgente e comprensione del comportamento del programma. \\ \hline
+    RO-7 & Confronto con le specifiche dei requisiti. \\ \hline
+    RO-8 & Verifica che il programma implementi effettivamente il comportamento richiesto dalle specifiche dei requisiti. \\ \hline
+    RO-9 & Dashboard che riporta lo stato della realizzazione rispetto alle specifiche dei requisiti. \\ \hline
+    CV-1 & Il prodotto finale è un pacchetto di skill, tool ed almeno un plugin per \glossario{OpenCode}, considerato un prodotto unico. \\ \hline
+    CV-2 & Un sistema di installazione, anche un semplice script Bash o PowerShell, aggiunge in modo unitario le componenti a OpenCode. \\ \hline
+    CV-3 & Le funzionalità che richiedono precisione sono realizzate come plugin o come applicativo esterno richiamato da skill e comandi, perché un LLM non opera in modo deterministico. \\ \hline
+    CV-4 & Il sistema si occupa della verifica, non della realizzazione, che resta affidata ai programmatori. \\ \hline
+    CV-5 & La dashboard può essere a caratteri e rende facilmente percepibile al programmatore ogni discrepanza. \\ \hline
+    CV-6 & Adeguata copertura con test automatici, soprattutto a partire dall'MVP. \\ \hline
+    CV-7 & Uso di modelli di grandi dimensioni entro un limite di costo e di modelli piccoli (es. Gemma 4 26B, Qwen 3.8 27B) per verificare la solidità delle realizzazioni. \\ \hline
+    CV-8 & Un manuale per l'utilizzo e un manuale per chi vuole estendere skill, comandi e tool. \\ \hline
+    CV-9 & La pubblicazione su GitHub o su un altro repository pubblico, con licenza open source, costituisce titolo preferenziale. \\ \hline
+    CV-10 & Adozione di pattern architetturali di comprovata duttilità e robustezza, con revisione del codice a ogni iterazione. \\ \hline
+    CV-11 & Il materiale da verificare proviene da un progetto proprio o da un esempio autorevole disponibile in rete. \\ \hline
+    OPZ-1 & Dashboard grafica, anche una pagina HTML. \\ \hline
+    OPZ-2 & Individuazione delle parti di codice che non derivano da specifiche formali. \\ \hline
+    OPZ-3 & Lettura di casi d'uso, diagrammi e specifiche da file PDF. \\ \hline
+\end{longtable}
+
+Sono fonti dei requisiti anche le decisioni prese con il proponente (sezione~\ref{sec:decisioni}) e le assunzioni (sezione~\ref{sec:assunzioni}).
+
+\subsection{Decisioni concordate con il proponente}\label{sec:decisioni}
+La Tabella~\ref{tab:decisioni} raccoglie le decisioni emerse negli incontri con Zucchetti S.p.A. Il codice \texttt{VE AAAA/MM/GG.n} indica la data del verbale esterno e il numero del punto discusso; la terza colonna riporta i requisiti che citano la decisione come fonte.
+
+\begin{longtable}{|P{2.6cm}|>{\raggedright\arraybackslash}p{9.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+    \caption{Decisioni concordate con il proponente}\label{tab:decisioni}\\
+    \hline
+    \textbf{Codice} & \textbf{Decisione} & \textbf{Requisiti} \\ \hline
+    \endhead
+    VE 2026/10/20.1 & Il collaudo può avvenire su un progetto di dimensioni ridotte, anche un progetto giocattolo preparato dal gruppo. & -- \\ \hline
+    VE 2026/10/20.2 & L'harness di riferimento è OpenCode; Claude Code è ritenuto adeguato. & \req{RV-01} \\ \hline
+    VE 2026/10/20.3 & La copertura dei test automatici è rinviata a una fase successiva; proposta l'idea di una skill dedicata. & \req{RQ-11} \\ \hline
+    VE 2026/10/20.4 & Data la natura informale delle descrizioni, la verifica dei casi d'uso è informale e non è richiesta una copertura minima. & \req{RF-26}, \req{RQ-06} \\ \hline
+    VE 2026/10/20.5 & Sono preferiti i formati testuali (Markdown); la lettura diretta di diagrammi PNG è lasciata alla sperimentazione del gruppo. & \req{RF-01}, \req{RF-08} \\ \hline
+    VE 2026/10/20.6 & È appropriata la mappatura degli identificativi dei casi d'uso sui requisiti, anche con un database; il plugin può orchestrare le chiamate all'LLM; OpenSpec è indicato come esempio. & \req{RF-18}, \req{RF-35}, \req{RF-40}, \req{RV-02} \\ \hline
+    VE 2026/10/20.7 & Il proponente fornisce riferimenti per valutare l'uso dei modelli locali sulle macchine del gruppo. & \req{RF-30}, \req{RV-05} \\ \hline
+    VE 2026/11/13.1 & Il proponente approva le tecnologie che il gruppo ha proposto di studiare. & -- \\ \hline
+    VE 2026/11/13.2 & L'obiettivo principale è sostituire il prompt con la lettura di un diagramma dei casi d'uso e verificare che il prodotto finale soddisfi i casi d'uso; skill, tool e comandi sono definiti come nel flusso OpenCode + OpenSpec mostrato dal proponente. & \req{RF-23}, \req{RF-24}, \req{RF-36}, \req{RF-37}, \req{RF-51} \\ \hline
+    VE 2026/11/13.3 & Il piano per il PoC viene inviato per e-mail; il gruppo è in attesa di riscontro. & -- \\ \hline
+\end{longtable}
+
+\subsection{Assunzioni}\label{sec:assunzioni}
+Il capitolato lascia aperti alcuni punti che l'analisi deve chiudere per scrivere requisiti verificabili. Per ciascuno il gruppo adotta l'interpretazione riportata nella Tabella~\ref{tab:assunzioni}, da confermare con il proponente; un'assunzione smentita comporta la revisione dei requisiti che la citano.
+
+\begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{13.4cm}|}
+    \caption{Assunzioni dell'analisi}\label{tab:assunzioni}\\
+    \hline
+    \textbf{Codice} & \textbf{Assunzione} \\ \hline
+    \endhead
+    A1 & Nell'MVP la verifica requisiti $\rightarrow$ codice riguarda il linguaggio Java, usato dai progetti di collaudo eANCI e iTrust; altri linguaggi sono estensioni successive. \\ \hline
+    A2 & Il prodotto è collaudato su progetti pubblici e autorevoli (eANCI e un sottoinsieme di iTrust, raccolta CoEST), a cui il gruppo affianca specifiche derivate con anomalie iniettate e una \textit{ground truth} documentata; il proponente ammette anche progetti di dimensioni ridotte (\texttt{VE 2026/10/20.1}). \\ \hline
+    A3 & Il proponente non richiede una copertura minima (\texttt{VE 2026/10/20.4}): le soglie di accuratezza e di tempo sono proposte del gruppo e i requisiti che dipendono dal modello linguistico restano desiderabili finché il proponente non le conferma. \\ \hline
+    A4 & Il collegamento dichiarato tra codice e requisiti si esprime con un marcatore nei commenti o nei nomi dei test (es. \texttt{@req RF-01}); la sintassi è da concordare con il proponente. \\ \hline
+    A5 & Il proponente governa le modifiche con \glossario{OpenSpec} (\texttt{VE 2026/11/13.2}): il formato delle specifiche di OpenSpec è un ingresso desiderabile, accanto al formato Markdown del gruppo. \\ \hline
+    A6 & Casi d'uso e specifiche possono essere scritti in italiano o in inglese; messaggi, report e dashboard sono in italiano. \\ \hline
+\end{longtable}
+
+\subsection{Perimetro delle consegne}\label{sec:perimetro}
+La colonna \textit{Consegna} delle tabelle dei requisiti indica la baseline in cui ciascun requisito è soddisfatto per intero. Un requisito realizzato solo in parte nel \glossario{PoC} ha come consegna l'MVP.
+\begin{itemize}
+    \item \textbf{PoC (RTB)}, definito dal gruppo in attesa di riscontro al piano inviato al proponente (\texttt{VE 2026/11/13.3}): acquisizione dei casi d'uso in Markdown, Mermaid, PlantUML e XMI, normalizzazione nella rappresentazione intermedia validata, controlli di coerenza, rilevamento dei testi sospetti, verifica casi d'uso $\rightarrow$ requisiti con dashboard testuale e report HTML, integrazione in OpenCode con installazione unitaria, su due progetti di collaudo;
+    \item \textbf{MVP (PB)}: tutti i requisiti obbligatori, in particolare la verifica requisiti $\rightarrow$ codice (\req{RF-25}, \req{RF-26}), la neutralizzazione dei testi sospetti (\req{RF-12}), la persistenza dello stato corrente (\req{RF-35}), la consultazione dei rilievi sul codice (\req{RF-44}), il comportamento con modelli piccoli (\req{RQ-08}) e i manuali (\req{RQ-04}, \req{RQ-05});
+    \item \textbf{Successive}: requisiti desiderabili e opzionali da concordare con il proponente in base all'avanzamento.
+\end{itemize}
+
+\subsection{Fuori ambito}
+Restano esclusi dal prodotto:
+\begin{itemize}
+    \item la scrittura o la correzione di casi d'uso, specifiche e codice del progetto verificato (\req{RV-08}): SpecCheck segnala, lo Sviluppatore decide;
+    \item l'esecuzione del programma verificato e dei suoi test: il comportamento è dedotto dalla lettura del codice;
+    \item agenti di codifica diversi da OpenCode, per i quali il \glossario{Sidecar} resta comunque invocabile da riga di comando;
+    \item i requisiti opzionali (\req{RF-27}, \req{RF-31}, \req{RF-42}, \req{RF-48}), finché il proponente non li inserisce nel piano.
+\end{itemize}
+
 
 \newpage
 
@@ -257,6 +348,68 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
 \end{table}
 
 \newpage
+
+\subsection{Riepilogo dei casi d'uso}\label{sec:riepilogo-uc}
+La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo avvia, la priorità e la consegna. Priorità e consegna derivano dai requisiti di cui il caso d'uso è fonte (capitolo~\ref{sec:requisiti}): la priorità è la più alta tra quelle dei requisiti, la consegna è quella in cui l'ultimo dei requisiti è soddisfatto. Hanno consegna PoC 25 casi d'uso, MVP 18 e successiva 7.
+
+\begin{longtable}{|P{1.3cm}|>{\raggedright\arraybackslash}p{5.5cm}|P{1.1cm}|P{1.2cm}|>{\raggedright\arraybackslash}p{4.7cm}|}
+    \caption{Riepilogo dei casi d'uso}\label{tab:riepilogo-uc}\\
+    \hline
+    \textbf{Codice} & \textbf{Titolo} & \textbf{Prior.} & \textbf{Cons.} & \textbf{Evento scatenante} \\ \hline
+    \endhead
+    \uc{UC-01} & Caricamento specifica dei Casi d'Uso in formato Markdown & OB & PoC & Lo Sviluppatore indica un file Markdown di casi d'uso \\ \hline
+    \uc{UC-02} & Inizializzazione dell'ambiente di specifica nel progetto & OB & PoC & Lo Sviluppatore avvia l'inizializzazione nel progetto \\ \hline
+    \uc{UC-03} & Acquisizione batch di una directory di specifiche & OB & PoC & Lo Sviluppatore indica una directory di specifiche \\ \hline
+    \uc{UC-04} & Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid & OB & MVP & Lo Sviluppatore indica un diagramma Mermaid \\ \hline
+    \uc{UC-05} & Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML & DE & PoC & Lo Sviluppatore indica un diagramma PlantUML \\ \hline
+    \uc{UC-06} & Importazione modello UML in formato XMI & OB & PoC & Lo Sviluppatore indica un modello XMI \\ \hline
+    \uc{UC-07} & Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG & OP & PoC & Lo Sviluppatore fornisce all'agente l'immagine di un diagramma \\ \hline
+    \uc{UC-08} & Conversione e normalizzazione nella Rappresentazione intermedia JSON & OB & PoC & Un'acquisizione produce elementi da normalizzare \\ \hline
+    \uc{UC-09} & Validazione strutturale tramite JSON Schema & OB & PoC & Una rappresentazione intermedia sta per essere salvata \\ \hline
+    \uc{UC-10} & Verifica di completezza e coerenza semantica delle specifiche & OB & PoC & Lo Sviluppatore avvia il controllo di coerenza \\ \hline
+    \uc{UC-11} & Sanitizzazione delle specifiche contro Prompt Injection & OB & MVP & Un'acquisizione estrae testo dalle specifiche \\ \hline
+    \uc{UC-12} & Rilevamento modifiche tramite Checksum e aggiornamento incrementale & DE & MVP & Lo Sviluppatore ripete l'acquisizione dopo una modifica \\ \hline
+    \uc{UC-13} & Risoluzione guidata di ambiguità o incompletezze nelle specifiche & DE & PoC & Il controllo di coerenza rileva ambiguità o lacune \\ \hline
+    \uc{UC-14} & Consultazione e ispezione delle specifiche acquisite & OB & PoC & Lo Sviluppatore chiede di consultare le specifiche \\ \hline
+    \uc{UC-15} & Esportazione della Rappresentazione intermedia validata & DE & PoC & Lo Sviluppatore chiede l'esportazione della rappresentazione intermedia \\ \hline
+    \uc{UC-16} & Estrazione degli identificativi e delle relazioni dei Casi d'Uso & OB & PoC & Lo Sviluppatore avvia l'estrazione di identificativi e relazioni \\ \hline
+    \uc{UC-17} & Acquisizione e segmentazione delle specifiche dei requisiti & OB & MVP & Lo Sviluppatore indica le specifiche dei requisiti \\ \hline
+    \uc{UC-18} & Associazione esplicita tra Caso d'Uso e Requisito & OB & PoC & Lo Sviluppatore dichiara un'associazione caso d'uso--requisito \\ \hline
+    \uc{UC-19} & Generazione assistita di proposte di mappatura & OB & PoC & Lo Sviluppatore chiede proposte di collegamento \\ \hline
+    \uc{UC-20} & Rimozione o aggiornamento di un'associazione & DE & MVP & Lo Sviluppatore rimuove o aggiorna un'associazione \\ \hline
+    \uc{UC-21} & Invalidazione dei collegamenti per modifica delle fonti & DE & MVP & Lo Sviluppatore avvia il controllo d'impatto delle modifiche \\ \hline
+    \uc{UC-22} & Verifica di copertura e coerenza di un singolo Caso d'Uso & OB & PoC & Lo Sviluppatore chiede la verifica di un caso d'uso \\ \hline
+    \uc{UC-23} & Verifica globale di copertura e coerenza del progetto & OB & PoC & Lo Sviluppatore avvia la verifica globale \\ \hline
+    \uc{UC-24} & Consultazione e filtraggio dello stato di tracciabilità & DE & MVP & Lo Sviluppatore consulta la tracciabilità con filtri \\ \hline
+    \uc{UC-25} & Persistenza dello stato di tracciamento & OB & MVP & Una verifica termina e il suo esito va conservato \\ \hline
+    \uc{UC-26} & Esportazione della matrice e del report di tracciabilità & DE & PoC & Lo Sviluppatore chiede l'esportazione del report \\ \hline
+    \uc{UC-27} & Installazione e registrazione unitaria della Toolchain nell'Harness & OB & PoC & Lo Sviluppatore esegue lo script di installazione \\ \hline
+    \uc{UC-28} & Invocazione esplicita di un Comando strutturato di flusso operativo & OB & PoC & Lo Sviluppatore digita un comando di SpecCheck \\ \hline
+    \uc{UC-29} & Attivazione contestuale autonoma di una Skill da linguaggio naturale & OB & PoC & Lo Sviluppatore fa una richiesta in linguaggio naturale \\ \hline
+    \uc{UC-30} & Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente & OB & PoC & L'agente sceglie un tool del Sidecar \\ \hline
+    \uc{UC-31} & Generazione di un documento di pianificazione guidato dai Casi d'Uso & DE & MVP & Lo Sviluppatore avvia il comando di pianificazione \\ \hline
+    \uc{UC-32} & Creazione guidata di una nuova scheda Caso d'Uso in formato standard & DE & Succ. & Lo Sviluppatore chiede di creare un caso d'uso \\ \hline
+    \uc{UC-33} & Aggiornamento controllato di una specifica e propagazione dell'impatto & DE & Succ. & Lo Sviluppatore chiede di aggiornare un caso d'uso \\ \hline
+    \uc{UC-34} & Slicing deterministico del contesto per l'ottimizzazione della Context Window & DE & MVP & L'agente chiede il contesto di un caso d'uso \\ \hline
+    \uc{UC-35} & Sincronizzazione idempotente delle direttive di specifica in AGENTS.md & OB & PoC & Lo Sviluppatore avvia la sincronizzazione di AGENTS.md \\ \hline
+    \uc{UC-36} & Orchestrazione di una pipeline completa di verifica end-to-end & DE & MVP & Lo Sviluppatore avvia la verifica end-to-end \\ \hline
+    \uc{UC-37} & Storicizzazione e confronto differenziale di baseline di specifica & OP & Succ. & Lo Sviluppatore salva una baseline delle specifiche \\ \hline
+    \uc{UC-38} & Diagnostica operativa (Health Check) della Toolchain nell'Harness & DE & MVP & Lo Sviluppatore avvia la diagnostica \\ \hline
+    \uc{UC-39} & Analisi strutturale del codice sorgente e comprensione del comportamento & OB & MVP & Lo Sviluppatore chiede l'analisi del codice \\ \hline
+    \uc{UC-40} & Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso & OB & MVP & Lo Sviluppatore avvia la verifica del codice \\ \hline
+    \uc{UC-41} & Rilevazione di porzioni di codice non tracciate da specifiche & OP & Succ. & La verifica del codice trova elementi non tracciati \\ \hline
+    \uc{UC-42} & Consultazione e ispezione dei rilievi di conformità & OB & MVP & Lo Sviluppatore consulta i rilievi sul codice \\ \hline
+    \uc{UC-43} & Gestione e tracciamento delle non conformità rilevate & DE & Succ. & Lo Sviluppatore seleziona una non conformità \\ \hline
+    \uc{UC-44} & Esportazione del report di verifica di conformità & DE & PoC & Lo Sviluppatore esporta il report di conformità \\ \hline
+    \uc{UC-45} & Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale & OB & MVP & Lo Sviluppatore apre la dashboard testuale \\ \hline
+    \uc{UC-46} & Ispezione del dettaglio di copertura e delle discrepanze & OB & PoC & Lo Sviluppatore seleziona una discrepanza \\ \hline
+    \uc{UC-47} & Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale & DE & Succ. & Lo Sviluppatore chiede la dashboard grafica \\ \hline
+    \uc{UC-48} & Selezione e configurazione del modello LLM (locale o remoto) & DE & MVP & Lo Sviluppatore apre la configurazione dei modelli \\ \hline
+    \uc{UC-49} & Monitoraggio del consumo di token e del budget per i modelli remoti & DE & MVP & Un'esecuzione consuma token di un modello remoto \\ \hline
+    \uc{UC-50} & Configurazione dei parametri della Dashboard e del Bridge locale & DE & Succ. & Lo Sviluppatore apre la configurazione della dashboard \\ \hline
+\end{longtable}
+
+
 \subsection{Area 1 -- Acquisizione e validazione delle specifiche}
 
 \begin{schedauc}{UC-01}{Caricamento specifica dei Casi d'Uso in formato Markdown}
@@ -434,7 +587,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-07.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-07.png}
     \caption{Diagramma dei casi d'uso -- UC-07: Acquisizione sperimentale di diagramma dei Casi d'Uso in formato PNG}
     \label{fig:uc-07}
 \end{figure}
@@ -502,8 +655,8 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
+        \item \textbf{2a. Campi descrittivi mancanti in specifiche puramente grafiche}: il sistema segnala i casi d'uso privi di scenario testuale, suggerendone l'integrazione prima della verifica di tracciabilità.
         \item \textbf{3a. Rilevamento di dipendenza ciclica}: il sistema evidenzia la catena circolare di casi d'uso coinvolti e marca la specifica come non coerente.
-        \item \textbf{2a. Campi descrittivi mancanti in specifiche puramente grafiche}: il sistema segnala i casi d'uso privi di scenario testuale, suggerendone l'integrazione prima della generazione del codice.
     \end{itemize}
 \end{schedauc}
 
@@ -678,6 +831,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \begin{itemize}
         \item \textbf{2a. File o directory non trovati o non leggibili}: il sistema blocca l'operazione e restituisce un messaggio diagnostico con il percorso interessato.
         \item \textbf{3a. Struttura dei requisiti non riconoscibile o ambigua}: il sistema segnala le sezioni non segmentabili e chiede conferma o correzione allo Sviluppatore.
+        \item \textbf{3b. Specifiche in formato OpenSpec}: lo Sviluppatore indica specifiche scritte nel formato di \glossario{OpenSpec}; il sistema acquisisce ogni intestazione \texttt{\#\#\# Requirement:} come requisito, ne ricava l'identificativo dal nome e tratta gli scenari \texttt{WHEN}/\texttt{THEN} come criteri da verificare (\req{RF-51}).
     \end{itemize}
 \end{schedauc}
 
@@ -1242,7 +1396,7 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore richiede l'analisi del comportamento del codice sorgente su un file, un modulo o l'intero perimetro di progetto.
-        \item Il \glossario{Sidecar} analizza deterministicamente i file sorgente (es. tramite \glossario{AST}) estraendo classi, funzioni, firme ed elementi strutturali rilevanti senza ricorrere all'\glossario{LLM} per il parsing sintattico.
+        \item Il \glossario{Sidecar} analizza deterministicamente i file sorgente nel linguaggio supportato (Java per l'MVP, \req{RV-07}) estraendo, tramite \glossario{AST}, classi, metodi, firme ed eventuali marcatori di tracciamento, senza ricorrere all'\glossario{LLM} per il parsing sintattico.
         \item Il sistema seleziona gli estratti strutturali pertinenti e invoca l'\glossario{LLM} (locale o remoto) con un prompt mirato e compatto per dedurre il comportamento effettivo implementato dal codice.
         \item Il sistema valida e restituisce il riepilogo del comportamento osservato per ciascun elemento analizzato, corredato dai riferimenti ai file sorgente.
     \end{enumerate}
@@ -1256,22 +1410,27 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
 \begin{schedauc}{UC-40}{Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
-    \item \textbf{Precondizioni}: Sono disponibili i casi d'uso acquisiti e le relative specifiche dei requisiti (o la \glossario{Rappresentazione intermedia} e lo stato di tracciamento) nonché il codice sorgente da verificare.
-    \item \textbf{Postcondizioni}: È stato eseguito il controllo informale di rispondenza tra il comportamento del codice prodotto, le specifiche dei requisiti e i casi d'uso, producendo rilievi classificati e salvati nel modello dati condiviso.
+    \item \textbf{Precondizioni}: Sono disponibili i casi d'uso acquisiti, le relative specifiche dei requisiti e il codice sorgente da verificare.
+    \item \textbf{Postcondizioni}: Ogni requisito nell'ambito della verifica ha un esito rispetto al codice (\req{RF-26}) o lo stato tecnico «non giudicato» con il motivo (\req{RF-50}); gli esiti sono registrati nel report condiviso e aggiornano lo stato corrente (\uc{UC-25}).
     \item \textbf{Inclusioni}: \uc{UC-39} (Analisi strutturale del codice sorgente e comprensione del comportamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
-        \item Lo Sviluppatore avvia la verifica di conformità del codice prodotto rispetto ai casi d'uso e alle specifiche dei requisiti (sull'intero progetto o su un sottoinsieme mirato).
-        \item Il sistema recupera i casi d'uso, le specifiche dei requisiti collegate e il comportamento del codice estratto tramite \uc{UC-39}.
-        \item Il sistema confronta il comportamento dedotto dal codice con quanto richiesto dalle specifiche e dai casi d'uso, valutando la rispondenza semantica anche in presenza di descrizioni informali dei casi d'uso.
-        \item Il sistema assegna a ciascun elemento verificato uno stato di conformità (conformità piena, copertura parziale, contraddizione o non conformità) e salva l'esito nel report condiviso del \glossario{Sidecar}.
+        \item Lo Sviluppatore avvia la verifica di conformità del codice sull'intero progetto o su un requisito.
+        \item Il \glossario{Sidecar} associa a ciascun requisito funzionale il codice collegato: quello indicato dai marcatori di tracciamento (\req{RF-49}) oppure, in loro assenza, i candidati selezionati deterministicamente sull'indice strutturale prodotto da \uc{UC-39}.
+        \item Per ciascun requisito il sistema invia al modello linguistico il requisito, i casi d'uso da cui deriva e i soli estratti di codice collegati (\req{RF-40}), chiedendo un giudizio strutturato con esito, motivazione e riferimenti a file e righe.
+        \item Il \glossario{Sidecar} valida il giudizio (conformità allo schema ed esistenza dei riferimenti citati) e calcola deterministicamente l'esito del requisito.
+        \item Il sistema registra gli esiti nel report condiviso e aggiorna lo stato corrente dei requisiti e dei casi d'uso collegati.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
         \item \textbf{2a. Specifiche dei requisiti o tracciamento assenti}: il sistema segnala la mancanza delle specifiche di riferimento e consente di procedere a un controllo esplorativo diretto sui soli casi d'uso disponibili con apposito avviso.
-        \item \textbf{3a. Risposta dell'LLM non conforme allo schema strutturato}: il sistema tenta una nuova generazione vincolata o isola l'elemento come non verificato automaticamente senza interrompere l'intero controllo.
+        \item \textbf{2b. Requisito funzionale senza codice collegato}: il sistema classifica il requisito come non implementato senza interpellare il modello.
+        \item \textbf{2c. Requisito non funzionale}: il sistema lo classifica come non verificabile sul codice.
+        \item \textbf{3a. Giudizio non conforme allo schema o con riferimenti inesistenti}: il sistema ripete una volta la richiesta; se l'esito resta non valido assegna lo stato «non giudicato» con il motivo, senza interrompere la verifica degli altri requisiti.
+        \item \textbf{3b. Limite di consumo raggiunto}: il sistema interrompe le richieste al modello, assegna «non giudicato» ai requisiti rimasti e registra la verifica come incompleta (\req{RF-47}).
     \end{itemize}
 \end{schedauc}
+
 
 \begin{schedauc}{UC-41}{Rilevazione di porzioni di codice non tracciate da specifiche}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -1463,84 +1622,265 @@ La Tabella~\ref{tab:elementi-casi-uso} raccoglie i principali attori, artefatti,
 % CAPITOLO 3: REQUISITI
 % ==============================================================================
 \newpage
-\section{Requisiti}
+\section{Requisiti}\label{sec:requisiti}
 
 \subsection{Convenzioni}
-Ogni requisito è identificato dal codice \req{R[F|Q|V]-NN}, dove \texttt{F} indica un requisito funzionale, \texttt{Q} un requisito di qualità e \texttt{V} un requisito di vincolo. La priorità segue la classificazione della sezione 1.1 (\texttt{OB}, \texttt{DE}, \texttt{OP}). La colonna \textit{Fonti} riporta i casi d'uso da cui il requisito deriva e, ove pertinente, il requisito del capitolato (\texttt{Cap. RO-n} per l'$n$-esimo requisito obbligatorio, \texttt{Cap. OPZ} per i requisiti opzionali) o la fonte interna.
+Ogni requisito è identificato dal codice \req{R[F|Q|P|V]-NN}, dove \texttt{F} indica un requisito funzionale, \texttt{Q} un requisito di qualità, \texttt{P} un requisito prestazionale e \texttt{V} un requisito di vincolo. Un codice non si riusa e non si rinumera. Le colonne delle tabelle hanno il seguente significato:
+\begin{itemize}
+    \item \textbf{Prior.}: priorità secondo la classificazione della sezione 1.1 (\texttt{OB}, \texttt{DE}, \texttt{OP}); ogni requisito obbligatorio ha almeno una fonte nel capitolato o in una decisione del proponente;
+    \item \textbf{Cons.}: baseline in cui il requisito è soddisfatto per intero (\texttt{PoC}, \texttt{MVP} o \texttt{Succ.} per le consegne successive, sezione~\ref{sec:perimetro});
+    \item \textbf{Ver.}: metodo con cui il requisito viene accertato secondo ISO/IEC/IEEE 29148: \texttt{T} test, \texttt{D} dimostrazione, \texttt{I} ispezione, \texttt{A} analisi di misure. Il criterio di accettazione e lo stato di ogni requisito sono nella sezione «Test di accettazione» del Piano di Qualifica, con codice \req{TA-<codice del requisito>};
+    \item \textbf{Fonti}: casi d'uso da cui il requisito deriva, codici del capitolato (Tabella~\ref{tab:fonti-capitolato}), decisioni del proponente (Tabella~\ref{tab:decisioni}) o assunzioni (Tabella~\ref{tab:assunzioni}).
+\end{itemize}
+I requisiti di qualità riportano in corsivo la caratteristica e la sottocaratteristica del modello ISO/IEC 25010 a cui si riferiscono.
 
 \subsection{Requisiti funzionali}
-\begin{longtable}{|P{1.5cm}|>{\raggedright\arraybackslash}p{8.4cm}|P{1.6cm}|P{3.0cm}|}
+\begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|P{1.15cm}|P{1.2cm}|P{0.95cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
     \hline
-    \textbf{Codice} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Fonti} \\ \hline
+    \textbf{Codice} & \textbf{Descrizione} & \textbf{Prior.} & \textbf{Cons.} & \textbf{Ver.} & \textbf{Fonti} \\ \hline
     \endhead
-    \req{RF-01} & Il sistema deve acquisire schede dei casi d'uso in formato Markdown, in italiano o in inglese, estraendo attori, precondizioni, flusso principale, flussi alternativi, postcondizioni e requisiti di qualità. & OB & \uc{UC-01}, Cap. RO-2 \\ \hline
-    \req{RF-02} & Il sistema deve inizializzare nel progetto la configurazione di SpecCheck e registrare in \texttt{AGENTS.md} un blocco delimitato di direttive per l'agente. & OB & \uc{UC-02}, \uc{UC-35} \\ \hline
-    \req{RF-03} & Il sistema deve rifiutare la sovrascrittura di una configurazione esistente in assenza di conferma esplicita. & OB & \uc{UC-02} \\ \hline
-    \req{RF-04} & Il sistema deve acquisire ricorsivamente una directory di specifiche, proseguendo con i file validi e registrando l'errore per i file scartati. & OB & \uc{UC-03} \\ \hline
-    \req{RF-05} & Il sistema deve acquisire diagrammi dei casi d'uso in sintassi \glossario{Mermaid}, riconoscendo attori, casi d'uso e relazioni di associazione, inclusione, estensione e generalizzazione. & OB & \uc{UC-04}, Cap. RO-1 \\ \hline
-    \req{RF-06} & Il sistema deve acquisire diagrammi dei casi d'uso in sintassi \glossario{PlantUML}, risolvendo gli alias dichiarati. & DE & \uc{UC-05}, Cap. RO-1 \\ \hline
-    \req{RF-07} & Il sistema deve importare modelli \glossario{XMI} 2.x, segnalando XML malformato, namespace non riconosciuti e assenza di casi d'uso. & OB & \uc{UC-06}, Cap. RO-1 \\ \hline
-    \req{RF-08} & Il sistema deve consentire l'acquisizione sperimentale di diagrammi in formato immagine tramite modello multimodale, marcandone la provenienza. & OP & \uc{UC-07}, Cap. RO-1 \\ \hline
-    \req{RF-09} & Il sistema deve normalizzare le sorgenti in una \glossario{Rappresentazione intermedia} JSON indipendente dal formato, con provenienza e checksum per file, segnalando i conflitti di identificativo. & OB & \uc{UC-08}, \uc{UC-16} \\ \hline
-    \req{RF-10} & Il sistema deve validare la rappresentazione intermedia rispetto al \glossario{JSON Schema} e impedirne il salvataggio in caso di violazioni. & OB & \uc{UC-09} \\ \hline
-    \req{RF-11} & Il sistema deve controllare completezza e coerenza del modello (attori, scenari, pre/postcondizioni, cicli, attori isolati, riferimenti pendenti), distinguendo errori bloccanti e avvisi. & OB & \uc{UC-10} \\ \hline
-    \req{RF-12} & Il sistema deve rilevare nelle specifiche tentativi di \glossario{Prompt injection}, segnalarli e neutralizzarli nei contenuti restituiti all'agente. & OB & \uc{UC-11} \\ \hline
-    \req{RF-13} & Il sistema deve confrontare i checksum delle sorgenti con l'acquisizione precedente e riportare i casi d'uso aggiunti, modificati o rimossi. & DE & \uc{UC-12} \\ \hline
-    \req{RF-14} & Il sistema deve guidare lo Sviluppatore nella risoluzione di ambiguità e incompletezze delle specifiche. & DE & \uc{UC-13} \\ \hline
-    \req{RF-15} & Il sistema deve permettere la consultazione degli elementi acquisiti, in elenco e per singolo caso d'uso. & OB & \uc{UC-14} \\ \hline
-    \req{RF-16} & Il sistema deve esportare la rappresentazione intermedia validata, richiedendo conferma esplicita per una rappresentazione non valida. & DE & \uc{UC-15} \\ \hline
-    \req{RF-17} & Il sistema deve acquisire le specifiche dei requisiti in formato Markdown, da file o directory, segmentandole per identificativo. & OB & \uc{UC-17}, Cap. RO-3 \\ \hline
-    \req{RF-18} & Il sistema deve collegare ogni caso d'uso a uno o più requisiti, accettando collegamenti dichiarati nella specifica con precedenza su quelli inferiti. & OB & \uc{UC-18}, \uc{UC-19}, Cap. RO-4 \\ \hline
-    \req{RF-19} & Il sistema deve classificare ogni caso d'uso come coperto, parzialmente coperto, in contraddizione o mancante rispetto ai requisiti collegati, motivando l'esito per singolo obbligo. & OB & \uc{UC-22}, \uc{UC-23}, Cap. RO-5 \\ \hline
-    \req{RF-20} & Il sistema deve segnalare i requisiti non giustificati da alcun caso d'uso e le tracce dichiarate verso casi d'uso inesistenti. & OB & \uc{UC-23} \\ \hline
-    \req{RF-21} & Il sistema deve esportare il report di tracciabilità in formato JSON e HTML. & DE & \uc{UC-26}, \uc{UC-44} \\ \hline
-    \req{RF-22} & Il sistema deve fornire uno script unitario di installazione e disinstallazione, in Bash e in PowerShell, di skill, comandi, tool, plugin e sidecar. & OB & \uc{UC-27} \\ \hline
-    \req{RF-23} & Il sistema deve offrire comandi espliciti per inizializzazione, acquisizione, verifica casi d'uso $\rightarrow$ requisiti e dashboard. & OB & \uc{UC-28} \\ \hline
-    \req{RF-24} & Il sistema deve esporre all'agente tool deterministici descritti da JSON Schema, con esiti strutturati e codici di uscita stabili. & OB & \uc{UC-30} \\ \hline
-    \req{RF-25} & Il sistema deve analizzare il codice sorgente e sintetizzarne il comportamento. & OB & \uc{UC-39}, Cap. RO-6 \\ \hline
-    \req{RF-26} & Il sistema deve verificare che il comportamento del codice soddisfi i requisiti e i casi d'uso, classificando le non conformità. & OB & \uc{UC-40}, Cap. RO-7, RO-8 \\ \hline
-    \req{RF-27} & Il sistema deve individuare le porzioni di codice non derivate da specifiche formali. & OP & \uc{UC-41}, Cap. OPZ \\ \hline
-    \req{RF-28} & Il sistema deve presentare in una dashboard testuale lo stato di avanzamento e le discrepanze tra casi d'uso, requisiti e codice. & OB & \uc{UC-45}, Cap. RO-9 \\ \hline
-    \req{RF-29} & Il sistema deve fornire una dashboard grafica in formato HTML. & OP & \uc{UC-47}, Cap. OPZ \\ \hline
-    \req{RF-30} & Il sistema deve consentire la selezione di modelli LLM locali o remoti. & DE & \uc{UC-48} \\ \hline
-    \req{RF-31} & Il sistema deve leggere casi d'uso, diagrammi e specifiche da file PDF. & OP & Cap. OPZ \\ \hline
+    \req{RF-01} & Il sistema deve acquisire schede dei casi d'uso in formato Markdown, in italiano o in inglese, estraendo attori, precondizioni, flusso principale, flussi alternativi, postcondizioni e requisiti di qualità. & OB & PoC & T & \uc{UC-01}, Cap. RO-2, VE 2026/10/20.5 \\ \hline
+    \req{RF-02} & Il sistema deve inizializzare nel progetto la configurazione di SpecCheck e registrare in \texttt{AGENTS.md} un blocco delimitato di direttive per l'agente, senza duplicarlo a ogni aggiornamento. & OB & PoC & T & \uc{UC-02}, \uc{UC-35} \\ \hline
+    \req{RF-03} & Il sistema deve rifiutare la sovrascrittura di una configurazione esistente in assenza di conferma esplicita. & OB & PoC & T & \uc{UC-02} \\ \hline
+    \req{RF-04} & Il sistema deve acquisire ricorsivamente una directory di specifiche, proseguendo con i file validi e registrando l'errore per i file scartati. & OB & PoC & T & \uc{UC-03} \\ \hline
+    \req{RF-05} & Il sistema deve acquisire diagrammi dei casi d'uso in sintassi \glossario{Mermaid}, riconoscendo attori, casi d'uso e relazioni di associazione, inclusione, estensione e generalizzazione, e segnalare le righe non riconosciute. & OB & MVP & T & \uc{UC-04}, Cap. RO-1 \\ \hline
+    \req{RF-06} & Il sistema deve acquisire diagrammi dei casi d'uso in sintassi \glossario{PlantUML}, risolvendo gli alias dichiarati. & DE & PoC & T & \uc{UC-05}, Cap. RO-1 \\ \hline
+    \req{RF-07} & Il sistema deve importare modelli \glossario{XMI} 2.x, segnalando XML malformato, namespace non riconosciuti e assenza di casi d'uso. & OB & PoC & T & \uc{UC-06}, Cap. RO-1 \\ \hline
+    \req{RF-08} & Il sistema deve consentire l'acquisizione sperimentale di diagrammi in formato immagine tramite modello multimodale, marcandone la provenienza. & OP & PoC & D & \uc{UC-07}, Cap. RO-1, VE 2026/10/20.5 \\ \hline
+    \req{RF-09} & Il sistema deve normalizzare le sorgenti in una \glossario{Rappresentazione intermedia} JSON indipendente dal formato, con provenienza e checksum per file, segnalando i conflitti di identificativo. & OB & PoC & T & \uc{UC-08}, \uc{UC-16} \\ \hline
+    \req{RF-10} & Il sistema deve validare la rappresentazione intermedia rispetto al \glossario{JSON Schema} e impedirne il salvataggio in caso di violazioni. & OB & PoC & T & \uc{UC-09} \\ \hline
+    \req{RF-11} & Il sistema deve controllare completezza e coerenza del modello (attori, scenari, pre/postcondizioni, cicli, attori isolati, riferimenti pendenti), distinguendo errori bloccanti e avvisi. & OB & PoC & T & \uc{UC-10} \\ \hline
+    \req{RF-12} & Il sistema deve rilevare nelle specifiche tentativi di \glossario{Prompt injection}, segnalarli e neutralizzarli nei contenuti restituiti all'agente. & OB & MVP & T & \uc{UC-11} \\ \hline
+    \req{RF-13} & Il sistema deve confrontare i checksum delle sorgenti con l'acquisizione precedente e riportare i casi d'uso aggiunti, modificati o rimossi. & DE & PoC & T & \uc{UC-12} \\ \hline
+    \req{RF-14} & Il sistema deve guidare lo Sviluppatore nella risoluzione di ambiguità e incompletezze delle specifiche. & DE & PoC & D & \uc{UC-13} \\ \hline
+    \req{RF-15} & Il sistema deve permettere la consultazione degli elementi acquisiti, in elenco e per singolo caso d'uso. & OB & PoC & T & \uc{UC-14} \\ \hline
+    \req{RF-16} & Il sistema deve esportare la rappresentazione intermedia validata, richiedendo conferma esplicita per una rappresentazione non valida. & DE & PoC & T & \uc{UC-15} \\ \hline
+    \req{RF-17} & Il sistema deve acquisire le specifiche dei requisiti in formato Markdown, da file o directory, segmentandole per identificativo. & OB & PoC & T & \uc{UC-17}, Cap. RO-3 \\ \hline
+    \req{RF-18} & Il sistema deve collegare ogni caso d'uso a uno o più requisiti, accettando collegamenti dichiarati nella specifica con precedenza su quelli inferiti. & OB & PoC & T & \uc{UC-18}, \uc{UC-19}, Cap. RO-4, VE 2026/10/20.6 \\ \hline
+    \req{RF-19} & Il sistema deve classificare ogni caso d'uso rispetto ai requisiti collegati, motivando l'esito per singolo obbligo, con la prima regola applicabile: almeno un obbligo o un attore in contraddizione, in contraddizione; nessun obbligo coperto, mancante; almeno un obbligo non coperto, parzialmente coperto; altrimenti coperto. & OB & PoC & T & \uc{UC-22}, \uc{UC-23}, Cap. RO-5 \\ \hline
+    \req{RF-20} & Il sistema deve segnalare i requisiti non giustificati da alcun caso d'uso e le tracce dichiarate verso casi d'uso inesistenti. & OB & PoC & T & \uc{UC-23}, Cap. RO-5 \\ \hline
+    \req{RF-21} & Il sistema deve esportare il report di tracciabilità in formato JSON e HTML. & DE & PoC & T & \uc{UC-26}, \uc{UC-44} \\ \hline
+    \req{RF-22} & Il sistema deve fornire uno script unitario di installazione e disinstallazione, in Bash e in PowerShell, di skill, comandi, tool, plugin e sidecar. & OB & PoC & T & \uc{UC-27}, Cap. CV-2 \\ \hline
+    \req{RF-23} & Il sistema deve offrire comandi espliciti per inizializzazione, acquisizione, verifica casi d'uso $\rightarrow$ requisiti e dashboard. & OB & PoC & D & \uc{UC-28}, Cap. CV-1, VE 2026/11/13.2 \\ \hline
+    \req{RF-24} & Il sistema deve esporre all'agente tool deterministici descritti da JSON Schema, con esiti strutturati e codici di uscita stabili. & OB & PoC & T & \uc{UC-30}, Cap. CV-3, VE 2026/11/13.2 \\ \hline
+    \req{RF-25} & Il \glossario{Sidecar} deve estrarre deterministicamente la struttura del codice sorgente (file, classi, metodi e firme) nel linguaggio fissato da \req{RV-07} e fornirne all'agente estratti limitati al perimetro richiesto per la sintesi del comportamento. & OB & MVP & T & \uc{UC-39}, Cap. RO-6, Cap. CV-3 \\ \hline
+    \req{RF-26} & Il sistema deve classificare ogni requisito funzionale rispetto al codice collegato come implementato, parzialmente implementato, non conforme o non implementato, e ogni requisito non funzionale come non verificabile sul codice, motivando l'esito con riferimenti a file e righe. & OB & MVP & T & \uc{UC-40}, Cap. RO-7, Cap. RO-8, VE 2026/10/20.4 \\ \hline
+    \req{RF-27} & Il sistema deve individuare le porzioni di codice non derivate da specifiche formali. & OP & Succ. & A & \uc{UC-41}, Cap. OPZ-2 \\ \hline
+    \req{RF-28} & Il sistema deve presentare in una dashboard testuale lo stato di avanzamento (casi d'uso rilevati e coperti, requisiti giustificati, requisiti verificati sul codice) e le discrepanze ordinate per gravità: bloccanti (contraddizione, caso d'uso mancante, non conformità del codice), da completare (copertura parziale, gold plating, traccia pendente) e avvisi da rivedere (tracce sospette o non dichiarate). & OB & MVP & T & \uc{UC-45}, Cap. RO-9, Cap. CV-5 \\ \hline
+    \req{RF-29} & Il sistema deve fornire una dashboard grafica in formato HTML. & OP & PoC & D & \uc{UC-47}, Cap. OPZ-1 \\ \hline
+    \req{RF-30} & Il sistema deve consentire la selezione di modelli LLM locali o remoti senza modificare SpecCheck. & DE & MVP & D & \uc{UC-48}, Cap. CV-7, VE 2026/10/20.7 \\ \hline
+    \req{RF-31} & Il sistema deve leggere casi d'uso, diagrammi e specifiche da file PDF. & OP & Succ. & T & Cap. OPZ-3 \\ \hline
+    \req{RF-32} & Alla verifica successiva il sistema deve rilevare la rimozione o la modifica di un'associazione dichiarata e aggiornare di conseguenza gli esiti. & DE & MVP & T & \uc{UC-20} \\ \hline
+    \req{RF-33} & Il sistema deve marcare come da rivedere i collegamenti che coinvolgono casi d'uso o requisiti modificati o rimossi dopo l'ultima verifica. & DE & MVP & T & \uc{UC-21}, \uc{UC-12} \\ \hline
+    \req{RF-34} & Il sistema deve consentire di filtrare gli esiti per stato, caso d'uso, requisito e file sorgente. & DE & MVP & T & \uc{UC-24}, \uc{UC-42} \\ \hline
+    \req{RF-35} & Il sistema deve conservare l'esito dell'ultima verifica di ogni caso d'uso e requisito, con la data, così che la dashboard mostri lo stato corrente senza rieseguire la verifica. & OB & MVP & T & \uc{UC-25}, Cap. RO-9, VE 2026/10/20.6 \\ \hline
+    \req{RF-36} & Le skill di SpecCheck devono attivarsi quando la richiesta in linguaggio naturale riguarda l'acquisizione o la verifica delle specifiche, senza un comando esplicito. & OB & PoC & D & \uc{UC-29}, Cap. CV-1, VE 2026/11/13.2 \\ \hline
+    \req{RF-37} & Il sistema deve produrre, a partire dai casi d'uso selezionati e dai loro diagrammi, un documento di pianificazione che ne riporti l'interpretazione, da usare come base per la proposta di modifica. & DE & MVP & D & \uc{UC-31}, VE 2026/11/13.2 \\ \hline
+    \req{RF-38} & Il sistema deve guidare la creazione di una nuova scheda di caso d'uso nel formato standard. & DE & Succ. & D & \uc{UC-32} \\ \hline
+    \req{RF-39} & Il sistema deve indicare l'impatto dell'aggiornamento di una specifica sui collegamenti e sugli esiti esistenti. & DE & Succ. & T & \uc{UC-33} \\ \hline
+    \req{RF-40} & Il sistema deve inviare al modello linguistico solo i testi e gli estratti di codice pertinenti al caso d'uso o al requisito in esame. & DE & MVP & T & \uc{UC-34}, Cap. CV-7, VE 2026/10/20.6 \\ \hline
+    \req{RF-41} & Il sistema deve offrire un'esecuzione unica della catena acquisizione, verifica casi d'uso $\rightarrow$ requisiti, verifica requisiti $\rightarrow$ codice e dashboard. & DE & MVP & T & \uc{UC-36} \\ \hline
+    \req{RF-42} & Il sistema deve storicizzare le baseline delle specifiche e confrontarle. & OP & Succ. & T & \uc{UC-37} \\ \hline
+    \req{RF-43} & Il sistema deve verificare la versione del Sidecar, la compatibilità del protocollo con il plugin e i prerequisiti d'esecuzione, indicando l'eventuale causa di guasto. & DE & MVP & T & \uc{UC-38} \\ \hline
+    \req{RF-44} & Il sistema deve permettere la consultazione dei rilievi di conformità sul codice con i riferimenti a caso d'uso, requisito e file sorgente. & OB & MVP & T & \uc{UC-42}, Cap. RO-9 \\ \hline
+    \req{RF-45} & Il sistema deve consentire di registrare lo stato di gestione e una nota per ciascuna non conformità, senza modificare gli artefatti del progetto. & DE & Succ. & T & \uc{UC-43}, Cap. CV-4 \\ \hline
+    \req{RF-46} & Il sistema deve mostrare il dettaglio di un caso d'uso con gli obblighi non coperti e la loro origine (passo, alternativa, vincolo di qualità). & OB & PoC & T & \uc{UC-46}, Cap. CV-5 \\ \hline
+    \req{RF-47} & Il sistema deve registrare il consumo di token di ogni verifica e interromperla al raggiungimento del limite configurato, registrandola come incompleta. & DE & MVP & T & \uc{UC-49}, Cap. CV-7 \\ \hline
+    \req{RF-48} & Il sistema deve consentire la configurazione dei parametri della dashboard e del Bridge locale. & OP & Succ. & T & \uc{UC-50} \\ \hline
+    \req{RF-49} & Il sistema deve riconoscere nel codice marcatori di tracciamento verso i requisiti come collegamenti dichiarati, con precedenza su quelli inferiti, e segnalare i marcatori che citano requisiti inesistenti. & DE & MVP & T & \uc{UC-40}, Cap. RO-7, A4 \\ \hline
+    \req{RF-50} & Quando un giudizio del modello non viene ottenuto o non supera la validazione, il sistema deve assegnare lo stato tecnico «non giudicato» con il motivo, distinto da ogni esito di non conformità. & OB & MVP & T & \uc{UC-40}, Cap. CV-7 \\ \hline
+    \req{RF-51} & Il sistema deve acquisire le specifiche dei requisiti scritte nel formato di \glossario{OpenSpec} (\texttt{\#\#\# Requirement:} con scenari \texttt{WHEN}/\texttt{THEN}). & DE & MVP & T & \uc{UC-17}, VE 2026/11/13.2, A5 \\ \hline
 \end{longtable}
 
 \subsection{Requisiti di qualità}
-\begin{longtable}{|P{1.5cm}|>{\raggedright\arraybackslash}p{8.4cm}|P{1.6cm}|P{3.0cm}|}
+\begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|P{1.15cm}|P{1.2cm}|P{0.95cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
     \hline
-    \textbf{Codice} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Fonti} \\ \hline
+    \textbf{Codice} & \textbf{Descrizione} & \textbf{Prior.} & \textbf{Cons.} & \textbf{Ver.} & \textbf{Fonti} \\ \hline
     \endhead
-    \req{RQ-01} & Il prodotto deve essere corredato da una suite di test automatici eseguita in integrazione continua su ogni Pull Request. & OB & Capitolato \\ \hline
-    \req{RQ-02} & A parità di ingressi, il Sidecar deve produrre esiti identici (ripetibilità). & OB & Capitolato, PdQ \\ \hline
-    \req{RQ-03} & Il motore di verifica non deve contenere vocabolario specifico del progetto analizzato; lingua, identificativi e alias devono essere configurabili. & DE & Interna \\ \hline
-    \req{RQ-04} & Il prodotto deve essere corredato da un Manuale Utente. & OB & Norme di Progetto \\ \hline
-    \req{RQ-05} & Il prodotto deve essere corredato da un manuale di estensione. & DE & Interna \\ \hline
-    \req{RQ-06} & Precision e recall nel rilevamento delle anomalie casi d'uso $\leftrightarrow$ requisiti devono essere almeno pari all'80\% sui benchmark di collaudo. & OB & PdQ (\req{MPD-04}, \req{MPD-05}) \\ \hline
+    \req{RQ-01} & \textit{Manutenibilità, testabilità}: il prodotto deve essere corredato da una suite di test automatici eseguita in integrazione continua su ogni Pull Request. & OB & PoC & I & Cap. CV-6 \\ \hline
+    \req{RQ-02} & \textit{Affidabilità, maturità}: a parità di ingressi, il Sidecar deve produrre esiti identici (ripetibilità). & OB & PoC & T & Cap. CV-3 \\ \hline
+    \req{RQ-03} & \textit{Portabilità, adattabilità}: il motore di verifica non deve contenere vocabolario specifico del progetto analizzato; lingua, identificativi e alias devono essere configurabili. & DE & PoC & T & Cap. CV-10, Interna \\ \hline
+    \req{RQ-04} & \textit{Usabilità, apprendibilità}: il prodotto deve essere corredato da un Manuale Utente. & OB & MVP & I & Cap. CV-8 \\ \hline
+    \req{RQ-05} & \textit{Manutenibilità, modificabilità}: il prodotto deve essere corredato da un manuale per chi estende skill, comandi e tool. & OB & MVP & I & Cap. CV-8 \\ \hline
+    \req{RQ-06} & \textit{Idoneità funzionale, correttezza}: precision e recall nel rilevamento delle anomalie casi d'uso $\leftrightarrow$ requisiti devono raggiungere le soglie fissate nel Piano di Qualifica. & OB & PoC & A & PdQ (\req{MPD-04}, \req{MPD-05}), Cap. CV-11, VE 2026/10/20.4, A2 \\ \hline
+    \req{RQ-07} & \textit{Idoneità funzionale, correttezza}: con il modello grande concordato, l'accuratezza degli esiti requisiti $\rightarrow$ codice sul benchmark di collaudo deve raggiungere le soglie fissate nel Piano di Qualifica. & DE & MVP & A & Cap. CV-7, Cap. CV-11, A3 \\ \hline
+    \req{RQ-08} & \textit{Affidabilità, tolleranza ai guasti}: con un modello piccolo concordato (es. Gemma 4 26B, Qwen 3.8 27B) la verifica deve terminare con un esito o con lo stato «non giudicato» per ogni caso d'uso e requisito. & OB & MVP & D & Cap. CV-7 \\ \hline
+    \req{RQ-09} & \textit{Usabilità, accessibilità}: la gravità di ogni esito deve essere riconoscibile dalla sua etichetta testuale (\texttt{[OK]}, \texttt{[!!]}, \texttt{[XX]}, \texttt{[--]}, \texttt{[??]}) anche in un terminale senza colori. & DE & PoC & T & Cap. CV-5 \\ \hline
+    \req{RQ-10} & \textit{Usabilità, operabilità}: la dashboard testuale deve essere leggibile in un terminale di 80 colonne senza perdere colonne della tabella degli esiti. & DE & MVP & T & Cap. CV-5 \\ \hline
+    \req{RQ-11} & \textit{Manutenibilità, testabilità}: la copertura delle istruzioni dei moduli di prodotto del Sidecar, misurata in integrazione continua, deve raggiungere almeno l'80\%. & DE & MVP & A & Cap. CV-6, VE 2026/10/20.3 \\ \hline
+\end{longtable}
+
+\subsection{Requisiti prestazionali}
+I valori sono proposte del gruppo (assunzione A3), misurati come mediana di cinque esecuzioni sulla macchina di riferimento descritta nel Piano di Qualifica. Alla RTB il PoC acquisisce i 139 casi d'uso di eANCI in circa 0,5 secondi, ne esegue la verifica deterministica in circa 1 secondo e riapre la dashboard di un report in circa 0,1 secondi.
+
+\begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|P{1.15cm}|P{1.2cm}|P{0.95cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+    \hline
+    \textbf{Codice} & \textbf{Descrizione} & \textbf{Prior.} & \textbf{Cons.} & \textbf{Ver.} & \textbf{Fonti} \\ \hline
+    \endhead
+    \req{RP-01} & L'acquisizione dei 139 casi d'uso del corpus eANCI deve terminare entro 5 secondi sulla macchina di riferimento. & DE & PoC & T & \uc{UC-03}, Interna \\ \hline
+    \req{RP-02} & La verifica deterministica casi d'uso $\rightarrow$ requisiti (senza inferenza NLI) sull'intero corpus eANCI deve terminare entro 10 secondi sulla macchina di riferimento. & DE & PoC & T & \uc{UC-23}, Interna \\ \hline
+    \req{RP-03} & Con il modello grande concordato, la verifica requisiti $\rightarrow$ codice dello split \texttt{dev} di eANCI deve terminare entro 15 minuti. & DE & MVP & A & \uc{UC-40}, A3 \\ \hline
+    \req{RP-04} & La dashboard testuale di un report salvato deve aprirsi entro 2 secondi sulla macchina di riferimento. & DE & PoC & T & \uc{UC-45}, Cap. CV-5 \\ \hline
 \end{longtable}
 
 \subsection{Requisiti di vincolo}
-\begin{longtable}{|P{1.5cm}|>{\raggedright\arraybackslash}p{8.4cm}|P{1.6cm}|P{3.0cm}|}
+\begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|P{1.15cm}|P{1.2cm}|P{0.95cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
     \hline
-    \textbf{Codice} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Fonti} \\ \hline
+    \textbf{Codice} & \textbf{Descrizione} & \textbf{Prior.} & \textbf{Cons.} & \textbf{Ver.} & \textbf{Fonti} \\ \hline
     \endhead
-    \req{RV-01} & Il prodotto deve essere un pacchetto di skill, tool, comandi e almeno un plugin per \glossario{OpenCode}. & OB & Capitolato \\ \hline
-    \req{RV-02} & Le elaborazioni deterministiche devono essere svolte da un plugin o da un eseguibile esterno richiamato da skill e comandi. & OB & Capitolato \\ \hline
-    \req{RV-03} & Il Sidecar deve essere eseguibile con Python 3.10 o superiore. & OB & Interna \\ \hline
-    \req{RV-04} & L'installazione deve avvenire tramite script Bash o PowerShell. & OB & Capitolato \\ \hline
-    \req{RV-05} & Le funzionalità basate su LLM devono poter operare anche con modelli locali ridotti (es. Gemma 4 26B, Qwen 3.8 27B). & DE & Capitolato \\ \hline
-    \req{RV-06} & L'eventuale \glossario{Bridge} locale deve accettare connessioni esclusivamente sull'interfaccia di loopback \texttt{127.0.0.1}. & DE & \uc{UC-47}, \uc{UC-50} \\ \hline
+    \req{RV-01} & Il prodotto deve essere un pacchetto di skill, tool, comandi e almeno un plugin per \glossario{OpenCode}. & OB & PoC & I & Cap. CV-1, VE 2026/10/20.2 \\ \hline
+    \req{RV-02} & Le elaborazioni deterministiche devono essere svolte da un plugin o da un eseguibile esterno richiamato da skill e comandi. & OB & PoC & I & Cap. CV-3, VE 2026/10/20.6 \\ \hline
+    \req{RV-03} & Il Sidecar deve essere eseguibile con Python 3.10 o superiore. & OB & PoC & T & Interna \\ \hline
+    \req{RV-04} & L'installazione deve avvenire tramite script Bash o PowerShell. & OB & PoC & T & Cap. CV-2 \\ \hline
+    \req{RV-05} & Le funzionalità basate su LLM devono poter operare anche con modelli locali ridotti (es. Gemma 4 26B, Qwen 3.8 27B). & DE & MVP & D & Cap. CV-7, VE 2026/10/20.7 \\ \hline
+    \req{RV-06} & L'eventuale \glossario{Bridge} locale deve accettare connessioni esclusivamente sull'interfaccia di loopback \texttt{127.0.0.1}. & DE & Succ. & T & \uc{UC-47}, \uc{UC-50} \\ \hline
+    \req{RV-07} & La verifica requisiti $\rightarrow$ codice deve supportare almeno il linguaggio Java, usato dai progetti di collaudo. & OB & MVP & T & Cap. RO-6, A1 \\ \hline
+    \req{RV-08} & Il sistema non deve modificare casi d'uso, specifiche dei requisiti né codice del progetto verificato. & OB & PoC & I & Cap. CV-4 \\ \hline
+    \req{RV-09} & Il sistema deve accettare ingressi in italiano o in inglese e produrre messaggi e report in italiano. & DE & PoC & T & A6 \\ \hline
+    \req{RV-10} & Il codice di SpecCheck deve essere pubblicato in un repository pubblico con licenza open source. & DE & MVP & I & Cap. CV-9 \\ \hline
 \end{longtable}
 
 \subsection{Riepilogo}
 \begin{longtable}{|P{4.5cm}|P{2.2cm}|P{2.2cm}|P{2.2cm}|P{2.2cm}|}
+    \caption{Requisiti per tipo e priorità}\\
     \hline
     \textbf{Tipologia} & \textbf{OB} & \textbf{DE} & \textbf{OP} & \textbf{Totale} \\ \hline
     \endhead
-    Funzionali & 21 & 6 & 4 & 31 \\ \hline
-    Di qualità & 4 & 2 & 0 & 6 \\ \hline
-    Di vincolo & 4 & 2 & 0 & 6 \\ \hline
-    \textbf{Totale} & \textbf{29} & \textbf{10} & \textbf{4} & \textbf{43} \\ \hline
+    Funzionali & 26 & 19 & 6 & 51 \\ \hline
+    Di qualità & 6 & 5 & 0 & 11 \\ \hline
+    Prestazionali & 0 & 4 & 0 & 4 \\ \hline
+    Di vincolo & 6 & 4 & 0 & 10 \\ \hline
+    \textbf{Totale} & \textbf{38} & \textbf{32} & \textbf{6} & \textbf{76} \\ \hline
+\end{longtable}
+
+\begin{longtable}{|P{4.5cm}|P{2.2cm}|P{2.2cm}|P{2.2cm}|P{2.2cm}|}
+    \caption{Requisiti per consegna e priorità}\\
+    \hline
+    \textbf{Consegna} & \textbf{OB} & \textbf{DE} & \textbf{OP} & \textbf{Totale} \\ \hline
+    \endhead
+    PoC (RTB) & 26 & 11 & 2 & 39 \\ \hline
+    MVP (PB) & 12 & 17 & 0 & 29 \\ \hline
+    Successive & 0 & 4 & 4 & 8 \\ \hline
+\end{longtable}
+Tutti i requisiti obbligatori sono soddisfatti nel PoC o nell'MVP, come richiesto dal capitolato.
+
+\begin{longtable}{|P{2.0cm}|P{2.4cm}|P{2.6cm}|P{2.4cm}|P{2.4cm}|}
+    \caption{Evoluzione dei requisiti}\\
+    \hline
+    \textbf{Versione} & \textbf{Nuovi} & \textbf{Modificati} & \textbf{Rimossi} & \textbf{Totale} \\ \hline
+    \endhead
+    0.8.0 & 43 & -- & 0 & 43 \\ \hline
+    0.9.0 & 33 & 9 & 0 & 76 \\ \hline
+\end{longtable}
+Nella versione 0.9.0 sono stati modificati nel testo \req{RF-02}, \req{RF-05}, \req{RF-19}, \req{RF-25}, \req{RF-26}, \req{RF-28}, \req{RF-30}, \req{RQ-05}, \req{RQ-06}; \req{RQ-05} è passato da desiderabile a obbligatorio perché il capitolato richiede il manuale di estensione.
+
+% ==============================================================================
+% CAPITOLO 4: TRACCIAMENTO
+% ==============================================================================
+\newpage
+\section{Tracciamento}
+Le tabelle seguenti derivano dalla colonna \textit{Fonti} delle tabelle dei requisiti. Ogni codice del capitolato è coperto da almeno un requisito, ogni decisione del proponente con effetti sul prodotto e ogni assunzione sono citate da almeno un requisito e ogni caso d'uso è fonte di almeno un requisito.
+
+\subsection{Dalle fonti ai requisiti}
+\begin{longtable}{|P{3.2cm}|>{\raggedright\arraybackslash}p{11.6cm}|}
+    \caption{Tracciamento dalle fonti ai requisiti}\\
+    \hline
+    \textbf{Fonte} & \textbf{Requisiti} \\ \hline
+    \endhead
+    Cap. RO-1 & \req{RF-05}, \req{RF-06}, \req{RF-07}, \req{RF-08} \\ \hline
+    Cap. RO-2 & \req{RF-01} \\ \hline
+    Cap. RO-3 & \req{RF-17} \\ \hline
+    Cap. RO-4 & \req{RF-18} \\ \hline
+    Cap. RO-5 & \req{RF-19}, \req{RF-20} \\ \hline
+    Cap. RO-6 & \req{RF-25}, \req{RV-07} \\ \hline
+    Cap. RO-7 & \req{RF-26}, \req{RF-49} \\ \hline
+    Cap. RO-8 & \req{RF-26} \\ \hline
+    Cap. RO-9 & \req{RF-28}, \req{RF-35}, \req{RF-44} \\ \hline
+    Cap. CV-1 & \req{RF-23}, \req{RF-36}, \req{RV-01} \\ \hline
+    Cap. CV-2 & \req{RF-22}, \req{RV-04} \\ \hline
+    Cap. CV-3 & \req{RF-24}, \req{RF-25}, \req{RQ-02}, \req{RV-02} \\ \hline
+    Cap. CV-4 & \req{RF-45}, \req{RV-08} \\ \hline
+    Cap. CV-5 & \req{RF-28}, \req{RF-46}, \req{RQ-09}, \req{RQ-10}, \req{RP-04} \\ \hline
+    Cap. CV-6 & \req{RQ-01}, \req{RQ-11} \\ \hline
+    Cap. CV-7 & \req{RF-30}, \req{RF-40}, \req{RF-47}, \req{RF-50}, \req{RQ-07}, \req{RQ-08}, \req{RV-05} \\ \hline
+    Cap. CV-8 & \req{RQ-04}, \req{RQ-05} \\ \hline
+    Cap. CV-9 & \req{RV-10} \\ \hline
+    Cap. CV-10 & \req{RQ-03} \\ \hline
+    Cap. CV-11 & \req{RQ-06}, \req{RQ-07} \\ \hline
+    Cap. OPZ-1 & \req{RF-29} \\ \hline
+    Cap. OPZ-2 & \req{RF-27} \\ \hline
+    Cap. OPZ-3 & \req{RF-31} \\ \hline
+    VE 2026/10/20.2 & \req{RV-01} \\ \hline
+    VE 2026/10/20.3 & \req{RQ-11} \\ \hline
+    VE 2026/10/20.4 & \req{RF-26}, \req{RQ-06} \\ \hline
+    VE 2026/10/20.5 & \req{RF-01}, \req{RF-08} \\ \hline
+    VE 2026/10/20.6 & \req{RF-18}, \req{RF-35}, \req{RF-40}, \req{RV-02} \\ \hline
+    VE 2026/10/20.7 & \req{RF-30}, \req{RV-05} \\ \hline
+    VE 2026/11/13.2 & \req{RF-23}, \req{RF-24}, \req{RF-36}, \req{RF-37}, \req{RF-51} \\ \hline
+    A1 & \req{RV-07} \\ \hline
+    A2 & \req{RQ-06} \\ \hline
+    A3 & \req{RQ-07}, \req{RP-03} \\ \hline
+    A4 & \req{RF-49} \\ \hline
+    A5 & \req{RF-51} \\ \hline
+    A6 & \req{RV-09} \\ \hline
+\end{longtable}
+
+\subsection{Dai casi d'uso ai requisiti}
+\begin{longtable}{|P{2.0cm}|>{\raggedright\arraybackslash}p{12.8cm}|}
+    \caption{Tracciamento dai casi d'uso ai requisiti}\\
+    \hline
+    \textbf{Caso d'uso} & \textbf{Requisiti} \\ \hline
+    \endhead
+    \uc{UC-01} & \req{RF-01} \\ \hline
+    \uc{UC-02} & \req{RF-02}, \req{RF-03} \\ \hline
+    \uc{UC-03} & \req{RF-04}, \req{RP-01} \\ \hline
+    \uc{UC-04} & \req{RF-05} \\ \hline
+    \uc{UC-05} & \req{RF-06} \\ \hline
+    \uc{UC-06} & \req{RF-07} \\ \hline
+    \uc{UC-07} & \req{RF-08} \\ \hline
+    \uc{UC-08} & \req{RF-09} \\ \hline
+    \uc{UC-09} & \req{RF-10} \\ \hline
+    \uc{UC-10} & \req{RF-11} \\ \hline
+    \uc{UC-11} & \req{RF-12} \\ \hline
+    \uc{UC-12} & \req{RF-13}, \req{RF-33} \\ \hline
+    \uc{UC-13} & \req{RF-14} \\ \hline
+    \uc{UC-14} & \req{RF-15} \\ \hline
+    \uc{UC-15} & \req{RF-16} \\ \hline
+    \uc{UC-16} & \req{RF-09} \\ \hline
+    \uc{UC-17} & \req{RF-17}, \req{RF-51} \\ \hline
+    \uc{UC-18} & \req{RF-18} \\ \hline
+    \uc{UC-19} & \req{RF-18} \\ \hline
+    \uc{UC-20} & \req{RF-32} \\ \hline
+    \uc{UC-21} & \req{RF-33} \\ \hline
+    \uc{UC-22} & \req{RF-19} \\ \hline
+    \uc{UC-23} & \req{RF-19}, \req{RF-20}, \req{RP-02} \\ \hline
+    \uc{UC-24} & \req{RF-34} \\ \hline
+    \uc{UC-25} & \req{RF-35} \\ \hline
+    \uc{UC-26} & \req{RF-21} \\ \hline
+    \uc{UC-27} & \req{RF-22} \\ \hline
+    \uc{UC-28} & \req{RF-23} \\ \hline
+    \uc{UC-29} & \req{RF-36} \\ \hline
+    \uc{UC-30} & \req{RF-24} \\ \hline
+    \uc{UC-31} & \req{RF-37} \\ \hline
+    \uc{UC-32} & \req{RF-38} \\ \hline
+    \uc{UC-33} & \req{RF-39} \\ \hline
+    \uc{UC-34} & \req{RF-40} \\ \hline
+    \uc{UC-35} & \req{RF-02} \\ \hline
+    \uc{UC-36} & \req{RF-41} \\ \hline
+    \uc{UC-37} & \req{RF-42} \\ \hline
+    \uc{UC-38} & \req{RF-43} \\ \hline
+    \uc{UC-39} & \req{RF-25} \\ \hline
+    \uc{UC-40} & \req{RF-26}, \req{RF-49}, \req{RF-50}, \req{RP-03} \\ \hline
+    \uc{UC-41} & \req{RF-27} \\ \hline
+    \uc{UC-42} & \req{RF-34}, \req{RF-44} \\ \hline
+    \uc{UC-43} & \req{RF-45} \\ \hline
+    \uc{UC-44} & \req{RF-21} \\ \hline
+    \uc{UC-45} & \req{RF-28}, \req{RP-04} \\ \hline
+    \uc{UC-46} & \req{RF-46} \\ \hline
+    \uc{UC-47} & \req{RF-29}, \req{RV-06} \\ \hline
+    \uc{UC-48} & \req{RF-30} \\ \hline
+    \uc{UC-49} & \req{RF-47} \\ \hline
+    \uc{UC-50} & \req{RF-48}, \req{RV-06} \\ \hline
 \end{longtable}
 
 \end{document}
