@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.9.0 \\ \hline
+        \textbf{Versione} & 0.9.1 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.9.1 & 2026/12/19 & Davide Colabove & / & Allineati al PoC rifattorizzato i progetti di collaudo (versioni sana e mozzata), l'assunzione A2, il perimetro del PoC, UC-15 e \req{RF-16} (esportazione in formato JSON Lines) e i tempi misurati dei requisiti prestazionali \\ \hline
     0.9.0 & 2026/12/19 & Davide Colabove & / & Aggiunti fonti del capitolato, decisioni del proponente, assunzioni, perimetro delle consegne, fuori ambito e riepilogo dei casi d'uso; requisiti con consegna e metodo di verifica, requisiti per tutti i casi d'uso, requisiti prestazionali e requisiti MVP; riscritto UC-40; aggiunto il capitolo Tracciamento; corretti UC-10, UC-17, UC-39 \\ \hline
     0.8.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il capitolo dei requisiti con tracciamento verso casi d'uso e capitolato; UC-07, UC-11, UC-12, UC-19, UC-22 e UC-23 allineati al comportamento del PoC; rimossi i residui di generazione del codice; aggiunto iTrust tra i progetti di collaudo \\ \hline
     0.7.0 & 2026/12/15 & Davide Colabove & Catalin Chirilov & Aggiunti casi d'uso per l'Area 4 e corretta sintassi per diagrammi UC-18, UC-20, UC-21 \\ \hline
@@ -137,7 +138,7 @@ Il documento individua gli \glossario{Stakeholder}, descrive gli attori e i \glo
 
 Ogni \glossario{Requisito} è classificato secondo tre livelli di priorità:
 \begin{itemize}
-    \item \textbf{Obbligatorio (\texttt{OB})}: indispensabile per soddisfare gli obiettivi essenziali del capitolato e gli accordi formalizzati con il \glossario{Committente};
+    \item \textbf{Obbligatorio (\texttt{OB})}: indispensabile per soddisfare gli obiettivi essenziali del capitolato e gli accordi formalizzati con il \glossario{Proponente};
     \item \textbf{Desiderabile (\texttt{DE})}: non strettamente necessario per il funzionamento minimo, ma rilevante per completezza funzionale e usabilità;
     \item \textbf{Opzionale (\texttt{OP})}: estensione aggiuntiva realizzabile compatibilmente con i tempi e le risorse di progetto.
 \end{itemize}
@@ -192,7 +193,7 @@ Nel dominio applicativo di \textbf{SpecCheck} assumono inoltre rilievo le seguen
     \item \textbf{Dispense del corso di Ingegneria del Software -- Analisi dei Requisiti (T05)}, Prof. Tullio Vardanega, Università degli Studi di Padova;
     \item \textbf{Standard ISO/IEC/IEEE 29148:2018} (\textit{Systems and software engineering -- Life cycle processes -- Requirements engineering});
     \item \textbf{Standard ISO/IEC 25010:2023} (\textit{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model}), per la classificazione dei requisiti di qualità;
-    \item \textbf{Progetti di collaudo}: dataset \textit{eANCI} (toy project principale, in italiano) e sottoinsieme del dataset \textit{iTrust} (secondo progetto, in inglese), entrambi provenienti dalla raccolta CoEST (\url{http://sarec.nd.edu/coest/datasets.html});
+    \item \textbf{Progetti di collaudo}: dataset \textit{eANCI} (toy project principale, in italiano) e sottoinsieme del dataset \textit{iTrust} (secondo progetto, in inglese), entrambi provenienti dalla raccolta CoEST (\url{http://sarec.nd.edu/coest/datasets.html}); nella repository SpecCheck (\texttt{toy-projects/}) ciascuno ha una versione sana, una versione mozzata e una specifica con anomalie iniettate, con la relativa \textit{ground truth};
     \item \textbf{Repository SpecCheck}: \texttt{README.md}, \texttt{docs/stato\_poc.md}, \texttt{docs/manuale\_utente.md} (stato del \glossario{PoC} alla RTB).
 \end{itemize}
 
@@ -249,6 +250,8 @@ La Tabella~\ref{tab:decisioni} raccoglie le decisioni emerse negli incontri con 
     VE 2026/11/13.1 & Il proponente approva le tecnologie che il gruppo ha proposto di studiare. & -- \\ \hline
     VE 2026/11/13.2 & L'obiettivo principale è sostituire il prompt con la lettura di un diagramma dei casi d'uso e verificare che il prodotto finale soddisfi i casi d'uso; skill, tool e comandi sono definiti come nel flusso OpenCode + OpenSpec mostrato dal proponente. & \req{RF-23}, \req{RF-24}, \req{RF-36}, \req{RF-37}, \req{RF-51} \\ \hline
     VE 2026/11/13.3 & Il piano per il PoC viene inviato per e-mail; il gruppo è in attesa di riscontro. & -- \\ \hline
+    VE 2026/12/18.1 & Il proponente concorda gli obiettivi del PoC: architettura a Sidecar testabile con installazione unificata in OpenCode, acquisizione di diagrammi dei casi d'uso (Mermaid, XMI) e delle specifiche, confronto deterministico e semantico casi d'uso $\leftrightarrow$ requisiti, collaudo su un progetto esistente con report a terminale. & -- \\ \hline
+    VE 2026/12/18.2 & Il proponente suggerisce di preparare per ogni progetto di collaudo una versione sana e una versione mozzata, con casi d'uso e requisiti rimossi, per ottenere errori prevedibili. & -- \\ \hline
 \end{longtable}
 
 \subsection{Assunzioni}\label{sec:assunzioni}
@@ -260,7 +263,7 @@ Il capitolato lascia aperti alcuni punti che l'analisi deve chiudere per scriver
     \textbf{Codice} & \textbf{Assunzione} \\ \hline
     \endhead
     A1 & Nell'MVP la verifica requisiti $\rightarrow$ codice riguarda il linguaggio Java, usato dai progetti di collaudo eANCI e iTrust; altri linguaggi sono estensioni successive. \\ \hline
-    A2 & Il prodotto è collaudato su progetti pubblici e autorevoli (eANCI e un sottoinsieme di iTrust, raccolta CoEST), a cui il gruppo affianca specifiche derivate con anomalie iniettate e una \textit{ground truth} documentata; il proponente ammette anche progetti di dimensioni ridotte (\texttt{VE 2026/10/20.1}). \\ \hline
+    A2 & Il prodotto è collaudato su progetti pubblici e autorevoli (eANCI e un sottoinsieme di iTrust, raccolta CoEST). Per ciascuno il gruppo prepara una versione sana, una versione mozzata (con casi d'uso e requisiti rimossi, quindi con errori prevedibili) e una specifica con anomalie iniettate, con una \textit{ground truth} documentata (\texttt{VE 2026/12/GG.2}); il proponente ammette anche progetti di dimensioni ridotte (\texttt{VE 2026/10/20.1}). \\ \hline
     A3 & Il proponente non richiede una copertura minima (\texttt{VE 2026/10/20.4}): le soglie di accuratezza e di tempo sono proposte del gruppo e i requisiti che dipendono dal modello linguistico restano desiderabili finché il proponente non le conferma. \\ \hline
     A4 & Il collegamento dichiarato tra codice e requisiti si esprime con un marcatore nei commenti o nei nomi dei test (es. \texttt{@req RF-01}); la sintassi è da concordare con il proponente. \\ \hline
     A5 & Il proponente governa le modifiche con \glossario{OpenSpec} (\texttt{VE 2026/11/13.2}): il formato delle specifiche di OpenSpec è un ingresso desiderabile, accanto al formato Markdown del gruppo. \\ \hline
@@ -270,7 +273,7 @@ Il capitolato lascia aperti alcuni punti che l'analisi deve chiudere per scriver
 \subsection{Perimetro delle consegne}\label{sec:perimetro}
 La colonna \textit{Consegna} delle tabelle dei requisiti indica la baseline in cui ciascun requisito è soddisfatto per intero. Un requisito realizzato solo in parte nel \glossario{PoC} ha come consegna l'MVP.
 \begin{itemize}
-    \item \textbf{PoC (RTB)}, definito dal gruppo in attesa di riscontro al piano inviato al proponente (\texttt{VE 2026/11/13.3}): acquisizione dei casi d'uso in Markdown, Mermaid, PlantUML e XMI, normalizzazione nella rappresentazione intermedia validata, controlli di coerenza, rilevamento dei testi sospetti, verifica casi d'uso $\rightarrow$ requisiti con dashboard testuale e report HTML, integrazione in OpenCode con installazione unitaria, su due progetti di collaudo;
+    \item \textbf{PoC (RTB)}, secondo gli obiettivi concordati con il proponente (\texttt{VE 2026/12/18.1}): architettura a \glossario{Sidecar} testabile e installazione unificata in OpenCode; acquisizione dei casi d'uso in Markdown, Mermaid, PlantUML e XMI e delle specifiche dei requisiti, normalizzazione nella rappresentazione intermedia validata, controlli di coerenza e rilevamento dei testi sospetti; verifica casi d'uso $\rightarrow$ requisiti deterministica, con confronto semantico opzionale, dashboard testuale e report HTML; collaudo sulle versioni sana e mozzata di due progetti di collaudo e su specifiche con anomalie iniettate;
     \item \textbf{MVP (PB)}: tutti i requisiti obbligatori, in particolare la verifica requisiti $\rightarrow$ codice (\req{RF-25}, \req{RF-26}), la neutralizzazione dei testi sospetti (\req{RF-12}), la persistenza dello stato corrente (\req{RF-35}), la consultazione dei rilievi sul codice (\req{RF-44}), il comportamento con modelli piccoli (\req{RQ-08}) e i manuali (\req{RQ-04}, \req{RQ-05});
     \item \textbf{Successive}: requisiti desiderabili e opzionali da concordare con il proponente in base all'avanzamento.
 \end{itemize}
@@ -767,7 +770,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 \begin{schedauc}{UC-15}{Esportazione della Rappresentazione intermedia validata}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Nel progetto esiste una \glossario{Rappresentazione intermedia} valida (\uc{UC-09}).
-    \item \textbf{Postcondizioni}: Il file JSON consolidato della rappresentazione intermedia è stato esportato nel percorso indicato dallo Sviluppatore.
+    \item \textbf{Postcondizioni}: La rappresentazione intermedia è stata esportata nel percorso indicato dallo Sviluppatore, come file JSON consolidato oppure come file \glossario{JSONL (JSON Lines)} con un record per caso d'uso.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore richiede l'esportazione della rappresentazione intermedia specificando il percorso di destinazione.
@@ -779,6 +782,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \begin{itemize}
         \item \textbf{2a. Specifiche non ancora validate}: il sistema avvisa che sono presenti errori di validazione non risolti e chiede conferma prima di esportare una bozza non validata.
         \item \textbf{3a. Percorso di destinazione non scrivibile}: il sistema interrompe il salvataggio e notifica l'errore di accesso al file system.
+        \item \textbf{3b. Esportazione dei singoli casi d'uso}: se il percorso indicato ha estensione \texttt{.jsonl}, il sistema scrive un record per caso d'uso, ciascuno validato rispetto allo schema del caso d'uso, invece del file JSON consolidato.
     \end{itemize}
 \end{schedauc}
 
@@ -1654,7 +1658,7 @@ I requisiti di qualità riportano in corsivo la caratteristica e la sottocaratte
     \req{RF-13} & Il sistema deve confrontare i checksum delle sorgenti con l'acquisizione precedente e riportare i casi d'uso aggiunti, modificati o rimossi. & DE & PoC & T & \uc{UC-12} \\ \hline
     \req{RF-14} & Il sistema deve guidare lo Sviluppatore nella risoluzione di ambiguità e incompletezze delle specifiche. & DE & PoC & D & \uc{UC-13} \\ \hline
     \req{RF-15} & Il sistema deve permettere la consultazione degli elementi acquisiti, in elenco e per singolo caso d'uso. & OB & PoC & T & \uc{UC-14} \\ \hline
-    \req{RF-16} & Il sistema deve esportare la rappresentazione intermedia validata, richiedendo conferma esplicita per una rappresentazione non valida. & DE & PoC & T & \uc{UC-15} \\ \hline
+    \req{RF-16} & Il sistema deve esportare la rappresentazione intermedia validata, oppure i record dei singoli casi d'uso in formato JSON Lines validati rispetto allo schema del caso d'uso, richiedendo conferma esplicita per un contenuto non valido. & DE & PoC & T & \uc{UC-15} \\ \hline
     \req{RF-17} & Il sistema deve acquisire le specifiche dei requisiti in formato Markdown, da file o directory, segmentandole per identificativo. & OB & PoC & T & \uc{UC-17}, Cap. RO-3 \\ \hline
     \req{RF-18} & Il sistema deve collegare ogni caso d'uso a uno o più requisiti, accettando collegamenti dichiarati nella specifica con precedenza su quelli inferiti. & OB & PoC & T & \uc{UC-18}, \uc{UC-19}, Cap. RO-4, VE 2026/10/20.6 \\ \hline
     \req{RF-19} & Il sistema deve classificare ogni caso d'uso rispetto ai requisiti collegati, motivando l'esito per singolo obbligo, con la prima regola applicabile: almeno un obbligo o un attore in contraddizione, in contraddizione; nessun obbligo coperto, mancante; almeno un obbligo non coperto, parzialmente coperto; altrimenti coperto. & OB & PoC & T & \uc{UC-22}, \uc{UC-23}, Cap. RO-5 \\ \hline
@@ -1711,7 +1715,7 @@ I requisiti di qualità riportano in corsivo la caratteristica e la sottocaratte
 \end{longtable}
 
 \subsection{Requisiti prestazionali}
-I valori sono proposte del gruppo (assunzione A3), misurati come mediana di cinque esecuzioni sulla macchina di riferimento descritta nel Piano di Qualifica. Alla RTB il PoC acquisisce i 139 casi d'uso di eANCI in circa 0,5 secondi, ne esegue la verifica deterministica in circa 1 secondo e riapre la dashboard di un report in circa 0,1 secondi.
+I valori sono proposte del gruppo (assunzione A3), misurati come mediana di cinque esecuzioni sulla macchina di riferimento descritta nel Piano di Qualifica (sezione \textit{Ambiente di misura delle prestazioni}). Alla RTB il PoC acquisisce i 139 casi d'uso di eANCI in circa 0,3 secondi, ne esegue la verifica deterministica in circa 0,8 secondi e riapre la dashboard di un report in circa 0,1 secondi (misura del 2026/12/19).
 
 \begin{longtable}{|P{1.4cm}|>{\raggedright\arraybackslash}p{6.0cm}|P{1.15cm}|P{1.2cm}|P{0.95cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
     \hline
@@ -1771,8 +1775,10 @@ Tutti i requisiti obbligatori sono soddisfatti nel PoC o nell'MVP, come richiest
     \endhead
     0.8.0 & 43 & -- & 0 & 43 \\ \hline
     0.9.0 & 33 & 9 & 0 & 76 \\ \hline
+    0.9.1 & 0 & 1 & 0 & 76 \\ \hline
 \end{longtable}
-Nella versione 0.9.0 sono stati modificati nel testo \req{RF-02}, \req{RF-05}, \req{RF-19}, \req{RF-25}, \req{RF-26}, \req{RF-28}, \req{RF-30}, \req{RQ-05}, \req{RQ-06}; \req{RQ-05} è passato da desiderabile a obbligatorio perché il capitolato richiede il manuale di estensione.
+Nella versione 0.9.0 sono stati modificati nel testo \req{RF-02}, \req{RF-05}, \req{RF-19}, \req{RF-25}, \req{RF-26}, \req{RF-28}, \req{RF-30}, \req{RQ-05}, \req{RQ-06}; \req{RQ-05} è passato da desiderabile a obbligatorio perché il capitolato richiede il manuale di estensione. Nella versione 0.9.1 è stato modificato \req{RF-16}, che comprende l'esportazione dei singoli casi d'uso in formato JSON Lines.
+
 
 % ==============================================================================
 % CAPITOLO 4: TRACCIAMENTO
