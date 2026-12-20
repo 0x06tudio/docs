@@ -1,0 +1,129 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=3cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- Verbale di Riunione}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macro personalizzata per i riferimenti alle issue su GitHub
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{\##1}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% Intestazione prima pagina
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+    \vspace{0pt}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+    \vspace{0pt}
+    \raggedleft
+    \includegraphics[width=6cm]{../../media/logo.png} \\[0.5em]
+    \small \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{center}
+    {\LARGE \textbf{Verbale Riunione}}
+\end{center}
+
+\vspace{0.5cm}
+
+% Tabella metadati riunione
+\noindent
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Versione:} & 0.1.0 \\
+    \textbf{Stato:} & Bozza \\
+    \textbf{Data:} & 2026/12/18 \\
+    \textbf{Uso:} & Esterno \\
+    \textbf{Partecipanti (Presenti):} & Catalin Chirilov, Nicolò Beltrame, Pietro Brocadello, Alberto Cavalletto, Davide Colabove, Andrea Maggio \\
+    \textbf{Assenti:} & Nessuno \\
+    \textbf{Destinatari:} & Zucchetti SpA, Proff. Vardanega, Cardin \\
+    \textbf{Modalità / Luogo:} & Online / Google Meet \\
+    \textbf{Ora inizio:} & 15:00 \\
+    \textbf{Ora fine:} & 16:00 \\
+    \textbf{Durata totale:} & 1 ora \\
+    \textbf{Partecipanti esterni:} & Gregorio Piccoli (Zucchetti SpA) \\
+\end{tabularx}
+
+\vspace{0.5cm}
+
+\section*{Ordine del giorno}
+\begin{enumerate}
+    \item Presentazione dello stato attuale del progetto e dell'architettura \textit{SpecCheck}
+    \item Dimostrazione operativa delle skill, del comando di analisi e della dashboard in OpenCode
+    \item Discussione sulla scelta dei modelli LLM e feedback del proponente
+    \item Proposte di miglioramento, nuovi casi di test e pianificazione del prossimo incontro
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\section*{Registro delle modifiche}
+\noindent
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.1.0 & 2026/12/20 & Stesura del documento & Catalin Chirilov & / \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Resoconto della discussione}
+
+\subsection{Punto 1: Presentazione dello stato del progetto e dei \textit{toy project}}
+Il gruppo ha aperto la riunione illustrando lo stato di avanzamento del Proof of Concept (PoC) di \textit{SpecCheck}, soffermandosi sull'architettura \textit{sidecar} in Python collegata a OpenCode tramite plugin, skill e comandi dedicati, con rappresentazione intermedia (IR) indipendente dal formato di ingresso.
+
+Oltre al progetto di riferimento \textit{eANCI}, il gruppo ha comunicato l'aggiunta di un secondo \textit{toy project} (\textit{iTrust}) per dimostrare la portabilità e l'indipendenza della pipeline rispetto a lingua, notazione dei diagrammi e convenzioni sugli identificativi.
+
+\subsection{Punto 2: Dimostrazione delle skill e della dashboard integrata}
+La parte centrale dell'incontro è stata dedicata alla dimostrazione pratica delle skill realizzate dal gruppo e dei relativi file di definizione (\texttt{SKILL.md}), illustrandone le regole, il flusso operativo e i criteri di interpretazione seguiti dall'agente per richiamare i tool deterministici senza stimare autonomamente la copertura.
+
+Nel dettaglio, sono state mostrate le seguenti funzionalità:
+\begin{itemize}
+    \item \textbf{\texttt{init} e \texttt{ingest} (\texttt{/speccheck-ingest}):} preparazione dell'ambiente e acquisizione dei diagrammi e delle specifiche in formato strutturato. È stata evidenziata in particolare la capacità di \texttt{ingest} di rilevare e mostrare tutte le modifiche intervenute rispetto a un'acquisizione precedente.
+    \item \textbf{\texttt{uc-req} (\texttt{/speccheck-uc-req}):} prima dimostrazione avviata dal gruppo per confrontare i casi d'uso estratti con le specifiche dei requisiti, classificando gli esiti in \texttt{COVERED}, \texttt{PARTIAL}, \texttt{CONTRADICTION}, \texttt{MISSING} e segnalando eventuali requisiti in \texttt{GOLD\_PLATING}.
+    \item \textbf{\texttt{speccheck\_show}:} ispezione puntuale delle singole discrepanze rilevate su un caso d'uso, riportando l'obbligo specifico coinvolto (passi, alternative, precondizioni o vincoli).
+    \item \textbf{\texttt{dashboard} (\texttt{/speccheck-dashboard}):} visualizzazione integrata su OpenCode degli output delle skill, comprensiva delle barre di avanzamento e della spiegazione dei motivi alla base degli errori o delle incongruenze riscontrate sui casi d'uso.
+\end{itemize}
+
+\subsection{Punto 3: Scelta del modello LLM e riflessioni sul ruolo dello sviluppatore}
+Il referente esterno ha chiesto chiarimenti sulla scelta del gruppo di impiegare un modello recente (\textit{Qwen 4}) nei test generali. Il gruppo ha motivato tale decisione facendo riferimento ai limiti incontrati nelle prove effettuate.
+
+Nel corso della discussione, il proponente ha inoltre sollevato una riflessione sul livello di interesse del gruppo verso le tematiche affrontate da \textit{SpecCheck}, allargando il discorso all'evoluzione del settore software e a come il ruolo dell'essere umano si stia progressivamente spostando dalla scrittura diretta del codice a un ruolo di direzione e supervisione (\textit{prompter}).
+
+\subsection{Punto 4: Proposte del proponente e prossimi passi}
+Dall'analisi di quanto mostrato sono emersi due spunti operativi principali da parte del referente aziendale:
+\begin{itemize}
+    \item \textbf{Nuova skill di congruenza tra casi d'uso:} il proponente ha suggerito la realizzazione di una skill dedicata a confrontare la congruenza tra diversi casi d'uso riferiti ai medesimi requisiti, al fine di stabilire quale risulti più adeguato.
+    \item \textbf{Nuovo \textit{toy project} con errori significativi:} poiché il progetto originale (\textit{eANCI}) si è dimostrato eccessivamente lineare e privo di anomalie marcate, è stato suggerito l'utilizzo di un ulteriore caso di studio deliberatamente problematico per mettere alla prova il sistema in scenari di errore completi e non solo parziali (\texttt{PARTIAL}).
+\end{itemize}
+
+In chiusura, il proponente ha richiesto di fissare un ulteriore incontro per verificare il comportamento di \textit{SpecCheck} di fronte a casi di errore interi e più severi.
+
+\vspace{1cm}
+
+\section{Approvazione esterna}
+Il presente verbale è stato condiviso con il referente aziendale in data 2026/12/20 ed è da ritenersi in attesa di approvazione e conforme a quanto discusso durante il colloquio.
+
+\end{document}
