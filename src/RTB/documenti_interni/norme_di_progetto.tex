@@ -50,9 +50,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Norme di Progetto}
 \newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.4.0}
+\newcommand{\DocVersion}{0.5.0}
 \newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/12/18} % Ultima modifica
+\newcommand{\DocDate}{2026/12/20} % Ultima modifica
 \newcommand{\DocUsage}{Interno}
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -126,6 +126,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.5.0 & 2026/12/20 & Allineate le norme alla nuova struttura della repository SpecCheck (\texttt{sidecar/}, \texttt{tests/}, \texttt{toy-projects/}); aggiunte le norme sui progetti di collaudo e sui tool OpenCode; allineati nomi dei branch e messaggi di commit della repository SpecCheck alla prassi in uso & Davide Colabove & / \\ \hline
     0.4.0 & 2026/12/18 & Aggiunti i processi primari, la Verifica con liste di controllo e Definition of Done, la Gestione della qualità e i processi organizzativi; allineata la gestione dei branch; corretta l'interfaccia del Sidecar; aggiornato lo standard di qualità a ISO/IEC 25010 & Davide Colabove & / \\ \hline
     0.3.0 & 2026/12/17 & Aggiunta la sezione Gestione della configurazione; aggiornate le convenzioni di diagrammi, schede e requisiti e le norme di sviluppo del PoC; corretta la data di fine progetto & Davide Colabove & / \\ \hline
     0.2.1 & 2026/12/07 & Aggiunti Standard di Formalizzazione dei Casi d'Uso, Livelli di formalismo e Schema Intermedio & Davide Colabove & / \\ \hline
@@ -249,7 +250,19 @@ Per il \term{Sidecar} valgono le regole della sezione~\ref{sec:norme-poc}. Per i
     \item \textbf{Plugin} (\texttt{plugins/speccheck.ts}, TypeScript): resta sottile; registra i tool, valida i tipi degli argomenti, risolve i percorsi rispetto alla cartella del progetto analizzato, invoca il Sidecar e controlla la versione maggiore del protocollo. Ogni modifica supera il controllo dei tipi sull'API \texttt{@opencode/plugin} della versione indicata nella sezione~\ref{sec:strumenti};
     \item \textbf{Skill} (\texttt{skills/<nome>/SKILL.md}): intestazione con \texttt{name}, \texttt{description}, \texttt{license} e \texttt{compatibility}; la \texttt{description} dice quando usarla, perché è l'unica parte sempre presente nel contesto dell'agente (\texttt{VE 2026/11/13.2});
     \item \textbf{Comandi} (\texttt{commands/speccheck-<nome>.md}): un comando per flusso, con prefisso \texttt{speccheck-};
+    \item \textbf{Tool} (\texttt{tools/\allowbreak{}speccheck\_\allowbreak{}<nome>.ts}, API V1 di OpenCode): come il plugin, invocano il Sidecar e non contengono logica di verifica;
     \item \textbf{Segreti:} chiavi di API e credenziali non entrano nel repository; restano in file \texttt{.env} esclusi da \texttt{.gitignore} o nella configurazione locale di OpenCode.
+\end{itemize}
+
+
+\subsubsection{Uso di LLM e agenti nello sviluppo}\label{sec:llm}
+In attuazione della decisione D~12.3, l'uso di LLM e agenti di programmazione per scrivere codice, test e documentazione è ammesso alle seguenti condizioni:
+\begin{itemize}[noitemsep]
+    \item \textbf{Responsabilità:} l'autore del \term{commit} risponde del contenuto prodotto con un agente come se l'avesse scritto lui; il contenuto segue le stesse norme e passa per la stessa revisione del resto;
+    \item \textbf{Comprensione:} l'autore deve saper spiegare ogni modifica che propone; il Verificatore respinge una PR di cui l'autore non sa motivare le scelte;
+    \item \textbf{Dichiarazione:} la descrizione della PR indica le parti prodotte in prevalenza con un agente e lo strumento usato;
+    \item \textbf{Riservatezza:} nei prompt verso servizi esterni non entrano segreti, dati personali né materiale riservato del proponente;
+    \item \textbf{Controllo di qualità:} il codice del Sidecar deve rispettare le soglie di copertura delle istruzioni (\texttt{MPD-11}), di complessità ciclomatica (\texttt{MPD-12}) e, dall'MVP, di \textit{mutation score} (\texttt{MPD-13}) definite nel \textit{Piano di Qualifica}; una PR che peggiora una di queste metriche sotto la soglia accettabile non viene approvata.
 \end{itemize}
 
 \newpage
@@ -361,6 +374,7 @@ Il gruppo mantiene due repository nell'organizzazione GitHub \texttt{0x06tudio}:
 \begin{itemize}[noitemsep]
     \item \texttt{docs}: sorgenti LaTeX, PDF pubblicati e generatore del sito della documentazione (sezioni~\ref{sec:struttura-doc} e~\ref{sec:flusso});
     \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{skills/}, \texttt{commands/}, \texttt{plugins/}, \texttt{tools/} (componenti \term{OpenCode}), \texttt{prototype/} (\term{Sidecar} Python, test, dataset e progetti di collaudo), \texttt{scripts/} (installer e wrapper del sidecar) e \texttt{docs/} (manuale utente, manuale di estensione, stato del \term{PoC}).
+    \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{commands/\allowbreak{}}, \texttt{skills/\allowbreak{}}, \texttt{plugins/\allowbreak{}}, \texttt{tools/\allowbreak{}} (componenti \term{OpenCode}, con la stessa struttura di \texttt{.opencode/\allowbreak{}} in cui li copia l'installer), \texttt{scripts/\allowbreak{}} (installer e avvio del sidecar), \texttt{sidecar/\allowbreak{}} (il \term{Sidecar} Python, che contiene solo il prodotto), \texttt{tests/\allowbreak{}} (test automatici), \texttt{toy-projects/\allowbreak{}} (progetti di collaudo e convertitore del corpus eANCI) e \texttt{docs/\allowbreak{}} (manuale utente, manuale di estensione, stato del \term{PoC}).
 \end{itemize}
 
 
@@ -368,11 +382,17 @@ Il gruppo mantiene due repository nell'organizzazione GitHub \texttt{0x06tudio}:
 Il gruppo segue il workflow \term{Gitflow} (decisione D~6.1): il branch \texttt{main} è protetto e ogni modifica, a documenti o a codice, nasce su un branch dedicato e arriva su \texttt{main} esclusivamente tramite \term{Pull Request}. Il nome del branch segue la convenzione \texttt{snake\_case} dei file (decisione D~11.3):
 \begin{itemize}[noitemsep]
     \item \texttt{docs}: \texttt{feature/<nome\_file>}, con il nome del file sorgente senza estensione (es. \texttt{feature/analisi\_dei\_requisiti}, \texttt{feature/vi\_2026\_12\_11}), così che ogni push attivi la pipeline \texttt{pages.yml}. Ogni versione del documento passa per una PR verificata; il merge su \texttt{main} avviene a documento ultimato (decisione D~11.4);
-    \item \texttt{SpecCheck}: \texttt{<tipo>/<descrizione\_breve>}, con \texttt{<tipo>} pari a \texttt{feature}, \texttt{fix} o \texttt{docs} (es. \texttt{feature/verifica\_uc\_req}).
+    \item \texttt{SpecCheck}: \texttt{<tipo>/\allowbreak{}<descrizione-breve>} in minuscolo con trattini, con \texttt{<tipo>} pari a \texttt{feat}, \texttt{fix}, \texttt{refactor} o \texttt{docs} (es. \texttt{feat/\allowbreak{}poc-\allowbreak{}project-\allowbreak{}agnostic}, \texttt{refactor/\allowbreak{}struttura-\allowbreak{}repository}).
 \end{itemize}
-I branch aperti prima della versione 0.4.0 del presente documento mantengono il nome originale fino alla chiusura della relativa PR.
+I branch aperti prima dell'approvazione della versione 0.5.0 del presente documento mantengono il nome originale fino alla chiusura della relativa PR.
 
-I messaggi di \term{commit} sono in italiano, iniziano con un participio passato che descrive la modifica e citano la issue collegata (es. \texttt{Aggiunto il secondo progetto di collaudo (iTrust) \#104}). Prima del \term{merge} la PR richiede:
+I messaggi di \term{commit} sono in italiano e citano la issue collegata, quando esiste:
+\begin{itemize}[noitemsep]
+    \item \texttt{docs}: iniziano con un participio passato che descrive la modifica (es. \texttt{Aggiunto il secondo progetto di collaudo (iTrust) \#104});
+    \item \texttt{SpecCheck}: seguono la forma \texttt{<tipo>(<ambito>): <descrizione>} di \term{Conventional Commits}, con gli stessi tipi dei branch (es. \texttt{feat(poc): motore indipendente dal progetto}).
+\end{itemize}
+
+Prima del \term{merge} la PR richiede:
 \begin{itemize}[noitemsep]
     \item la revisione di un \textbf{Verificatore} diverso dall'autore;
     \item l'approvazione di un \textbf{Responsabile} distinto dal Verificatore;
@@ -381,7 +401,7 @@ I messaggi di \term{commit} sono in italiano, iniziano con un participio passato
 Dopo il merge la PR viene chiusa, il branch dedicato eliminato e la issue collegata chiusa.
 
 \subsubsection{Versionamento del prodotto}\label{sec:versionamento}
-La versione del Sidecar (\texttt{speccheck/\_\_init\_\_.py}) segue il formato \texttt{MAJOR.MINOR.PATCH}. Il protocollo tra plugin e Sidecar ha una versione separata (\texttt{PROTOCOL\_VERSION}, attualmente \texttt{1.0}): una modifica incompatibile dei contratti dati (\texttt{uc.schema.json}, \texttt{ir.schema.json}, formato del report) richiede l'incremento della versione maggiore del protocollo e l'aggiornamento del controllo \texttt{SUPPORTED\_PROTOCOL\_MAJOR} nel plugin.
+La versione del Sidecar (\texttt{sidecar/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.py}) segue il formato \texttt{MAJOR.MINOR.PATCH}. Il protocollo tra plugin e Sidecar ha una versione separata (\texttt{PROTOCOL\_\allowbreak{}VERSION}, attualmente \texttt{1.0}): una modifica incompatibile dei contratti dati (\texttt{uc.schema.json}, \texttt{ir.schema.json}, formato del report) richiede l'incremento della versione maggiore del protocollo e l'aggiornamento del controllo \texttt{SUPPORTED\_\allowbreak{}PROTOCOL\_\allowbreak{}MAJOR} nel plugin.
 
 \subsection{Standard di Formalizzazione dei Casi d'Uso e Dati del Toy Project}
 In conformità con le raccomandazioni emerse negli studi tecnologici preliminari e con le indicazioni del referente di Zucchetti S.p.A., il gruppo formalizza una rappresentazione intermedia unica per i \term{Casi d'uso} e le convenzioni sintattiche dei relativi diagrammi, adottate sul toy project \textbf{eANCI} e vincolanti per il \term{Proof of Concept}.
@@ -391,7 +411,7 @@ Ogni caso d'uso normalizzato è rappresentato in formato JSON (\texttt{uc.schema
 \begin{itemize}[noitemsep]
     \item \textbf{L0 (Testo grezzo):} sorgente originale non strutturato o estratto da formati binari/RTF senza segmentazione garantita;
     \item \textbf{L1 (Struttura normalizzata):} testo segmentato nelle sezioni canoniche (\textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} con passi atomici numerati ed etichettati per soggetto \texttt{SISTEMA} o \texttt{ACT-*}, \textit{Flussi alternativi}, \textit{Postcondizioni}, \textit{Requisiti di qualità} con tipologia di controllo inferita, \textit{Relazioni});
-    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record L1 corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). Nell'acquisizione di prodotto il livello è assegnato automaticamente (\texttt{L2} se sono presenti diagramma e flusso, \texttt{L1} con il solo flusso, \texttt{L0} altrimenti); nella pipeline del dataset eANCI un record \texttt{L2} privo di diagramma è un errore di validazione, controllato anche da \texttt{scripts/check.py}.
+    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record L1 corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). Nell'acquisizione di prodotto il livello è assegnato automaticamente (\texttt{L2} se sono presenti diagramma e flusso, \texttt{L1} con il solo flusso, \texttt{L0} altrimenti); nel dataset eANCI un record \texttt{L2} privo di diagramma è un errore di validazione, controllato anche dal test \texttt{test\_\allowbreak{}every\_\allowbreak{}record\_\allowbreak{}is\_\allowbreak{}l2\_\allowbreak{}with\_\allowbreak{}diagram\_\allowbreak{}and\_\allowbreak{}card}.
 \end{itemize}
 
 \subsubsection{Convenzioni di scrittura dei diagrammi e delle schede}\label{sec:schede}
@@ -419,17 +439,27 @@ Titolo \texttt{\# <ID> — <Nome>} seguito dalle sezioni \textit{Attori}, \texti
 Ogni requisito è un'intestazione \texttt{\#\#\# <ID> — <Titolo>} seguita dal testo e, quando nota, dalla riga \texttt{- **Fonte:** <ID caso d'uso>} (in inglese \texttt{Source:}), che dichiara il tracciamento e ha precedenza su quello inferito.
 
 \subsubsection{Gestione delle correzioni manuali e riproducibilità del dataset}
-Qualsiasi anomalia di estrazione dovuta a difetti del documento sorgente (es. colonne RTF fuori sequenza) non deve mai essere corretta modificando a mano i file derivati (\texttt{uc.jsonl}, \texttt{req.jsonl}). Le correzioni vanno isolate in file JSON dedicati nella directory \texttt{overrides/} mantenendo fedelmente la formulazione originale del testo sorgente, tracciate automaticamente nel campo \texttt{notes} e rigenerate integralmente tramite l'esecuzione end-to-end della pipeline e dei relativi controlli di integrità.
+Qualsiasi anomalia di estrazione dovuta a difetti del documento sorgente (es. colonne RTF fuori sequenza) non deve mai essere corretta modificando a mano i file derivati in \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}dataset/\allowbreak{}} (\texttt{uc.jsonl}, \texttt{req.jsonl}). Le correzioni vanno isolate in file JSON dedicati nella directory \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}converter/\allowbreak{}overrides/\allowbreak{}}, mantenendo fedelmente la formulazione originale del testo sorgente; sono tracciate automaticamente nel campo \texttt{notes} e il dataset si rigenera integralmente con il convertitore (\texttt{python toy-projects/\allowbreak{}eanci/\allowbreak{}converter all --eanci <corpus>}), seguito dai test \texttt{tests/\allowbreak{}test\_\allowbreak{}eanci\_\allowbreak{}dataset.py} e \texttt{tests/\allowbreak{}test\_\allowbreak{}toy\_\allowbreak{}projects.py}.
+
+\subsubsection{Struttura dei progetti di collaudo}\label{sec:progetti-collaudo}
+Ogni progetto di collaudo risiede in \texttt{toy-projects/\allowbreak{}<progetto>/\allowbreak{}} della repository \texttt{SpecCheck} e ha la stessa struttura:
+\begin{itemize}[noitemsep]
+    \item \texttt{healthy/\allowbreak{}}: \term{versione sana}, organizzata come il progetto di un utente (\texttt{.speccheck/\allowbreak{}config.json}, \texttt{docs/\allowbreak{}use\_\allowbreak{}cases/\allowbreak{}}, \texttt{docs/\allowbreak{}requirements/\allowbreak{}requirements.md});
+    \item \texttt{trimmed/\allowbreak{}}: \term{versione mozzata}, copia di \texttt{healthy/\allowbreak{}} da cui sono rimossi alcuni casi d'uso e requisiti; ogni rimozione è dichiarata in \texttt{benchmark/\allowbreak{}truth.json} e il test \texttt{test\_\allowbreak{}trimmed\_\allowbreak{}is\_\allowbreak{}healthy\_\allowbreak{}minus\_\allowbreak{}declared\_\allowbreak{}removals} verifica che i casi d'uso e i requisiti presenti siano quelli della versione sana meno quelli dichiarati;
+    \item \texttt{benchmark/\allowbreak{}}: \texttt{truth.json} con gli esiti attesi di ogni variante (sana, mozzata, con anomalie) e \texttt{requirements\_\allowbreak{}anomalies.md} con le anomalie che non si ottengono per rimozione, come le contraddizioni.
+\end{itemize}
+Una modifica a un progetto di collaudo aggiorna nella stessa PR la \term{ground truth}; una modifica al motore che cambia gli esiti attesi va motivata nella descrizione della PR.
 
 \subsection{Norme di Sviluppo e Verifica per il Prototipo Python (PoC)}\label{sec:norme-poc}
-Per il codice Python del \term{Sidecar} (cartella \texttt{prototype/} della repository \texttt{SpecCheck}) il gruppo adotta le seguenti regole operative:
+Per il codice Python del \term{Sidecar} (cartella \texttt{sidecar/\allowbreak{}} della repository \texttt{SpecCheck}, eseguito come \texttt{python -m sidecar.cli} con la radice della repository nel \texttt{PYTHONPATH}) il gruppo adotta le seguenti regole operative:
 \begin{itemize}[noitemsep]
-    \item \textbf{Ambiente:} Python 3.10 o superiore (la CI usa Python 3.12); ambiente virtuale \texttt{.venv} nella radice della repository, creato dall'installer con l'opzione \texttt{--venv}; dipendenze minime fissate in \texttt{prototype/requirements.txt} (\texttt{striprtf}, \texttt{jsonschema}, \texttt{pytest}). Le dipendenze per embedding e NLI (\texttt{torch}, \texttt{transformers}, \texttt{sentence-transformers}) sono opzionali e non devono essere richieste dai comandi di prodotto;
-    \item \textbf{Separazione prodotto/dataset:} la preparazione del toy project eANCI risiede in \texttt{speccheck/datasets/eanci/} e non è importata dai comandi di prodotto; un test ne verifica l'indipendenza;
-    \item \textbf{Indipendenza dal progetto analizzato:} nei moduli \texttt{compare/verify.py} e \texttt{lang/lexicon.py} non devono comparire termini di un progetto specifico (controllato dal test \texttt{test\_engine\_has\_no\_project\_specific\_vocabulary}); lingua, pattern degli identificativi e alias degli attori si configurano in \texttt{.speccheck/config.json};
+    \item \textbf{Ambiente:} Python 3.10 o superiore (la CI usa Python 3.12); ambiente virtuale \texttt{.venv} nella radice della repository, creato dall'installer con l'opzione \texttt{--venv}; dipendenze minime fissate in \texttt{requirements.txt} nella radice (\texttt{jsonschema} per il Sidecar, \texttt{striprtf} per il convertitore eANCI, \texttt{pytest} per i test). Le dipendenze per embedding e NLI (\texttt{torch}, \texttt{transformers}, \texttt{sentence-transformers}) sono opzionali e non devono essere richieste dai comandi di prodotto;
+    \item \textbf{Separazione prodotto/progetti di collaudo:} \texttt{sidecar/\allowbreak{}} contiene solo il prodotto; il convertitore del corpus eANCI risiede in \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}converter/\allowbreak{}} e il Sidecar non dipende dalle sue librerie (il test \texttt{test\_\allowbreak{}sidecar\_\allowbreak{}does\_\allowbreak{}not\_\allowbreak{}need\_\allowbreak{}converter\_\allowbreak{}dependencies} verifica che risponda anche senza \texttt{striprtf});
+    \item \textbf{Indipendenza dal progetto analizzato:} in nessun modulo di \texttt{sidecar/\allowbreak{}} devono comparire termini di un progetto specifico (controllato dal test \texttt{test\_\allowbreak{}sidecar\_\allowbreak{}has\_\allowbreak{}no\_\allowbreak{}project\_\allowbreak{}specific\_\allowbreak{}vocabulary}); lingua, pattern degli identificativi e alias degli attori si configurano in \texttt{.speccheck/\allowbreak{}config.json};
     \item \textbf{Interfaccia del Sidecar:} i comandi \texttt{ingest}, \texttt{lint}, \texttt{show} e \texttt{verify-uc-req} offrono l'uscita \texttt{--format json}, \texttt{version} restituisce sempre JSON e gli altri comandi stampano un riepilogo testuale; tutti adottano codici di uscita stabili (\texttt{0} esito positivo, \texttt{1} errore di input, \texttt{2} validazione non superata, \texttt{3} discrepanze con \texttt{--fail-on-discrepancies}). Un nuovo comando che restituisce dati all'agente deve offrire \texttt{--format json};
-    \item \textbf{Documentazione del codice:} ogni modulo espone una docstring in italiano conforme a PEP 257 e usa annotazioni di tipo esplicite (\texttt{from \_\_future\_\_ import annotations}); le funzioni e classi pubbliche nuove o modificate devono avere una docstring. L'adeguamento delle funzioni pubbliche esistenti è pianificato entro l'MVP;
-    \item \textbf{Verifica automatizzata:} ogni modifica richiede il superamento di \texttt{python -m pytest -q} e di \texttt{python prototype/scripts/check.py} dalla radice della repository; le modifiche al motore di verifica devono mantenere invariati gli esiti attesi sui progetti di collaudo eANCI e iTrust. La pipeline \texttt{.github/workflows/ci.yml} esegue questi controlli, una prova del Sidecar su entrambi i progetti e una prova dell'installer su ogni Pull Request verso \texttt{main}.
+    \item \textbf{Documentazione del codice:} ogni modulo espone una docstring in italiano conforme a PEP 257 e usa annotazioni di tipo esplicite (\texttt{from \_\allowbreak{}\_\allowbreak{}future\_\allowbreak{}\_\allowbreak{} import annotations}); le funzioni e classi pubbliche nuove o modificate devono avere una docstring. L'adeguamento delle funzioni pubbliche esistenti è pianificato entro l'MVP;
+    \item \textbf{Test:} un file per componente in \texttt{tests/\allowbreak{}} (\texttt{test\_\allowbreak{}ingest.py}, \texttt{test\_\allowbreak{}model.py}, \texttt{test\_\allowbreak{}verify.py}, \texttt{test\_\allowbreak{}semantic.py}, \texttt{test\_\allowbreak{}cli.py}, \texttt{test\_\allowbreak{}toy\_\allowbreak{}projects.py}, \texttt{test\_\allowbreak{}eanci\_\allowbreak{}dataset.py}, \texttt{test\_\allowbreak{}eanci\_\allowbreak{}converter.py}); i test che richiedono il corpus eANCI originale si attivano con la variabile \texttt{EANCI\_\allowbreak{}PATH} e altrimenti vengono saltati;
+    \item \textbf{Verifica automatizzata:} ogni modifica richiede il superamento di \texttt{python -m pytest -q} dalla radice della repository; le modifiche al motore di verifica devono mantenere invariati gli esiti attesi sui progetti di collaudo (sezione~\ref{sec:progetti-collaudo}). La pipeline \texttt{.github/\allowbreak{}workflows/\allowbreak{}ci.yml} esegue la suite, il collaudo del Sidecar (\texttt{ingest}, \texttt{lint} e \texttt{verify-uc-req} con la \term{ground truth}) sulle versioni sana e mozzata di eANCI e iTrust e una prova di installazione e disinstallazione, a ogni push e Pull Request verso \texttt{main}.
 \end{itemize}
 
 \subsection{Verifica}\label{sec:verifica}
@@ -499,9 +529,10 @@ Ogni attività è una \term{issue} GitHub atomica con un assegnatario, una scade
     \LaTeX{} & -- & Redazione dei documenti \\ \hline
     Python & 3.10 o superiore & \term{Sidecar} \\ \hline
     pytest, jsonschema, striprtf & \texttt{requirements.txt} & Test, validazione dei contratti dati, lettura delle sorgenti eANCI \\ \hline
+    pytest-cov, radon, mutmut & -- & Copertura delle istruzioni, complessità ciclomatica e \textit{mutation score} del Sidecar (sezione~\ref{sec:llm}) \\ \hline
     OpenCode & 2.3.0 (ultima prova) & Harness di destinazione \\ \hline
     \texttt{@opencode/plugin} & 2.6.1 & API del plugin TypeScript \\ \hline
-    Ollama & -- & Esecuzione dei modelli locali nelle prove \\ \hline
+    Llama.cpp & -- & Motore di inferenza dei modelli locali utilizzati nelle prove \\ \hline
     Discord & -- & Riunioni interne \\ \hline
     Google Meet, Microsoft Teams & -- & Incontri con i proponenti \\ \hline
 \end{tabularx}
