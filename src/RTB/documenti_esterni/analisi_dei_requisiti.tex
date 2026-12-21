@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.9.1 \\ \hline
+        \textbf{Versione} & 0.9.2 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,7 +105,8 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
-    0.9.1 & 2026/12/19 & Davide Colabove & / & Allineati al PoC rifattorizzato i progetti di collaudo (versioni sana e mozzata), l'assunzione A2, il perimetro del PoC, UC-15 e \req{RF-16} (esportazione in formato JSON Lines) e i tempi misurati dei requisiti prestazionali \\ \hline
+    0.9.2 & 2026/12/21 & Davide Colabove & / & Aggiornamento diagrammi casi d'uso in .png ed a 200dpi per leggibilità, correzioni generali ai casi d'uso e aggiunta diagrammi per UC-39 -- UC-50 \\ \hline
+    0.9.1 & 2026/12/20 & Davide Colabove & / & Allineati al PoC rifattorizzato i progetti di collaudo (versioni sana e mozzata), l'assunzione A2, il perimetro del PoC, UC-15 e \req{RF-16} (esportazione in formato JSON Lines) e i tempi misurati dei requisiti prestazionali \\ \hline
     0.9.0 & 2026/12/19 & Davide Colabove & / & Aggiunti fonti del capitolato, decisioni del proponente, assunzioni, perimetro delle consegne, fuori ambito e riepilogo dei casi d'uso; requisiti con consegna e metodo di verifica, requisiti per tutti i casi d'uso, requisiti prestazionali e requisiti MVP; riscritto UC-40; aggiunto il capitolo Tracciamento; corretti UC-10, UC-17, UC-39 \\ \hline
     0.8.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il capitolo dei requisiti con tracciamento verso casi d'uso e capitolato; UC-07, UC-11, UC-12, UC-19, UC-22 e UC-23 allineati al comportamento del PoC; rimossi i residui di generazione del codice; aggiunto iTrust tra i progetti di collaudo \\ \hline
     0.7.0 & 2026/12/15 & Davide Colabove & Catalin Chirilov & Aggiunti casi d'uso per l'Area 4 e corretta sintassi per diagrammi UC-18, UC-20, UC-21 \\ \hline
@@ -296,20 +297,22 @@ Restano esclusi dal prodotto:
 \section{Casi d'Uso}
 
 \subsection{Scopo e convenzioni}
-Questo capitolo descrive le interazioni tra gli attori e il sistema \textbf{SpecCheck} attraverso i \glossario{Casi d'uso}. Ogni caso d'uso è identificato dal codice \texttt{UC-XX} (con eventuali sottocasi \texttt{UC-XX.Y} per inclusioni, estensioni o specializzazioni) ed è strutturato secondo il formato standard adottato dal gruppo:
+Questo capitolo descrive le interazioni tra gli attori e il sistema \textbf{SpecCheck} attraverso i \glossario{Casi d'uso}. Ogni caso d'uso è identificato dal codice \texttt{UC-XX} ed è strutturato secondo il formato standard adottato dal gruppo:
 \begin{itemize}
     \item \textbf{Attori principali e secondari};
     \item \textbf{Precondizioni e Postcondizioni};
     \item \textbf{Scenario principale} (flusso nominale dei passi);
-    \item \textbf{Scenari alternativi / Estensioni} (gestione errori, formati non validi, varianti operative);
-    \item \textbf{Inclusioni} (eventuali casi d'uso richiamati).
+    \item \textbf{Scenari alternativi} (gestione errori, formati non validi, varianti operative);
+    \item \textbf{Inclusioni} (casi d'uso eseguiti sempre, senza condizioni, all'interno del caso d'uso base);
+    \item \textbf{Estensioni} (casi d'uso che si innestano nel caso d'uso base solo al verificarsi di una condizione, con il relativo punto di estensione).
 \end{itemize}
+Un caso d'uso incluso che non prevede passi svolti direttamente dall'attore (sotto-caso) ha come attore quello dei casi d'uso che lo includono.
 
 \subsection{Attori}
-Dall'analisi dei colloqui con il committente emergono due attori principali:
+Dall'analisi dei colloqui con il committente emergono due attori:
 \begin{itemize}
-    \item \textbf{Sviluppatore (Attore Principale)}: utente umano che interagisce con \textbf{SpecCheck} attraverso l'\glossario{Agente CLI} (es. \glossario{OpenCode}) e la \glossario{Dashboard}; fornisce le specifiche dei casi d'uso e dei requisiti, avvia i comandi di acquisizione e verifica, consulta il tracciamento e richiede la verifica di conformità;
-    \item \textbf{LLM / Agente AI (Attore Secondario)}: modello linguistico (locale o remoto) dell'\glossario{Harness}, che riceve contesto, \glossario{Tool} e \glossario{Skill} per orchestrare i flussi, interpretare gli esiti deterministici prodotti dal \glossario{Sidecar}, trascrivere diagrammi in formato immagine e formulare valutazioni informali di conformità. Non genera il codice del progetto verificato.
+    \item \textbf{Sviluppatore}: attore principale; utente umano che interagisce con \textbf{SpecCheck} attraverso l'\glossario{Agente CLI} (es. \glossario{OpenCode}) e la \glossario{Dashboard}; fornisce le specifiche dei casi d'uso e dei requisiti, avvia i comandi di acquisizione e verifica, consulta il tracciamento e richiede la verifica di conformità;
+    \item \textbf{LLM / Agente AI}: attore secondario nella maggior parte dei casi d'uso e principale dove è l'agente ad avviare l'interazione con il sistema (\uc{UC-30}, \uc{UC-34}); modello linguistico (locale o remoto) dell'\glossario{Harness}, che riceve contesto, \glossario{Tool} e \glossario{Skill} per orchestrare i flussi, interpretare gli esiti deterministici prodotti dal \glossario{Sidecar}, trascrivere diagrammi in formato immagine e formulare valutazioni informali di conformità. Non genera il codice del progetto verificato.
 \end{itemize}
 
 \subsection{Macro-aree dei Casi d'Uso}
@@ -419,12 +422,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo nella directory del progetto target.
     \item \textbf{Postcondizioni}: Il sistema ha acquisito il file Markdown, estratto gli elementi strutturali e aggiornato la \glossario{Rappresentazione intermedia} del progetto.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore indica al sistema il percorso del file Markdown contenente i casi d'uso.
         \item Il sistema verifica l'esistenza e la leggibilità del file.
         \item Il sistema analizza il contenuto del documento e ne valida la struttura sintattica.
-        \item Il sistema salva i casi d'uso estratti nella rappresentazione intermedia e notifica l'esito positivo allo Sviluppatore.
+        \item Il sistema salva i casi d'uso estratti nella rappresentazione intermedia (\uc{UC-08}) e notifica l'esito positivo allo Sviluppatore.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -435,7 +439,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-01.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-01.png}
     \caption{Diagramma dei casi d'uso -- UC-01: Caricamento specifica dei Casi d'Uso in formato Markdown}
     \label{fig:uc-01}
 \end{figure}
@@ -460,7 +464,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-02.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-02.png}
     \caption{Diagramma dei casi d'uso -- UC-02: Inizializzazione dell'ambiente di specifica nel progetto}
     \label{fig:uc-02}
 \end{figure}
@@ -469,11 +473,12 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di specifica è stato inizializzato (\uc{UC-02}) e esiste una directory contenente uno o più file di specifica.
     \item \textbf{Postcondizioni}: Tutti i file validi presenti nella directory sono stati acquisiti, normalizzati e integrati nella \glossario{Rappresentazione intermedia} del progetto.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore specifica il percorso di una directory contenente i documenti dei casi d'uso.
         \item Il sistema scansiona ricorsivamente la directory individuando i file con estensione supportata.
-        \item Per ciascun file individuato, il sistema esegue l'acquisizione e la normalizzazione in base al formato rilevato.
+        \item Per ciascun file individuato, il sistema esegue l'acquisizione e la normalizzazione (\uc{UC-08}) in base al formato rilevato.
         \item Il sistema presenta un riepilogo complessivo dei file importati con successo e degli eventuali file scartati.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
@@ -485,7 +490,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-03.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-03.png}
     \caption{Diagramma dei casi d'uso -- UC-03: Acquisizione batch di una directory di specifiche}
     \label{fig:uc-03}
 \end{figure}
@@ -510,7 +515,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-04.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-04.png}
     \caption{Diagramma dei casi d'uso -- UC-04: Acquisizione diagramma dei Casi d'Uso in sintassi Mermaid}
     \label{fig:uc-04}
 \end{figure}
@@ -536,7 +541,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-05.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-05.png}
     \caption{Diagramma dei casi d'uso -- UC-05: Acquisizione diagramma dei Casi d'Uso in sintassi PlantUML}
     \label{fig:uc-05}
 \end{figure}
@@ -562,7 +567,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-06.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-06.png}
     \caption{Diagramma dei casi d'uso -- UC-06: Importazione modello UML in formato XMI}
     \label{fig:uc-06}
 \end{figure}
@@ -572,7 +577,8 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore secondario}: LLM / Agente AI (dotato di capacità \glossario{Vision Language Model}).
     \item \textbf{Precondizioni}: Lo Sviluppatore dispone di un'immagine \texttt{.png} o \texttt{.jpg} raffigurante un diagramma dei casi d'uso e l'\glossario{Agente CLI} utilizza un modello multimodale.
     \item \textbf{Postcondizioni}: Il diagramma è stato trascritto in una sintassi testuale supportata, marcato come estratto da modello (provenienza \texttt{vlm} con livello di confidenza) e acquisito nella \glossario{Rappresentazione intermedia} previa validazione.
-    \item \textbf{Inclusioni}: \uc{UC-04} (Acquisizione diagramma in sintassi Mermaid), \uc{UC-08} (Conversione nella rappresentazione intermedia).
+    \item \textbf{Inclusioni}: \uc{UC-04} (Acquisizione diagramma in sintassi Mermaid).
+    \item \textbf{Estensioni}: \uc{UC-13} (Risoluzione guidata di ambiguità o incompletezze nelle specifiche), al passo 4 (punto di estensione «Segnalazione dubbi»), se la trascrizione contiene elementi annotati come dubbi.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore fornisce all'agente il percorso dell'immagine del diagramma dei casi d'uso.
@@ -596,16 +602,16 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 \end{figure}
 
 \begin{schedauc}{UC-08}{Conversione e normalizzazione nella Rappresentazione intermedia JSON}
-    \item \textbf{Attore principale}: Sviluppatore (tramite invocazione diretta o inclusa dai casi d'uso di acquisizione).
-    \item \textbf{Precondizioni}: I dati grezzi di attori, casi d'uso e relazioni sono stati estratti da una sorgente supportata (\uc{UC-01}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06} o \uc{UC-07}).
+    \item \textbf{Attore principale}: Sviluppatore, tramite i casi d'uso che lo includono (\uc{UC-01}, \uc{UC-03}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06}, \uc{UC-12}); non è avviato direttamente.
+    \item \textbf{Precondizioni}: I dati grezzi di attori, casi d'uso e relazioni sono stati estratti da una sorgente supportata (\uc{UC-01}, \uc{UC-03}, \uc{UC-04}, \uc{UC-05}, \uc{UC-06} o \uc{UC-12}).
     \item \textbf{Postcondizioni}: È generato o aggiornato il documento JSON conforme alla \glossario{Rappresentazione intermedia} indipendente dal formato sorgente.
-    \item \textbf{Inclusioni}: \uc{UC-09} (Validazione strutturale tramite JSON Schema).
+    \item \textbf{Inclusioni}: \uc{UC-09} (Validazione strutturale tramite JSON Schema), \uc{UC-11} (Sanitizzazione delle specifiche contro Prompt Injection).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Il componente deterministico di normalizzazione riceve gli elementi estratti dal parser della sorgente.
         \item Il sistema uniforma gli identificativi dei casi d'uso, normalizza i nomi degli attori e codifica in modo standardizzato le relazioni (\texttt{include}, \texttt{extend}, \texttt{generalization}, \texttt{association}).
         \item Il sistema associa a ciascun elemento i metadati di provenienza (file sorgente e posizione).
-        \item Il sistema avvia la validazione strutturale tramite schema (\uc{UC-09}) e persiste il file JSON normalizzato.
+        \item Il sistema avvia la validazione strutturale tramite schema (\uc{UC-09}) e il controllo di sicurezza sui testi estratti (\uc{UC-11}), poi persiste il file JSON normalizzato.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -615,13 +621,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-08.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-08.png}
     \caption{Diagramma dei casi d'uso -- UC-08: Conversione e normalizzazione nella Rappresentazione intermedia JSON}
     \label{fig:uc-08}
 \end{figure}
 
 \begin{schedauc}{UC-09}{Validazione strutturale tramite JSON Schema}
-    \item \textbf{Attore principale}: Sviluppatore (tramite flusso automatico di normalizzazione o controllo esplicito).
+    \item \textbf{Attore principale}: Sviluppatore, tramite i casi d'uso che lo includono (\uc{UC-08}, \uc{UC-13}); non è avviato direttamente.
     \item \textbf{Precondizioni}: È disponibile un'istanza JSON della \glossario{Rappresentazione intermedia} da verificare.
     \item \textbf{Postcondizioni}: Il documento JSON è certificato come strutturalmente valido rispetto al \glossario{JSON Schema} di \textbf{SpecCheck}, oppure viene prodotto un report puntuale delle violazioni.
     \item \textbf{Scenario principale}:
@@ -640,7 +646,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-09.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-09.png}
     \caption{Diagramma dei casi d'uso -- UC-09: Validazione strutturale tramite JSON Schema}
     \label{fig:uc-09}
 \end{figure}
@@ -649,6 +655,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: La \glossario{Rappresentazione intermedia} ha superato la validazione strutturale (\uc{UC-09}).
     \item \textbf{Postcondizioni}: Il sistema ha prodotto un rapporto diagnostico che evidenzia eventuali lacune descrittive o anomalie logiche nei casi d'uso acquisiti.
+    \item \textbf{Estensioni}: \uc{UC-13} (Risoluzione guidata di ambiguità o incompletezze nelle specifiche), al passo 4 (punto di estensione «Presentazione resoconto»), se il controllo rileva ambiguità o incompletezze.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia il controllo di qualità e coerenza sulle specifiche acquisite.
@@ -665,13 +672,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-10.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-10.png}
     \caption{Diagramma dei casi d'uso -- UC-10: Verifica di completezza e coerenza semantica delle specifiche}
     \label{fig:uc-10}
 \end{figure}
 
 \begin{schedauc}{UC-11}{Sanitizzazione delle specifiche contro Prompt Injection}
-    \item \textbf{Attore principale}: Sviluppatore (attivato automaticamente durante l'acquisizione delle specifiche).
+    \item \textbf{Attore principale}: Sviluppatore, tramite il caso d'uso che lo include (\uc{UC-08}); non è avviato direttamente.
     \item \textbf{Precondizioni}: Il sistema ha letto il contenuto testuale di un file di specifica esterno prima di esporlo al contesto dell'\glossario{LLM}.
     \item \textbf{Postcondizioni}: Il testo delle specifiche è stato ispezionato, ripulito o marcato in sicurezza per prevenire attacchi di \glossario{Prompt injection}.
     \item \textbf{Scenario principale}:
@@ -688,7 +695,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-11.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-11.png}
     \caption{Diagramma dei casi d'uso -- UC-11: Sanitizzazione delle specifiche contro Prompt Injection}
     \label{fig:uc-11}
 \end{figure}
@@ -697,11 +704,12 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: Il progetto dispone già di una \glossario{Rappresentazione intermedia} salvata con i relativi metadati di integrità dei file sorgente.
     \item \textbf{Postcondizioni}: La rappresentazione intermedia è aggiornata in modo deterministico e idempotente; lo Sviluppatore conosce i file invariati, quelli nuovi o modificati e i casi d'uso aggiunti, modificati o rimossi.
+    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione nella rappresentazione intermedia).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore riesegue l'acquisizione delle specifiche dopo aver aggiornato uno o più documenti del progetto.
         \item Il sistema calcola il \glossario{Checksum} (es. \texttt{SHA-256}) di ciascun file sorgente e lo confronta con il valore memorizzato nell'ultima acquisizione.
-        \item Il sistema distingue, tramite il confronto dei checksum, i file invariati da quelli nuovi o modificati e rielabora le sorgenti in modo deterministico.
+        \item Il sistema distingue, tramite il confronto dei checksum, i file invariati da quelli nuovi o modificati e rielabora le sorgenti in modo deterministico (\uc{UC-08}).
         \item Il sistema aggiorna in modo incrementale la rappresentazione intermedia segnalando i casi d'uso aggiunti, modificati o rimossi rispetto alla versione precedente.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
@@ -713,7 +721,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-12.jpg}
+    \includegraphics[width=0.65\textwidth, height=0.30\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-12.png}
     \caption{Diagramma dei casi d'uso -- UC-12: Rilevamento modifiche tramite Checksum e aggiornamento incrementale}
     \label{fig:uc-12}
 \end{figure}
@@ -723,12 +731,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: L'acquisizione da immagine (\uc{UC-07}) o la verifica di coerenza (\uc{UC-10}) ha rilevato elementi ambigui, relazioni non chiare o dettagli mancanti.
     \item \textbf{Postcondizioni}: Le ambiguità sono state risolte tramite le risposte dello Sviluppatore e la \glossario{Rappresentazione intermedia} è stata aggiornata e rivalidata.
+    \item \textbf{Inclusioni}: \uc{UC-09} (Validazione strutturale tramite JSON Schema).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Il sistema elenca i punti ambigui o incompleti rilevati (es. direzione incerta di un arco o scenario alternativo mancante).
         \item Il sistema formula domande mirate allo Sviluppatore per chiarire ciascun punto critico.
         \item Lo Sviluppatore fornisce le integrazioni o conferma l'interpretazione proposta.
-        \item Il sistema aggiorna la rappresentazione intermedia con le decisioni confermate e riesegue la validazione.
+        \item Il sistema aggiorna la rappresentazione intermedia con le decisioni confermate e riesegue la validazione (\uc{UC-09}).
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -738,7 +747,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-13.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-13.png}
     \caption{Diagramma dei casi d'uso -- UC-13: Risoluzione guidata di ambiguità o incompletezze nelle specifiche}
     \label{fig:uc-13}
 \end{figure}
@@ -762,7 +771,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-14.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-14.png}
     \caption{Diagramma dei casi d'uso -- UC-14: Consultazione e ispezione delle specifiche acquisite}
     \label{fig:uc-14}
 \end{figure}
@@ -788,7 +797,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-15.jpg}
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-15.png}
     \caption{Diagramma dei casi d'uso -- UC-15: Esportazione della Rappresentazione intermedia validata}
     \label{fig:uc-15}
 \end{figure}
@@ -875,7 +884,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{schedauc}{UC-19}{Generazione assistita di proposte di mappatura}
     \item \textbf{Attore principale}: Sviluppatore.
-    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: Sono disponibili i casi d'uso estratti e le specifiche dei requisiti acquisite.
     \item \textbf{Postcondizioni}: È stato prodotto un elenco di proposte di associazione tra casi d'uso e requisiti, corredato da motivazione o livello di confidenza, in attesa di validazione o applicazione da parte dello Sviluppatore.
     \item \textbf{Scenario principale}:
@@ -951,9 +960,10 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{schedauc}{UC-22}{Verifica di copertura e coerenza di un singolo Caso d'Uso}
     \item \textbf{Attore principale}: Sviluppatore.
-    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: Il caso d'uso indicato è presente nella \glossario{Rappresentazione intermedia} e sono state acquisite le specifiche dei requisiti.
     \item \textbf{Postcondizioni}: È stato prodotto l'esito di verifica puntuale per il singolo caso d'uso, comprensivo di copertura dei requisiti, dipendenze relazionali e coerenza semantica.
+    \item \textbf{Inclusioni}: \uc{UC-25} (Persistenza dello stato di tracciamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore richiede la verifica di un singolo caso d'uso specificandone l'identificativo.
@@ -977,9 +987,10 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 
 \begin{schedauc}{UC-23}{Verifica globale di copertura e coerenza del progetto}
     \item \textbf{Attore principale}: Sviluppatore.
-    \item \textbf{Attore secondario}: Agente AI.
+    \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: Sono presenti casi d'uso normalizzati nella \glossario{Rappresentazione intermedia} e specifiche dei requisiti acquisite.
     \item \textbf{Postcondizioni}: È stato prodotto un report complessivo di verifica che evidenzia casi d'uso non coperti, requisiti non tracciati (\textit{gold plating}), tracce dichiarate verso casi d'uso inesistenti, coperture parziali, collegamenti sospetti e contraddizioni.
+    \item \textbf{Inclusioni}: \uc{UC-25} (Persistenza dello stato di tracciamento).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia la verifica globale di tracciamento e coerenza sul progetto.
@@ -1027,7 +1038,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 \end{figure}
 
 \begin{schedauc}{UC-25}{Persistenza dello stato di tracciamento}
-    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore principale}: Sviluppatore, tramite i casi d'uso che lo includono (\uc{UC-18}, \uc{UC-20}, \uc{UC-21}, \uc{UC-22}, \uc{UC-23}, \uc{UC-40}); non è avviato direttamente.
     \item \textbf{Precondizioni}: È disponibile una struttura aggiornata dello stato di tracciamento del progetto.
     \item \textbf{Postcondizioni}: Lo stato di tracciamento è salvato in modo persistente e integro nell'archivio del progetto.
     \item \textbf{Scenario principale}:
@@ -1136,7 +1147,6 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Precondizioni}: Le descrizioni sintetiche delle \glossario{Skill} di \textbf{SpecCheck} sono indicizzate nel contesto base dell'\glossario{Harness}.
     \item \textbf{Postcondizioni}: La \glossario{Skill} pertinente è stata caricata dinamicamente nel contesto e applicata dall'\glossario{Agente AI} per soddisfare la richiesta dello Sviluppatore.
     \item \textbf{Inclusioni}: \uc{UC-30} (Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente).
-    \item \textbf{Estensioni}: \uc{UC-28} (Invocazione esplicita di un Comando strutturato di flusso operativo).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore formula una richiesta in linguaggio naturale relativa alle specifiche o al tracciamento senza richiamare un comando esplicito.
@@ -1159,8 +1169,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 \end{figure}
 
 \begin{schedauc}{UC-30}{Invocazione e validazione di un Tool deterministico del Sidecar da parte dell'Agente}
-    \item \textbf{Attore principale}: Sviluppatore (tramite orchestrazione dell'agente).
-    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Attore principale}: LLM / Agente AI, nell'ambito dei casi d'uso che lo includono (\uc{UC-28}, \uc{UC-29}), avviati dallo Sviluppatore.
     \item \textbf{Precondizioni}: Gli schemi \glossario{JSON Schema} dei \glossario{Tool} di \textbf{SpecCheck} sono esposti nel prompt dell'\glossario{LLM} e il processo \glossario{Sidecar} è operativo.
     \item \textbf{Postcondizioni}: L'operazione deterministica richiesta è stata validata ed eseguita dal \glossario{Sidecar}, restituendo all'\glossario{Agente AI} un payload strutturato.
     \item \textbf{Scenario principale}:
@@ -1215,13 +1224,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: L'ambiente di specifica del progetto è inizializzato (\uc{UC-02}).
     \item \textbf{Postcondizioni}: È stato generato un nuovo file Markdown di specifica conforme al formato del progetto, acquisito e validato nella \glossario{Rappresentazione intermedia}.
-    \item \textbf{Inclusioni}: \uc{UC-08} (Conversione e normalizzazione nella Rappresentazione intermedia JSON), \uc{UC-09} (Validazione strutturale tramite JSON Schema).
+    \item \textbf{Inclusioni}: \uc{UC-01} (Caricamento specifica dei Casi d'Uso in formato Markdown).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia il flusso guidato di creazione di un nuovo caso d'uso fornendo una descrizione sintetica della funzionalità desiderata.
         \item L'\glossario{Agente AI} conduce un'intervista strutturata ponendo domande mirate sugli elementi mancanti (attori coinvolti, precondizioni, postcondizioni, flusso principale e scenari alternativi).
         \item L'\glossario{Agente AI} compila la scheda nel template Markdown standardizzato del progetto assegnando un identificativo univoco coerente con la numerazione esistente.
-        \item Il sistema acquisisce la nuova scheda nella \glossario{Rappresentazione intermedia} (\uc{UC-08}), ne valida lo schema (\uc{UC-09}) e conferma l'inserimento allo Sviluppatore.
+        \item Il sistema acquisisce la nuova scheda Markdown nella \glossario{Rappresentazione intermedia} (\uc{UC-01}), che ne comprende normalizzazione e validazione, e conferma l'inserimento allo Sviluppatore.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
     \begin{itemize}
@@ -1265,8 +1274,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
 \end{figure}
 
 \begin{schedauc}{UC-34}{Slicing deterministico del contesto per l'ottimizzazione della Context Window}
-    \item \textbf{Attore principale}: Sviluppatore (tramite invocazione dei flussi dell'agente).
-    \item \textbf{Attore secondario}: LLM / Agente AI.
+    \item \textbf{Attore principale}: LLM / Agente AI, nell'ambito del caso d'uso che lo include (\uc{UC-31}), avviato dallo Sviluppatore.
     \item \textbf{Precondizioni}: Il progetto dispone di una \glossario{Rappresentazione intermedia} valida e il modello \glossario{LLM} configurato opera con una \glossario{Context window} finita.
     \item \textbf{Postcondizioni}: Nel contesto dell'\glossario{Agente AI} è stato iniettato esclusivamente il sottoinsieme pertinente di casi d'uso, relazioni collegate e requisiti mappati entro la soglia di token configurata.
     \item \textbf{Scenario principale}:
@@ -1318,12 +1326,12 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: Nel repository sono presenti le specifiche dei casi d'uso, le specifiche dei requisiti e il codice sorgente da sottoporre a verifica.
     \item \textbf{Postcondizioni}: L'intera catena di verifica (sincronizzazione incrementale delle specifiche, controllo copertura UC $\leftrightarrow$ Requisiti, valutazione di conformità sul codice e aggiornamento del report condiviso) è stata completata.
-    \item \textbf{Inclusioni}: \uc{UC-12} (Rilevamento modifiche tramite Checksum e aggiornamento incrementale), \uc{UC-23} (Verifica globale di copertura e coerenza del progetto).
+    \item \textbf{Inclusioni}: \uc{UC-12} (Rilevamento modifiche tramite Checksum e aggiornamento incrementale), \uc{UC-23} (Verifica globale di copertura e coerenza del progetto), \uc{UC-40} (Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore invoca il comando orchestratore di verifica end-to-end sull'intero progetto o su un perimetro selezionato.
         \item Il sistema sincronizza in modo incrementale i casi d'uso (\uc{UC-12}) e le specifiche dei requisiti rilevando eventuali file aggiornati.
-        \item Il sistema esegue la verifica globale di copertura e coerenza tra casi d'uso e requisiti (\uc{UC-23}) e coordina la valutazione di conformità comportamentale rispetto al codice sorgente.
+        \item Il sistema esegue la verifica globale di copertura e coerenza tra casi d'uso e requisiti (\uc{UC-23}) e coordina la valutazione di conformità comportamentale rispetto al codice sorgente (\uc{UC-40}).
         \item Il sistema consolida gli esiti deterministico-inferenziali nel modello dati condiviso del \glossario{Sidecar}, rendendoli immediatamente consultabili sulla \glossario{Dashboard}.
     \end{enumerate}
     \item \textbf{Scenari alternativi}:
@@ -1411,12 +1419,20 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-39.png}
+    \caption{Diagramma dei casi d'uso -- UC-39: Analisi strutturale del codice sorgente e comprensione del comportamento}
+    \label{fig:uc-39}
+\end{figure}
+
 \begin{schedauc}{UC-40}{Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: Sono disponibili i casi d'uso acquisiti, le relative specifiche dei requisiti e il codice sorgente da verificare.
     \item \textbf{Postcondizioni}: Ogni requisito nell'ambito della verifica ha un esito rispetto al codice (\req{RF-26}) o lo stato tecnico «non giudicato» con il motivo (\req{RF-50}); gli esiti sono registrati nel report condiviso e aggiornano lo stato corrente (\uc{UC-25}).
-    \item \textbf{Inclusioni}: \uc{UC-39} (Analisi strutturale del codice sorgente e comprensione del comportamento).
+    \item \textbf{Inclusioni}: \uc{UC-39} (Analisi strutturale del codice sorgente e comprensione del comportamento), \uc{UC-25} (Persistenza dello stato di tracciamento).
+    \item \textbf{Estensioni}: \uc{UC-41} (Rilevazione di porzioni di codice non tracciate da specifiche), al passo 5 (punto di estensione «Registrazione esiti»), se è attiva la rilevazione del codice non tracciato.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia la verifica di conformità del codice sull'intero progetto o su un requisito.
@@ -1435,9 +1451,16 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-40.png}
+    \caption{Diagramma dei casi d'uso -- UC-40: Avvio del controllo informale di conformità tra codice, requisiti e Casi d'Uso}
+    \label{fig:uc-40}
+\end{figure}
+
 
 \begin{schedauc}{UC-41}{Rilevazione di porzioni di codice non tracciate da specifiche}
-    \item \textbf{Attore principale}: Sviluppatore.
+    \item \textbf{Attore principale}: Sviluppatore, tramite il caso d'uso base \uc{UC-40}, di cui questo caso d'uso è un'estensione.
     \item \textbf{Attore secondario}: LLM / Agente AI.
     \item \textbf{Precondizioni}: È in corso o è stata completata l'analisi del codice sorgente (\uc{UC-39}) ed è disponibile l'insieme delle specifiche o dei casi d'uso censiti nel progetto.
     \item \textbf{Postcondizioni}: Le funzionalità, i moduli o gli endpoint presenti nel codice sorgente ma privi di corrispondenza nelle specifiche sono stati individuati e registrati come rilievi di codice non tracciato.
@@ -1453,6 +1476,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
         \item \textbf{2a. Nessun comportamento non tracciato rilevato}: il sistema registra che tutto il codice analizzato è riconducibile alle specifiche censite.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-41.png}
+    \caption{Diagramma dei casi d'uso -- UC-41: Rilevazione di porzioni di codice non tracciate da specifiche}
+    \label{fig:uc-41}
+\end{figure}
 
 \begin{schedauc}{UC-42}{Consultazione e ispezione dei rilievi di conformità}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -1471,6 +1501,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
         \item \textbf{2a. Nessun rilievo corrispondente ai filtri impostati}: il sistema notifica l'assenza di elementi per il filtro scelto e consente di ampliare la ricerca.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-42.png}
+    \caption{Diagramma dei casi d'uso -- UC-42: Consultazione e ispezione dei rilievi di conformità}
+    \label{fig:uc-42}
+\end{figure}
 
 \begin{schedauc}{UC-43}{Gestione e tracciamento delle non conformità rilevate}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -1491,6 +1528,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-43.png}
+    \caption{Diagramma dei casi d'uso -- UC-43: Gestione e tracciamento delle non conformità rilevate}
+    \label{fig:uc-43}
+\end{figure}
+
 \begin{schedauc}{UC-44}{Esportazione del report di verifica di conformità}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: È disponibile un esito di verifica di conformità generato dal \glossario{Sidecar} ed è indicato un percorso di destinazione valido.
@@ -1509,6 +1553,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-44.png}
+    \caption{Diagramma dei casi d'uso -- UC-44: Esportazione del report di verifica di conformità}
+    \label{fig:uc-44}
+\end{figure}
+
 \newpage
 \subsection{Area 5 -- Dashboard e configurazione}
 
@@ -1516,6 +1567,7 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente di \glossario{Harness} con l'estensione \textbf{SpecCheck} è attivo e sono disponibili i dati di analisi o tracciabilità generati dal \glossario{Sidecar}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha visualizzato sulla \glossario{Dashboard} testuale (\glossario{TUI}) lo stato di avanzamento complessivo, la copertura tra casi d'uso, specifiche e codice sorgente e le discrepanze rilevate a partire dalla fonte dati condivisa.
+    \item \textbf{Estensioni}: \uc{UC-46} (Ispezione del dettaglio di copertura e delle discrepanze), al passo 4 (punto di estensione «Consultazione riepilogo»), se lo Sviluppatore seleziona una categoria di copertura o una discrepanza.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore avvia la \glossario{Dashboard} testuale (\glossario{TUI}) dal terminale o tramite il relativo \glossario{Comando} o \glossario{Tool} nell'\glossario{Agente CLI}.
@@ -1530,11 +1582,17 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-45.png}
+    \caption{Diagramma dei casi d'uso -- UC-45: Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale}
+    \label{fig:uc-45}
+\end{figure}
+
 \begin{schedauc}{UC-46}{Ispezione del dettaglio di copertura e delle discrepanze}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: La \glossario{Dashboard} (\uc{UC-45} o \uc{UC-47}) è attiva e mostra un riepilogo dello stato di avanzamento e della copertura.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha ispezionato i dettagli puntuali di copertura, le motivazioni dell'esito e i riferimenti alle specifiche o al codice sorgente per gli elementi selezionati.
-    \item \textbf{Inclusioni}: \uc{UC-45} (Visualizzazione dello stato di avanzamento e della copertura sulla Dashboard testuale) oppure \uc{UC-47} (Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale).
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore seleziona una categoria di copertura o una specifica discrepanza evidenziata sulla \glossario{Dashboard}.
@@ -1549,10 +1607,18 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-46.png}
+    \caption{Diagramma dei casi d'uso -- UC-46: Ispezione del dettaglio di copertura e delle discrepanze}
+    \label{fig:uc-46}
+\end{figure}
+
 \begin{schedauc}{UC-47}{Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: È disponibile un report strutturato valido generato dal \glossario{Sidecar} e sono soddisfatte le precondizioni per l'accesso alla \glossario{Dashboard}.
     \item \textbf{Postcondizioni}: Lo Sviluppatore ha generato o aperto la \glossario{Dashboard} grafica (report HTML autocontenuto o interfaccia servita tramite \glossario{Bridge} locale) alimentata dallo stesso modello dati della \glossario{TUI}.
+    \item \textbf{Estensioni}: \uc{UC-46} (Ispezione del dettaglio di copertura e delle discrepanze), al passo 4 (punto di estensione «Consultazione panoramica»), se lo Sviluppatore seleziona una categoria di copertura o una discrepanza.
     \item \textbf{Scenario principale}:
     \begin{enumerate}
         \item Lo Sviluppatore richiede la generazione del report grafico o l'avvio della \glossario{Dashboard} grafica tramite \glossario{Bridge} locale.
@@ -1566,6 +1632,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
         \item \textbf{3a. Disconnessione del canale di aggiornamento in tempo reale}: il client segnala l'interruzione temporanea dello stream e tenta la riconnessione senza perdere i dati già caricati.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-47.png}
+    \caption{Diagramma dei casi d'uso -- UC-47: Generazione e consultazione della Dashboard grafica tramite report HTML o Bridge locale}
+    \label{fig:uc-47}
+\end{figure}
 
 \begin{schedauc}{UC-48}{Selezione e configurazione del modello LLM (locale o remoto)}
     \item \textbf{Attore principale}: Sviluppatore.
@@ -1586,6 +1659,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-48.png}
+    \caption{Diagramma dei casi d'uso -- UC-48: Selezione e configurazione del modello LLM (locale o remoto)}
+    \label{fig:uc-48}
+\end{figure}
+
 \begin{schedauc}{UC-49}{Monitoraggio del consumo di token e del budget per i modelli remoti}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Attore secondario}: LLM / Agente AI.
@@ -1604,6 +1684,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
     \end{itemize}
 \end{schedauc}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-49.png}
+    \caption{Diagramma dei casi d'uso -- UC-49: Monitoraggio del consumo di token e del budget per i modelli remoti}
+    \label{fig:uc-49}
+\end{figure}
+
 \begin{schedauc}{UC-50}{Configurazione dei parametri della Dashboard e del Bridge locale}
     \item \textbf{Attore principale}: Sviluppatore.
     \item \textbf{Precondizioni}: L'ambiente \textbf{SpecCheck} è installato e la configurazione del progetto è accessibile.
@@ -1621,6 +1708,13 @@ La Tabella~\ref{tab:riepilogo-uc} riporta per ogni caso d'uso l'evento che lo av
         \item \textbf{4a. Tentativo di esposizione su interfaccia esterna non consentita}: il sistema impedisce il binding non sicuro su interfacce pubbliche e mantiene la configurazione locale su \texttt{127.0.0.1}.
     \end{itemize}
 \end{schedauc}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.45\textheight, keepaspectratio]{../../media/diagrammi_casi_uso/UC-50.png}
+    \caption{Diagramma dei casi d'uso -- UC-50: Configurazione dei parametri della Dashboard e del Bridge locale}
+    \label{fig:uc-50}
+\end{figure}
 
 % ==============================================================================
 % CAPITOLO 3: REQUISITI
