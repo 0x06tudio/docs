@@ -87,7 +87,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.5.0 \\ \hline
+        \textbf{Versione} & 0.5.1 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -106,6 +106,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.5.1 & 2026/12/21 & Davide Colabove & / & Aggiunte MPD-12 e MPD-13. \\ \hline
     0.5.0 & 2026/12/20 & Davide Colabove & / & Allineati strategia di test, progetti di collaudo, test di accettazione e cruscotto alla nuova struttura della repository SpecCheck e alle versioni sana e mozzata dei progetti di collaudo; ripristinata l'introduzione del processo di Fornitura; aggiunto l'ambiente di misura delle prestazioni. \\ \hline
     0.4.0 & 2026/12/19 & Davide Colabove & / & Aggiunti i test di accettazione per requisito con stato alla RTB, le metriche dell'MVP (\req{MPD-07}--\req{MPD-11}) e le metriche di processo misurate; aggiornato il riferimento ai progetti di collaudo. \\ \hline
     0.3.0 & 2026/12/17 & Davide Colabove & / & Aggiunto il secondo progetto di collaudo (iTrust); aggiornati automazione in CI e stato della strategia di test. \\ \hline
@@ -527,7 +528,7 @@ L'indicatore seguente sintetizza, a fine sprint, il grado di conformità comples
 % ==============================================================================
 \section{Obiettivi di Qualità del Prodotto}
 
-Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli obiettivi quantitativi sul comportamento di \textbf{SpecCheck}. Le metriche da \req{MPD-01} a \req{MPD-06} riguardano la fase di \glossario{POC (Proof of concept)} e sono misurate sulla catena di \glossario{Tracciabilità} dei progetti di collaudo \textbf{eANCI} e \textbf{iTrust}; le metriche da \req{MPD-07} a \req{MPD-10} riguardano la verifica requisiti $\rightarrow$ codice dell'MVP e si misurano a partire dalla \glossario{PB}; \req{MPD-11} riguarda il codice di SpecCheck.
+Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli obiettivi quantitativi sul comportamento di \textbf{SpecCheck}. Le metriche da \req{MPD-01} a \req{MPD-06} riguardano la fase di \glossario{POC (Proof of concept)} e sono misurate sulla catena di \glossario{Tracciabilità} dei progetti di collaudo \textbf{eANCI} e \textbf{iTrust}; le metriche da \req{MPD-07} a \req{MPD-10} riguardano la verifica requisiti $\rightarrow$ codice dell'MVP e si misurano a partire dalla \glossario{PB}; \req{MPD-11}--\req{MPD-13} riguardano il codice di SpecCheck.
 
 \begin{table}[htbp]
     \centering
@@ -546,6 +547,8 @@ Le metriche seguenti, identificate con il codice \req{MPD-XX}, definiscono gli o
         \req{MPD-09} & Stabilità degli esiti su ripetizioni (MVP) & $\ge 90\%$ & $100\%$ \\ \hline
         \req{MPD-10} & Requisiti giudicati con modello piccolo (MVP) & $\ge 80\%$ & $\ge 95\%$ \\ \hline
         \req{MPD-11} & Copertura delle istruzioni dei moduli di prodotto del Sidecar & $\ge 80\%$ & $\ge 90\%$ \\ \hline
+        \req{MPD-12} & Complessità ciclomatica media del codice del Sidecar & $\le 10$ & $\le 5$ \\ \hline
+        \req{MPD-13} & \textit{Mutation score} del motore di verifica del Sidecar (MVP) & $\ge 60\%$ & $\ge 80\%$ \\ \hline
     \end{tabularx}
     \caption{Obiettivi di qualità del prodotto per la fase PoC.}
     \label{tab:prod-qualita}
@@ -560,7 +563,9 @@ Modalità di misura:
     \item \req{MPD-07}, \req{MPD-08}: calcolate a livello di requisito, considerando \textit{non conforme} ogni esito diverso da «implementato», sul benchmark requisiti $\rightarrow$ codice di eANCI (split \texttt{dev}) arricchito con non conformità iniettate nel codice (metodi rimossi o resi incoerenti con il requisito) ed elencate in una \textit{ground truth}; con il modello grande concordato;
     \item \req{MPD-09}: percentuale di requisiti con lo stesso esito in almeno 4 esecuzioni su 5 della stessa verifica, con il modello grande concordato;
     \item \req{MPD-10}: percentuale di requisiti con un esito diverso da «non giudicato», con ciascuno dei modelli piccoli indicati dal capitolato;
-    \item \req{MPD-11}: \texttt{pytest --cov=sidecar} sull'intero pacchetto \texttt{sidecar/\allowbreak{}} della repository \texttt{SpecCheck}; alla RTB la misura è eseguita localmente, l'esecuzione in integrazione continua è pianificata per l'MVP.
+    \item \req{MPD-11}: \texttt{pytest --cov=sidecar} sull'intero pacchetto \texttt{sidecar/\allowbreak{}} della repository \texttt{SpecCheck}; alla RTB la misura è eseguita localmente, l'esecuzione in integrazione continua è pianificata per l'MVP;
+    \item \req{MPD-12}: media della complessità ciclomatica dei blocchi (funzioni, metodi e classi) di \texttt{sidecar/\allowbreak{}}, calcolata con \texttt{radon cc -a sidecar}; le funzioni con complessità maggiore di 10 vanno scomposte quando vengono modificate;
+    \item \req{MPD-13}: percentuale di mutanti uccisi dalla suite automatica sui moduli di \texttt{sidecar/\allowbreak{}compare/\allowbreak{}}, calcolata con \texttt{mutmut} a partire dall'MVP.
 \end{itemize}
 
 \newpage
@@ -607,6 +612,7 @@ Alla data del \texttt{2026/12/19}, l'esecuzione della suite di \glossario{Verifi
         \req{MPD-05} & $100\%$ (15/15 casi d'uso anomali) & $\ge 80\%$ & Ottimo \\ \hline
         \req{MPD-06} & $100\%$ (dataset rigenerato identico, suite superata) & $100\%$ & Ottimo \\ \hline
         \req{MPD-11} & $89\%$ (misura locale con \texttt{pytest-cov} su \texttt{sidecar/\allowbreak{}}; non ancora in CI) & $\ge 80\%$ & Accettabile \\ \hline
+        \req{MPD-12} & $8{,}3$ (173 blocchi; 35 con complessità $\ge 11$, la più alta è \texttt{parse\_\allowbreak{}uc\_\allowbreak{}markdown} con 82) & $\le 10$ & Accettabile \\ \hline
         \req{MP-13} & $100\%$ dei test eseguiti superati (63/63) & $\ge 85\%$ & Ottimo \\ \hline
     \end{tabularx}
     \caption{Metriche di prodotto e di verifica misurate alla RTB.}
