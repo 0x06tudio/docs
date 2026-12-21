@@ -87,7 +87,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.5.1 \\ \hline
+        \textbf{Versione} & 0.5.2 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -106,6 +106,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.5.2 & 2026/12/21 & Davide Colabove & / & Aggiornato MP-11 (Gulpease). \\ \hline
     0.5.1 & 2026/12/21 & Davide Colabove & / & Aggiunte MPD-12 e MPD-13. \\ \hline
     0.5.0 & 2026/12/20 & Davide Colabove & / & Allineati strategia di test, progetti di collaudo, test di accettazione e cruscotto alla nuova struttura della repository SpecCheck e alle versioni sana e mozzata dei progetti di collaudo; ripristinata l'introduzione del processo di Fornitura; aggiunto l'ambiente di misura delle prestazioni. \\ \hline
     0.4.0 & 2026/12/19 & Davide Colabove & / & Aggiunti i test di accettazione per requisito con stato alla RTB, le metriche dell'MVP (\req{MPD-07}--\req{MPD-11}) e le metriche di processo misurate; aggiornato il riferimento ai progetti di collaudo. \\ \hline
@@ -361,7 +362,7 @@ I requisiti con consegna PoC non ancora superati vanno chiusi prima del colloqui
     \req{TA-RF-20} & PoC & Il gold plating e le tracce pendenti attesi sono segnalati, e solo quelli: \texttt{RF-DEV-02} (eANCI mozzata), \texttt{RF-GP-01} e \texttt{RNF-GP-02} (eANCI con anomalie), \texttt{FR-08} come traccia pendente (iTrust mozzata), \texttt{FR-90} e \texttt{FR-91} (iTrust con anomalie). & TP: \texttt{test\_\allowbreak{}variant\_\allowbreak{}matches\_\allowbreak{}ground\_\allowbreak{}truth} (6 varianti); TP: \texttt{test\_\allowbreak{}itrust\_\allowbreak{}anomalies\_\allowbreak{}use\_\allowbreak{}declared\_\allowbreak{}links\_\allowbreak{}and\_\allowbreak{}expected\_\allowbreak{}discrepancy\_\allowbreak{}kinds} & Superato \\ \hline
     \req{TA-RF-21} & PoC & Quando lo Sviluppatore esegue la verifica con \texttt{--out} e \texttt{--html}, vengono scritti un report JSON valido e una pagina HTML. & CL: \texttt{test\_\allowbreak{}cli\_\allowbreak{}end\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}on\_\allowbreak{}external\_\allowbreak{}project} & Superato \\ \hline
     \req{TA-RF-22} & PoC & In un progetto vuoto, lo script installa skill, comandi, plugin e Sidecar, \texttt{version} risponde e \texttt{--uninstall} rimuove quanto installato. & Job \texttt{installer} di \texttt{ci.yml} (Bash); PowerShell: manca una prova registrata & Parziale \\ \hline
-    \req{TA-RF-23} & PoC & In OpenCode, i quattro comandi \texttt{/\allowbreak{}speccheck-*} eseguono il flusso corrispondente sul progetto iTrust. & Prova della versione precedente su OpenCode 2.3.0; da ripetere con il plugin attuale & Parziale \\ \hline
+    \req{TA-RF-23} & PoC & In OpenCode, i quattro comandi \texttt{/\allowbreak{}speccheck-*} eseguono il flusso corrispondente sul progetto iTrust. & Dimostrazione al proponente della versione precedente alla ristrutturazione della repository (\texttt{VE 2026/12/18.2}); da ripetere con il plugin attuale & Parziale \\ \hline
     \req{TA-RF-24} & PoC & Quando l'agente chiama un tool con argomenti errati, riceve un errore strutturato con codice; con argomenti corretti riceve JSON conforme e codice di uscita 0, 1, 2 o 3. & CL: \texttt{test\_\allowbreak{}cli\_\allowbreak{}version\_\allowbreak{}and\_\allowbreak{}structured\_\allowbreak{}errors}; Type-check del plugin su \texttt{@opencode/\allowbreak{}plugin} 2.6.1 & Superato \\ \hline
     \req{TA-RF-25} & MVP & Dato il codice Java di eANCI, l'indice strutturale elenca tutte le classi e i metodi con firma, file e righe; l'estratto inviato al modello è limitato al perimetro richiesto. & -- & Non avviato \\ \hline
     \req{TA-RF-26} & MVP & Sul benchmark requisiti $\rightarrow$ codice, ogni requisito riceve uno degli esiti previsti con almeno un riferimento a file e righe esistenti. & -- & Non avviato \\ \hline
@@ -639,7 +640,7 @@ Le metriche di processo sono misurate alla chiusura dello Sprint 2 (2026/12/06),
         \req{MP-07} & ETC $= \text{EAC} - \text{AC} = 10.123$\,\texteuro{} & $\le 10.547$\,\texteuro & Accettabile \\ \hline
         \req{MP-08} & TEAC $=$ 2027/03/24 (SPI $= 1{,}00$) & $\le 1{,}05 \cdot T_{\text{pianificato}}$ & Ottimo \\ \hline
         \req{MP-10} & $100\%$ dei requisiti tracciati verso una fonte e $100\%$ dei casi d'uso tracciati verso un requisito & $100\%$ obbligatori & Ottimo \\ \hline
-        \req{MP-11} & AdR $46{,}5$, NdP $46{,}7$, PdP $51{,}3$, PdQ $44{,}1$ (misura del 2026/12/19) & $\ge 40$ & Accettabile \\ \hline
+        \req{MP-11} & AdR $46{,}8$, NdP $46{,}7$, PdP $49{,}9$, PdQ $44{,}1$ (misura del 2026/12/21) & $\ge 40$ & Accettabile \\ \hline
     \end{tabularx}
     \caption{Metriche di processo misurate alla RTB.}
     \label{tab:metriche-processo-rtb}
