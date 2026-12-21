@@ -41,9 +41,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Piano di Progetto}
 \newcommand{\DocSubtitle}{Capitolato C9 -- SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.2.0}
+\newcommand{\DocVersion}{0.2.1}
 \newcommand{\DocStatus}{Bozza}
-\newcommand{\DocDate}{2026/12/19}
+\newcommand{\DocDate}{2026/12/21}
 \newcommand{\DocUsage}{Esterno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio \\ Zucchetti S.p.A. \\ Prof. Tullio Vardanega \\ Prof. Riccardo Cardin}
 % ==============================================================================
@@ -128,7 +128,7 @@
         \textbf{Uso} & \DocUsage \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
-        \textbf{Redattori} & Catalin Chirilov, Pietro Brocadello \\ \hline
+        \textbf{Redattori} & Catalin Chirilov, Pietro Brocadello, Davide Colabove \\ \hline
         \textbf{Verificatori} & Nicolò Beltrame, Davide Colabove, Catalin Chirilov, Andrea Maggio, Pietro Brocadello, Alberto Cavalletto \\ \hline
     \end{tabularx}
     \vfill
@@ -142,7 +142,8 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
-    0.2.0 & 2026/12/19 & Pietro Brocadello & / & Inserita sezione 5.2.4; aggiornate le sezioni 1.3; 2.9, 2.10, 2.11 e 2.12; 3; 4.1, 4.3, 4.4, 4.5, 4.6 e 4.7; 5.2.3; 6 \\ \hline
+    0.2.1 & 2026/12/21 & Davide Colabove & / & Corrette le date di fine degli Sprint 3 e 4; aggiornati il prospetto degli sprint, il controllo economico al 2026/12/20, il rischio RA3 e le attività dello Sprint 3 secondo il verbale esterno del 2026/12/18; impostate attività e rischi dello Sprint 4 \\ \hline
+    0.2.0 & 2026/12/19 & Pietro Brocadello & Davide Colabove & Inserita sezione 5.2.4; aggiornate le sezioni 1.3; 2.9, 2.10, 2.11 e 2.12; 3; 4.1, 4.3, 4.4, 4.5, 4.6 e 4.7; 5.2.3; 6 \\ \hline
     0.1.3 & 2026/12/11 & Catalin Chirilov & Pietro Brocadello & Calcolo delle ore e dei costi del preventivo dello Sprint 3 e stesura delle relative sezioni su attività, decisioni apprese e rischi attesi (Sezione 4.2.3) \\ \hline
     0.1.2 & 2026/12/07 & Pietro Brocadello & Andrea Maggio & Ultimata Sezione 4.2.2 fino a 4.2.2.9 e modificata Sezione 4.2.3 \\ \hline
     0.1.1 & 2026/11/22 & Pietro Brocadello & Davide Colabove & Completamento Sezione 4.2.2 e aggiunta Sezione 4.2.3 \\ \hline
@@ -221,7 +222,7 @@ Ogni rischio è stato identificato ed analizzato, e sono state definite apposite
 
 I rischi possono appartenere a tre macro-categorie:
 \begin{itemize}[noitemsep]
-    \item \textbf{RE (Rischi Economici):} rischi che influenzano tempi, costi, produttività o impegno orario del gruppo;
+    \item \textbf{RE (Rischi di Esecuzione):} rischi tecnologici e di stima che influenzano tempi, costi, produttività o impegno orario del gruppo;
     \item \textbf{RP (Rischi Personali):} rischi legati ai singoli membri, alle loro attività, disponibilità, competenze e condizioni individuali;
     \item \textbf{RA (Rischi Ambientali):} rischi dovuti a fattori esterni, imprevisti o condizioni non controllabili direttamente dal gruppo.
 \end{itemize}
@@ -400,7 +401,7 @@ Ogni rischio possiede una frequenza probabile di avvenimento e un impatto, espre
     \textbf{Tipologia} & \textbf{Descrizione} \\ \hline
     Codice & RA3 \\ \hline
     Nome & Decisioni del proponente non ancora confermate \\ \hline
-    Descrizione & Il proponente ha concordato gli obiettivi del PoC, ma alcune scelte che vincolano l'MVP restano assunzioni del gruppo in attesa di conferma: il linguaggio del codice da verificare, le soglie di accuratezza e la sintassi dei marcatori (assunzioni A1, A3 e A4 dell'Analisi dei Requisiti); l'incontro di validazione dell'Analisi dei Requisiti previsto dalla decisione D~8.3 non si è ancora svolto. \\ \hline
+    Descrizione & Il proponente ha visto la dimostrazione del PoC (\vest{2026}{12}{18}) e ha chiesto un ulteriore progetto di collaudo con errori marcati e una nuova skill di confronto tra casi d'uso, da definire al prossimo incontro. Alcune scelte che vincolano l'MVP restano assunzioni del gruppo in attesa di conferma: il linguaggio del codice da verificare, le soglie di accuratezza e la sintassi dei marcatori (assunzioni A1, A3 e A4 dell'Analisi dei Requisiti); l'incontro di validazione dell'Analisi dei Requisiti previsto dalla decisione D~8.3 non si è ancora svolto. \\ \hline
     Mitigazione & Assunzioni numerate nell'Analisi dei Requisiti, incontro con il proponente all'inizio della PB con ordine del giorno costruito sulle assunzioni, componenti dipendenti dal linguaggio isolati dietro un'interfaccia. \\ \hline
     Frequenza probabile di avvenimento & Elevata \\ \hline
     Ripercussioni & Elevate \\ \hline
@@ -539,9 +540,9 @@ Le ore degli sprint dal 4 al 10 sono una proposta da confermare all'inizio di ci
     \textbf{Sprint} & \textbf{Periodo} & \textbf{Obiettivi principali} & \textbf{Ore} \\ \hline
     1 & 2026/11/09 -- 2026/11/22 & Avvio, repository, sito, Glossario, inizio Norme di Progetto & 29 (cons.) \\ \hline
     2 & 2026/11/23 -- 2026/12/06 & Studi tecnologici, dataset eANCI, repository SpecCheck, prime stesure RTB & 40 (cons.) \\ \hline
-    3 & 2026/12/07 -- 2026/12/20 & PoC e ristrutturazione della repository SpecCheck, documenti RTB, candidatura RTB & 74 (cons.) \\ \hline
-    4 & 2026/12/21 -- 2027/01/03 & Correzioni dopo la candidatura; festività & \tbd{30} \\ \hline
-    5 & 2027/01/04 -- 2027/01/17 & Colloquio RTB, incontro con il proponente sulle assunzioni, avvio della Specifica Tecnica & \tbd{40} \\ \hline
+    3 & 2026/12/07 -- 2026/12/20 & PoC e ristrutturazione della repository SpecCheck, documenti RTB, revisione con il proponente & 74 (cons.) \\ \hline
+    4 & 2026/12/21 -- 2027/01/03 & Candidatura RTB, correzioni dei documenti; festività & \tbd{30} \\ \hline
+    5 & 2027/01/04 -- 2027/01/17 & Colloquio RTB, incontro con il proponente su assunzioni ed errori marcati, avvio della Specifica Tecnica & \tbd{40} \\ \hline
     6 & 2027/01/18 -- 2027/01/31 & Specifica Tecnica, estrattore del codice Java, benchmark requisiti $\rightarrow$ codice & \tbd{45} \\ \hline
     7 & 2027/02/01 -- 2027/02/14 & Verifica requisiti $\rightarrow$ codice con LLM, stato «non giudicato» & \tbd{45} \\ \hline
     8 & 2027/02/15 -- 2027/02/28 & Dashboard completa, stato persistente, misure con modelli grandi e piccoli & \tbd{90} \\ \hline
@@ -880,8 +881,8 @@ la progettazione del PoC.
 \begin{tabular}{|l|l|}
     \hline
     Inizio & 2026/12/07 \\ \hline
-    Fine prevista & 2026/12/21 \\ \hline
-    Fine reale & 2026/12/21 \\ \hline
+    Fine prevista & 2026/12/20 \\ \hline
+    Fine reale & 2026/12/20 \\ \hline
     Giorni di ritardo & 0 \\ \hline
 \end{tabular}
 \end{table}
@@ -898,8 +899,8 @@ Le attività da svolgere e le decisioni operative apprese dal \vint{2026}{12}{07
         \item \textit{Norme di Progetto} (\issue{108}): standard dei casi d'uso, gestione della configurazione, processi primari e organizzativi, norme sui progetti di collaudo e sull'uso di LLM nello sviluppo (decisione D\,12.3, \issue{113});
     \end{itemize}
     \item Sviluppo del \term{Proof of Concept} (decisione D\,11.1, poi esteso): acquisizione dei casi d'uso da Mermaid, PlantUML, XMI e schede Markdown, con i diagrammi PNG trascritti dalla skill; rappresentazione intermedia validata da JSON Schema; controlli di coerenza e di \textit{prompt injection}; verifica casi d'uso $\rightarrow$ requisiti con dashboard testuale e report HTML; plugin, skill, comandi e tool per OpenCode con installer Bash e PowerShell; pipeline di integrazione continua (decisione D\,8.5);
-    \item Ristrutturazione della repository SpecCheck, a completamento della struttura definita dalla decisione D\,12.1: Sidecar in \texttt{sidecar/}, test in \texttt{tests/}, progetti di collaudo e convertitore eANCI in \texttt{toy-projects/}; per ogni progetto di collaudo una versione sana e una versione mozzata con errori prevedibili, su suggerimento del proponente;
-    \item Revisione informale dello stato del PoC con il proponente (decisione D\,12.2, \issue{112});
+    \item Ristrutturazione della repository SpecCheck, a completamento della struttura definita dalla decisione D\,12.1: Sidecar in \texttt{sidecar/}, test in \texttt{tests/}, progetti di collaudo e convertitore eANCI in \texttt{toy-projects/}; per ogni progetto di collaudo una versione sana e una versione mozzata, che produce errori completi oltre a quelli parziali, come chiesto dal proponente;
+    \item Revisione informale dello stato del PoC con il proponente (decisione D\,12.2, \issue{112}), svolta il 2026/12/18 (\vest{2026}{12}{18});
     \item Aggiornamento del documento \textit{Benchmark SpecCheck} delle tecnologie esplorative con l'istanziazione del \textit{Golden Dataset} su \textit{eANCI}; il sottoinsieme di \textit{iTrust} è stato poi reintrodotto come secondo progetto di collaudo, per verificare che il motore non dipenda dal progetto analizzato;
     \item Applicazione delle decisioni organizzative e di processo stabilite dal gruppo:
     \begin{itemize}[noitemsep]
@@ -940,7 +941,7 @@ Si prospetta l'utilizzo delle seguenti risorse:
 Il totale preventivato per lo sprint è \textbf{73 ore}, per un costo complessivo di \textbf{1.535\,\texteuro}.
 
 \paragraph{Consuntivo}
-Alla data di questa versione (2026/12/19) il consuntivo è parziale: comprende le ore registrate fino a quella data. Il consuntivo definitivo si compila alla chiusura dello sprint (2026/12/20).
+Il consuntivo è stato compilato alla chiusura dello sprint (2026/12/20).
 
 \begin{table}[H]
 \centering
@@ -1002,16 +1003,29 @@ Lo sprint ha portato a termine il consolidamento della documentazione RTB e lo s
 \begin{tabular}{|l|l|}
     \hline
     Inizio & 2026/12/21 \\ \hline
-    Fine prevista & 2027/01/04 \\ \hline
+    Fine prevista & 2027/01/03 \\ \hline
     Fine reale & \tbd{AAAA/MM/GG} \\ \hline
     Giorni di ritardo & \tbd{--} \\ \hline
 \end{tabular}
 \end{table}
 
-\tbd{Descrivere le attività da svolgere nello Sprint 4 e riportare i riferimenti ai verbali interni ed esterni pertinenti.}
+Le attività da svolgere e le decisioni operative apprese dal \vest{2026}{12}{18} sono:
+\begin{itemize}[noitemsep]
+    \item Candidatura alla RTB: verifica e approvazione delle versioni finali di Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario, lettera di presentazione e merge dei branch su \texttt{main};
+    \item Merge su \texttt{main} della ristrutturazione della repository SpecCheck e nuova dimostrazione in OpenCode del plugin attuale;
+    \item Archiviazione del verbale esterno del 2026/12/18 firmato dal referente (decisione D\,8.1);
+    \item Preparazione del prossimo incontro con il proponente: un ulteriore progetto di collaudo con errori marcati e una proposta di perimetro per la skill di confronto tra casi d'uso.
+\end{itemize}
 
 \paragraph{Rischi attesi}
-\tbd{Elencare i rischi attesi per lo Sprint 4 con i relativi codici e descrizioni.}
+I possibili rischi attesi per lo Sprint 4 sono:
+\begin{itemize}[noitemsep]
+    \item RP1: riduzione della disponibilità individuale dei componenti per la preparazione degli esami della sessione invernale;
+    \item RP2: riduzione della disponibilità individuale dei componenti durante le festività;
+    \item RE2: sovraccarico dovuto alle correzioni dei documenti da completare prima della candidatura;
+    \item RA2: modifiche ai requisiti derivanti dalle nuove richieste del proponente (\vest{2026}{12}{18});
+    \item RA3: richieste del proponente non ancora tradotte in requisiti e assunzioni non ancora confermate.
+\end{itemize}
 
 \paragraph{Preventivo}
 \tbd{Da compilare all'inizio dello sprint.}
@@ -1102,10 +1116,11 @@ Alla chiusura di ogni sprint il Responsabile confronta preventivo e consuntivo c
     Sprint 2 & 875 & 840 & \dneg{35} & 10045 \\ \hline
     Cumulato al 2026/12/06 & 1485 & 1495 & \dpos{10} & 10045 \\ \hline
     Sprint 3 & 1535 & 1480 & \dneg{55} & 8565 \\ \hline
+    Cumulato al 2026/12/20 & 3020 & 2975 & \dneg{45} & 8565 \\ \hline
 \end{tabularx}
 \caption{Andamento economico per sprint}
 \end{table}
 
-Al 2026/12/06 lo scostamento cumulato è dello 0,7\%; con le attività dei primi due sprint concluse (Earned Value pari al Planned Value) risultano CPI $= 0{,}99$ e SPI $= 1{,}00$, entro le soglie del Piano di Qualifica.
+Al 2026/12/06 lo scostamento cumulato era dello 0,7\%, con CPI $= 0{,}99$ e SPI $= 1{,}00$. Al 2026/12/20 il consuntivo cumulato è di 2.975\,\texteuro{} contro 3.020\,\texteuro{} preventivati (scostamento $-1{,}5\%$); considerando concluse le attività dei primi tre sprint (Earned Value pari al Planned Value) risultano CPI $= 1{,}02$ e SPI $= 1{,}00$, entro le soglie del Piano di Qualifica. Lo spostamento della candidatura alla RTB nello Sprint 4 è registrato come manifestazione del rischio RE2.
 
 \end{document}
