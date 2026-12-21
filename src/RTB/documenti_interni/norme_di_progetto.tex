@@ -50,9 +50,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Norme di Progetto}
 \newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.5.0}
+\newcommand{\DocVersion}{0.5.1}
 \newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/12/20} % Ultima modifica
+\newcommand{\DocDate}{2026/12/21} % Ultima modifica
 \newcommand{\DocUsage}{Interno}
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -126,6 +126,7 @@
 \begin{tabularx}{\textwidth}{|c|c|X|c|c|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.5.1 & 2026/12/21 & Allineata alla struttura reale dei verbali esterni la regola sui codici \texttt{VE AAAA/MM/GG.<punto>} & Davide Colabove & / \\ \hline
     0.5.0 & 2026/12/20 & Allineate le norme alla nuova struttura della repository SpecCheck (\texttt{sidecar/}, \texttt{tests/}, \texttt{toy-projects/}); aggiunte le norme sui progetti di collaudo e sui tool OpenCode; allineati nomi dei branch e messaggi di commit della repository SpecCheck alla prassi in uso & Davide Colabove & / \\ \hline
     0.4.0 & 2026/12/18 & Aggiunti i processi primari, la Verifica con liste di controllo e Definition of Done, la Gestione della qualità e i processi organizzativi; allineata la gestione dei branch; corretta l'interfaccia del Sidecar; aggiornato lo standard di qualità a ISO/IEC 25010 & Davide Colabove & / \\ \hline
     0.3.0 & 2026/12/17 & Aggiunta la sezione Gestione della configurazione; aggiornate le convenzioni di diagrammi, schede e requisiti e le norme di sviluppo del PoC; corretta la data di fine progetto & Davide Colabove & / \\ \hline
@@ -323,7 +324,7 @@ A seguito della revisione del template deliberata nelle riunioni del \texttt{202
 I \textbf{Verbali Esterni} documentano ufficialmente gli incontri con l'azienda proponente (\textbf{Zucchetti S.p.A.}) o con i committenti. Seguono l'impostazione dei verbali interni integrando:
 \begin{itemize}[noitemsep]
     \item l'indicazione esplicita dei \textit{Partecipanti esterni} (es. il referente aziendale Gregorio Piccoli) e dei destinatari esterni (\textit{Zucchetti S.p.A.}, \textit{Prof. Tullio Vardanega}, \textit{Prof. Riccardo Cardin});
-    \item la tabella delle \textbf{Decisioni concordate}, che identifica ciascuna decisione con il codice \texttt{VE AAAA/MM/GG.<punto>} (data del verbale e numero del punto discusso) e ne riporta la descrizione; l'\textit{Analisi dei Requisiti} cita questi codici come fonti;
+    \item i punti del resoconto numerati (\textit{Punto 1}, \textit{Punto 2}, \dots): il codice \texttt{VE AAAA/MM/GG.<punto>}, formato dalla data del verbale e dal numero del punto discusso, identifica il punto in cui è emersa una decisione o una richiesta del proponente; l'\textit{Analisi dei Requisiti} cita questi codici come fonti nella tabella delle decisioni del proponente;
     \item la sezione conclusiva di \textbf{Approvazione esterna}, recante la data di condivisione e lo spazio per la firma (e/o timbro) del rappresentante aziendale a conferma della conformità del resoconto.
 \end{itemize}
 
