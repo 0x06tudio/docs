@@ -86,7 +86,7 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.9.2 \\ \hline
+        \textbf{Versione} & 0.9.3 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
         \textbf{Committente} & Zucchetti S.p.A. \\ \hline
@@ -105,6 +105,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.9.3 & 2026/12/21 & Davide Colabove & / & Allineati al verbale esterno del 2026/12/18 le decisioni del proponente, l'assunzione A2 e il perimetro delle consegne; \\ \hline
     0.9.2 & 2026/12/21 & Davide Colabove & / & Aggiornamento diagrammi casi d'uso in .png ed a 200dpi per leggibilità, correzioni generali ai casi d'uso e aggiunta diagrammi per UC-39 -- UC-50 \\ \hline
     0.9.1 & 2026/12/20 & Davide Colabove & / & Allineati al PoC rifattorizzato i progetti di collaudo (versioni sana e mozzata), l'assunzione A2, il perimetro del PoC, UC-15 e \req{RF-16} (esportazione in formato JSON Lines) e i tempi misurati dei requisiti prestazionali \\ \hline
     0.9.0 & 2026/12/19 & Davide Colabove & / & Aggiunti fonti del capitolato, decisioni del proponente, assunzioni, perimetro delle consegne, fuori ambito e riepilogo dei casi d'uso; requisiti con consegna e metodo di verifica, requisiti per tutti i casi d'uso, requisiti prestazionali e requisiti MVP; riscritto UC-40; aggiunto il capitolo Tracciamento; corretti UC-10, UC-17, UC-39 \\ \hline
@@ -251,8 +252,8 @@ La Tabella~\ref{tab:decisioni} raccoglie le decisioni emerse negli incontri con 
     VE 2026/11/13.1 & Il proponente approva le tecnologie che il gruppo ha proposto di studiare. & -- \\ \hline
     VE 2026/11/13.2 & L'obiettivo principale è sostituire il prompt con la lettura di un diagramma dei casi d'uso e verificare che il prodotto finale soddisfi i casi d'uso; skill, tool e comandi sono definiti come nel flusso OpenCode + OpenSpec mostrato dal proponente. & \req{RF-23}, \req{RF-24}, \req{RF-36}, \req{RF-37}, \req{RF-51} \\ \hline
     VE 2026/11/13.3 & Il piano per il PoC viene inviato per e-mail; il gruppo è in attesa di riscontro. & -- \\ \hline
-    VE 2026/12/18.1 & Il proponente concorda gli obiettivi del PoC: architettura a Sidecar testabile con installazione unificata in OpenCode, acquisizione di diagrammi dei casi d'uso (Mermaid, XMI) e delle specifiche, confronto deterministico e semantico casi d'uso $\leftrightarrow$ requisiti, collaudo su un progetto esistente con report a terminale. & -- \\ \hline
-    VE 2026/12/18.2 & Il proponente suggerisce di preparare per ogni progetto di collaudo una versione sana e una versione mozzata, con casi d'uso e requisiti rimossi, per ottenere errori prevedibili. & -- \\ \hline
+    VE 2026/12/18.2 & Il gruppo dimostra al proponente il PoC in OpenCode: acquisizione delle specifiche, verifica casi d'uso $\rightarrow$ requisiti, ispezione delle discrepanze e dashboard. & -- \\ \hline
+    VE 2026/12/18.4 & Il proponente suggerisce una skill che confronti la congruenza tra casi d'uso riferiti agli stessi requisiti, per stabilire quale sia più adeguato, e un ulteriore progetto di collaudo con errori marcati, per provare il sistema su errori completi e non solo parziali; chiede un nuovo incontro per verificarne il comportamento. & -- \\ \hline
 \end{longtable}
 
 \subsection{Assunzioni}\label{sec:assunzioni}
@@ -263,20 +264,21 @@ Il capitolato lascia aperti alcuni punti che l'analisi deve chiudere per scriver
     \hline
     \textbf{Codice} & \textbf{Assunzione} \\ \hline
     \endhead
-    A1 & Nell'MVP la verifica requisiti $\rightarrow$ codice riguarda il linguaggio Java, usato dai progetti di collaudo eANCI e iTrust; altri linguaggi sono estensioni successive. \\ \hline
-    A2 & Il prodotto è collaudato su progetti pubblici e autorevoli (eANCI e un sottoinsieme di iTrust, raccolta CoEST). Per ciascuno il gruppo prepara una versione sana, una versione mozzata (con casi d'uso e requisiti rimossi, quindi con errori prevedibili) e una specifica con anomalie iniettate, con una \textit{ground truth} documentata (\texttt{VE 2026/12/GG.2}); il proponente ammette anche progetti di dimensioni ridotte (\texttt{VE 2026/10/20.1}). \\ \hline
-    A3 & Il proponente non richiede una copertura minima (\texttt{VE 2026/10/20.4}): le soglie di accuratezza e di tempo sono proposte del gruppo e i requisiti che dipendono dal modello linguistico restano desiderabili finché il proponente non le conferma. \\ \hline
-    A4 & Il collegamento dichiarato tra codice e requisiti si esprime con un marcatore nei commenti o nei nomi dei test (es. \texttt{@req RF-01}); la sintassi è da concordare con il proponente. \\ \hline
-    A5 & Il proponente governa le modifiche con \glossario{OpenSpec} (\texttt{VE 2026/11/13.2}): il formato delle specifiche di OpenSpec è un ingresso desiderabile, accanto al formato Markdown del gruppo. \\ \hline
-    A6 & Casi d'uso e specifiche possono essere scritti in italiano o in inglese; messaggi, report e dashboard sono in italiano. \\ \hline
+        A1 & Nell'MVP la verifica requisiti $\rightarrow$ codice riguarda il linguaggio Java, usato dai progetti di collaudo eANCI e iTrust; altri linguaggi sono estensioni successive. \\ \hline
+        A2 & Il prodotto è collaudato su progetti pubblici e autorevoli (eANCI e un sottoinsieme di iTrust, raccolta CoEST). Per ciascuno il gruppo prepara una versione sana, una versione mozzata (con casi d'uso e requisiti rimossi, quindi con errori prevedibili) e una specifica con anomalie iniettate, con una \textit{ground truth} documentata. La versione mozzata produce anche errori completi (casi d'uso privi di requisiti), ma non sostituisce l'ulteriore progetto con errori marcati chiesto dal proponente (\texttt{VE 2026/12/18.4}), pianificato nel Piano di Progetto. Il proponente ammette anche progetti di dimensioni ridotte (\texttt{VE 2026/10/20.1}). \\ \hline
+        A3 & Il proponente non richiede una copertura minima (\texttt{VE 2026/10/20.4}): le soglie di accuratezza e di tempo sono proposte del gruppo e i requisiti che dipendono dal modello linguistico restano desiderabili finché il proponente non le conferma. \\ \hline
+        A4 & Il collegamento dichiarato tra codice e requisiti si esprime con un marcatore nei commenti o nei nomi dei test (es. \texttt{@req RF-01}); la sintassi è da concordare con il proponente. \\ \hline
+        A5 & Il proponente governa le modifiche con \glossario{OpenSpec} (\texttt{VE 2026/11/13.2}): il formato delle specifiche di OpenSpec è un ingresso desiderabile, accanto al formato Markdown del gruppo. \\ \hline
+        A6 & Casi d'uso e specifiche possono essere scritti in italiano o in inglese; messaggi, report e dashboard sono in italiano. \\ \hline
 \end{longtable}
 
 \subsection{Perimetro delle consegne}\label{sec:perimetro}
 La colonna \textit{Consegna} delle tabelle dei requisiti indica la baseline in cui ciascun requisito è soddisfatto per intero. Un requisito realizzato solo in parte nel \glossario{PoC} ha come consegna l'MVP.
 \begin{itemize}
-    \item \textbf{PoC (RTB)}, secondo gli obiettivi concordati con il proponente (\texttt{VE 2026/12/18.1}): architettura a \glossario{Sidecar} testabile e installazione unificata in OpenCode; acquisizione dei casi d'uso in Markdown, Mermaid, PlantUML e XMI e delle specifiche dei requisiti, normalizzazione nella rappresentazione intermedia validata, controlli di coerenza e rilevamento dei testi sospetti; verifica casi d'uso $\rightarrow$ requisiti deterministica, con confronto semantico opzionale, dashboard testuale e report HTML; collaudo sulle versioni sana e mozzata di due progetti di collaudo e su specifiche con anomalie iniettate;
+    \item \textbf{PoC (RTB)}, definito dal gruppo nel piano inviato al proponente (\texttt{VE 2026/11/13.3}) e dimostrato al proponente in OpenCode (\texttt{VE 2026/12/18.2}): architettura a \glossario{Sidecar} testabile e installazione unificata in OpenCode; acquisizione dei casi d'uso in Markdown, Mermaid, PlantUML e XMI e delle specifiche dei requisiti, normalizzazione nella rappresentazione intermedia validata, controlli di coerenza e rilevamento dei testi sospetti; verifica casi d'uso $\rightarrow$ requisiti deterministica, con confronto semantico opzionale, dashboard testuale e report HTML; collaudo sulle versioni sana e mozzata di due progetti di collaudo e su specifiche con anomalie iniettate;
     \item \textbf{MVP (PB)}: tutti i requisiti obbligatori, in particolare la verifica requisiti $\rightarrow$ codice (\req{RF-25}, \req{RF-26}), la neutralizzazione dei testi sospetti (\req{RF-12}), la persistenza dello stato corrente (\req{RF-35}), la consultazione dei rilievi sul codice (\req{RF-44}), il comportamento con modelli piccoli (\req{RQ-08}) e i manuali (\req{RQ-04}, \req{RQ-05});
     \item \textbf{Successive}: requisiti desiderabili e opzionali da concordare con il proponente in base all'avanzamento.
+    \item \textbf{In valutazione}: la skill di confronto della congruenza tra casi d'uso riferiti agli stessi requisiti, suggerita dal proponente (\texttt{VE 2026/12/18.4}), non è ancora tradotta in requisito; il gruppo ne definirà perimetro e consegna con il proponente al prossimo incontro.
 \end{itemize}
 
 \subsection{Fuori ambito}
@@ -309,7 +311,7 @@ Questo capitolo descrive le interazioni tra gli attori e il sistema \textbf{Spec
 Un caso d'uso incluso che non prevede passi svolti direttamente dall'attore (sotto-caso) ha come attore quello dei casi d'uso che lo includono.
 
 \subsection{Attori}
-Dall'analisi dei colloqui con il committente emergono due attori:
+Dall'analisi dei colloqui con il proponente emergono due attori:
 \begin{itemize}
     \item \textbf{Sviluppatore}: attore principale; utente umano che interagisce con \textbf{SpecCheck} attraverso l'\glossario{Agente CLI} (es. \glossario{OpenCode}) e la \glossario{Dashboard}; fornisce le specifiche dei casi d'uso e dei requisiti, avvia i comandi di acquisizione e verifica, consulta il tracciamento e richiede la verifica di conformità;
     \item \textbf{LLM / Agente AI}: attore secondario nella maggior parte dei casi d'uso e principale dove è l'agente ad avviare l'interazione con il sistema (\uc{UC-30}, \uc{UC-34}); modello linguistico (locale o remoto) dell'\glossario{Harness}, che riceve contesto, \glossario{Tool} e \glossario{Skill} per orchestrare i flussi, interpretare gli esiti deterministici prodotti dal \glossario{Sidecar}, trascrivere diagrammi in formato immagine e formulare valutazioni informali di conformità. Non genera il codice del progetto verificato.
