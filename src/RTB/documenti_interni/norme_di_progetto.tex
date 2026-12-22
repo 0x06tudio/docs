@@ -5,6 +5,7 @@
 \usepackage{geometry}
 \usepackage{graphicx}
 \usepackage{tabularx}
+\usepackage{longtable}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -50,9 +51,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Norme di Progetto}
 \newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.5.1}
+\newcommand{\DocVersion}{0.5.2}
 \newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/12/21} % Ultima modifica
+\newcommand{\DocDate}{2026/12/22} % Ultima modifica
 \newcommand{\DocUsage}{Interno}
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -123,9 +124,11 @@
 % --- REGISTRO DELLE MODIFICHE ---
 \section*{Registro delle modifiche}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+\begin{longtable}{|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    \endhead
+    0.5.2 & 2026/12/22 & Aggiunte le regole su scenari alternativi, scenari di errore, estensioni e granularità dei casi d'uso; introdotta la fonte \textit{Interna} per i requisiti non obbligatori decisi dal gruppo. Aggiunta la conservazione dei sorgenti dei diagrammi. Allineati lo scopo del prodotto e il nome dello standard ISO/IEC 12207:1995. Rimossa la descrizione della repository SpecCheck rimasta dalla versione 0.4.0 & Catalin Chirilov & / \\ \hline
     0.5.1 & 2026/12/21 & Allineata alla struttura reale dei verbali esterni la regola sui codici \texttt{VE AAAA/MM/GG.<punto>} & Davide Colabove & / \\ \hline
     0.5.0 & 2026/12/20 & Allineate le norme alla nuova struttura della repository SpecCheck (\texttt{sidecar/}, \texttt{tests/}, \texttt{toy-projects/}); aggiunte le norme sui progetti di collaudo e sui tool OpenCode; allineati nomi dei branch e messaggi di commit della repository SpecCheck alla prassi in uso & Davide Colabove & Pietro Brocadello \\ \hline
     0.4.0 & 2026/12/18 & Aggiunti i processi primari, la Verifica con liste di controllo e Definition of Done, la Gestione della qualità e i processi organizzativi; allineata la gestione dei branch; corretta l'interfaccia del Sidecar; aggiornato lo standard di qualità a ISO/IEC 25010 & Davide Colabove & Pietro Brocadello \\ \hline
@@ -133,7 +136,7 @@
     0.2.1 & 2026/12/07 & Aggiunti Standard di Formalizzazione dei Casi d'Uso, Livelli di formalismo e Schema Intermedio & Davide Colabove & Pietro Brocadello \\ \hline
     0.2.0 & 2026/12/01 & Continuazione stesura introduzione, redazione sezione documentazione & Andrea Maggio & Pietro Brocadello \\ \hline
     0.1.0 & 2026/11/25 & Creazione e prima stesura del documento. Redazione sezione introduzione & Andrea Maggio & Pietro Brocadello \\ \hline
-\end{tabularx}
+\end{longtable}
 
 \newpage
 \tableofcontents
@@ -146,7 +149,7 @@
 \subsection{Scopo del documento}
 Il presente documento nasce per definire e formalizzare il \term{Way of Working} adottato dal gruppo \textbf{0x06tudio} durante l'intero ciclo di vita del progetto \textit{SpecCheck} (Capitolato C9), nell'ambito del corso di Ingegneria del Software (A.A. 2026/2027) presso l'Università degli Studi di Padova.
 
-Lo standard di riferimento adottato per l'organizzazione e la regolamentazione delle attività è \textbf{ISO/IEC/IEEE 12207:1995}, il quale suddivide i processi del ciclo di vita del software in tre categorie principali:
+Lo standard di riferimento adottato per l'organizzazione e la regolamentazione delle attività è \textbf{ISO/IEC 12207:1995}, il quale suddivide i processi del ciclo di vita del software in tre categorie principali:
 \begin{itemize}[noitemsep]
     \item \textbf{Processi primari:} processi fondamentali attraverso i quali si realizza e si fornisce direttamente il prodotto software (\textit{Fornitura} e \textit{Sviluppo});
     \item \textbf{Processi di supporto:} processi trasversali che coadiuvano e garantiscono la qualità dei processi primari (\textit{Documentazione}, \textit{Gestione della Configurazione}, \textit{Gestione della Qualità}, \textit{Verifica} e \textit{Validazione});
@@ -162,7 +165,7 @@ Il capitolato \textbf{C9 -- SpecCheck}, proposto da \textbf{Zucchetti S.p.A.}, r
 \begin{enumerate}[noitemsep]
     \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid, PlantUML o XMI e schede descrittive in Markdown) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche, casi d'uso non coperti e requisiti non tracciati;
     \item \textbf{Da Specifiche dei Requisiti a Codice Sorgente:} analisi statica deterministica del codice tramite \term{Abstract Syntax Tree} (\term{AST}) e inferenza comportamentale per verificare che l'implementazione soddisfi effettivamente i requisiti specificati;
-    \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso un'interfaccia interattiva da terminale (\term{TUI}) e una dashboard web aggiornata in tempo reale.
+    \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso una dashboard testuale da terminale (\term{TUI}) e una dashboard grafica in formato HTML.
 \end{enumerate}
 
 L'architettura del prodotto separa nettamente il ragionamento probabilistico degli \term{LLM} (inclusi \term{Small Language Models} locali come Gemma 4 e Qwen 3.8) dall'esecuzione deterministica affidata a \textit{tool} esterni e pipeline \term{RAG} ibride, assicurando affidabilità, determinismo e riproducibilità.
@@ -192,7 +195,7 @@ Le regole di gestione e utilizzo del Glossario sono le seguenti:
 
 \subsubsection{Riferimenti informativi}
 \begin{itemize}[noitemsep]
-    \item \textbf{Standard ISO/IEC/IEEE 12207:1995:} \textit{Information technology -- Software life cycle processes} \\
+    \item \textbf{Standard ISO/IEC 12207:1995:} \textit{Information technology -- Software life cycle processes} \\
     \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf}
     \item \textbf{Standard ISO/IEC 25010:} \textit{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model}, che sostituisce ISO/IEC 9126 ed è il modello adottato dal Piano di Qualifica
     \item \textbf{Glossario di progetto:} consultabile online sul sito della documentazione del gruppo \\
@@ -229,8 +232,8 @@ Il processo di fornitura regola il rapporto del gruppo con il proponente \textbf
 L'\textbf{Analista} redige l'\textit{Analisi dei Requisiti} con la procedura in quattro fasi della decisione D~8.3: prima stesura, revisione collettiva in riunione interna, validazione con il referente del proponente, colloquio con il committente prima della RTB. Il documento segue le regole seguenti.
 \begin{itemize}[noitemsep]
     \item \textbf{Oggetto:} casi d'uso e requisiti descrivono il prodotto finale; i limiti del PoC si dichiarano in \texttt{docs/stato\_poc.md} della repository \texttt{SpecCheck}.
-    \item \textbf{Casi d'uso:} schede secondo la sezione~\ref{sec:schede}; un diagramma per ogni caso d'uso con relazioni, coerente con le inclusioni e le estensioni della scheda.
-    \item \textbf{Fonti:} ogni requisito cita almeno una fonte tra caso d'uso, codice del capitolato (\texttt{Cap. RO-n}, \texttt{Cap. CV-n}, \texttt{Cap. OPZ-n}), decisione del proponente (\texttt{VE AAAA/MM/GG.n}) e assunzione (\texttt{An}). Un requisito obbligatorio cita il capitolato o una decisione del proponente.
+    \item \textbf{Casi d'uso:} ogni scheda riporta attori, precondizioni, postcondizioni, scenario principale, scenari alternativi, scenari di errore, inclusioni ed estensioni. Uno scenario alternativo porta sempre alle postcondizioni dello scenario principale; uno scenario che termina senza raggiungerle è uno scenario di errore e cita i casi d'uso collegati. La relazione \texttt{extend} non modella errori: ogni estensione compare tra gli scenari alternativi del caso d'uso base con il proprio punto di estensione (UML 2.5.1). Un caso d'uso descrive un obiettivo dell'attore: passi interni del sistema, varianti di formato e modalità di avvio non sono casi d'uso separati. Una precondizione si dà per vera: nessuno scenario di errore la ricontrolla. Un codice \texttt{UC-NN} non si riusa e non si rinumera. Ogni macro-area e ogni caso d'uso hanno un diagramma, coerente con le inclusioni e le estensioni della scheda; il sorgente PlantUML (\texttt{.puml}) è conservato nella cartella dell'immagine \texttt{.png}. Diagrammi e schede usati come ingresso del Sidecar seguono invece la sezione~\ref{sec:schede}.
+    \item \textbf{Fonti:} ogni requisito cita almeno una fonte tra caso d'uso, codice del capitolato (\texttt{Cap. RO-n}, \texttt{Cap. CV-n}, \texttt{Cap. OPZ-n}), decisione del proponente (\texttt{VE AAAA/MM/GG.n}), assunzione (\texttt{An}) e \textit{Interna}, per le scelte del gruppo. Un requisito obbligatorio cita il capitolato o una decisione del proponente; la sola fonte \textit{Interna} è ammessa per i requisiti desiderabili e opzionali.
     \item \textbf{Assunzioni:} un punto non chiarito dal capitolato diventa un'assunzione numerata da portare al proponente; quando viene confermata o smentita si aggiornano i requisiti che la citano.
     \item \textbf{Forma:} una sola proprietà verificabile per requisito, espressa con «deve»; i requisiti di qualità indicano la caratteristica ISO/IEC 25010.
     \item \textbf{Attributi:} codice \texttt{R[F|Q|P|V]-NN} mai riusato, priorità (\texttt{OB}, \texttt{DE}, \texttt{OP}), consegna (\texttt{PoC}, \texttt{MVP}, \texttt{Succ.}) e metodo di verifica (\texttt{T}, \texttt{D}, \texttt{I}, \texttt{A}). Ogni requisito ha un test di accettazione nel \textit{Piano di Qualifica}.
@@ -374,7 +377,6 @@ Il flusso operativo di manutenzione ricalca integralmente la procedura di stesur
 Il gruppo mantiene due repository nell'organizzazione GitHub \texttt{0x06tudio}:
 \begin{itemize}[noitemsep]
     \item \texttt{docs}: sorgenti LaTeX, PDF pubblicati e generatore del sito della documentazione (sezioni~\ref{sec:struttura-doc} e~\ref{sec:flusso});
-    \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{skills/}, \texttt{commands/}, \texttt{plugins/}, \texttt{tools/} (componenti \term{OpenCode}), \texttt{prototype/} (\term{Sidecar} Python, test, dataset e progetti di collaudo), \texttt{scripts/} (installer e wrapper del sidecar) e \texttt{docs/} (manuale utente, manuale di estensione, stato del \term{PoC}).
     \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{commands/\allowbreak{}}, \texttt{skills/\allowbreak{}}, \texttt{plugins/\allowbreak{}}, \texttt{tools/\allowbreak{}} (componenti \term{OpenCode}, con la stessa struttura di \texttt{.opencode/\allowbreak{}} in cui li copia l'installer), \texttt{scripts/\allowbreak{}} (installer e avvio del sidecar), \texttt{sidecar/\allowbreak{}} (il \term{Sidecar} Python, che contiene solo il prodotto), \texttt{tests/\allowbreak{}} (test automatici), \texttt{toy-projects/\allowbreak{}} (progetti di collaudo e convertitore del corpus eANCI) e \texttt{docs/\allowbreak{}} (manuale utente, manuale di estensione, stato del \term{PoC}).
 \end{itemize}
 
