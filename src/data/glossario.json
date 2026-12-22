@@ -112,6 +112,10 @@
     "definizione": "Chi ordina qualcosa, vaglia le proposte e le espone ai fornitori."
   },
   {
+    "termine": "Complessità ciclomatica",
+    "definizione": "Numero di cammini linearmente indipendenti nel flusso di controllo di una funzione; più è alto, più la funzione è difficile da testare e da mantenere."
+  },
+  {
     "termine": "Context window",
     "definizione": "Quantità massima di testo (misurata in token) che un modello linguistico può considerare in una singola richiesta."
   },
@@ -122,6 +126,10 @@
   {
     "termine": "Controllo di versione",
     "definizione": "Quali specifiche parti della loro storia individuale ci interessa (es. l'ultima versione, quella precedente, ecc..)."
+  },
+  {
+    "termine": "Conventional Commits",
+    "definizione": "Convenzione per i messaggi di commit nella forma tipo(ambito): descrizione, adottata nella repository SpecCheck."
   },
   {
     "termine": "CPI (Cost Performance Index)",
@@ -196,6 +204,14 @@
     "definizione": "Spiega ogni termine specializzato del dominio di progetto."
   },
   {
+    "termine": "Gold plating",
+    "definizione": "Requisito che non deriva da alcun caso d'uso; SpecCheck lo segnala come requisito non giustificato."
+  },
+  {
+    "termine": "Ground truth",
+    "definizione": "Insieme degli esiti attesi, fissati prima della prova, con cui si confrontano i risultati di uno strumento per misurarne l'accuratezza."
+  },
+  {
     "termine": "Handshake",
     "definizione": "Scambio iniziale con cui due componenti verificano la compatibilità delle versioni del protocollo."
   },
@@ -244,6 +260,10 @@
     "definizione": "Protocollo leggero di chiamata di procedure remote che scambia messaggi in formato JSON."
   },
   {
+    "termine": "JSONL (JSON Lines)",
+    "definizione": "Formato di testo con un oggetto JSON per riga; SpecCheck lo usa per esportare un record per caso d'uso."
+  },
+  {
     "termine": "Kanban Board",
     "definizione": "Bacheca che rappresenta le attività come schede organizzate in colonne per stato di avanzamento."
   },
@@ -286,6 +306,10 @@
   {
     "termine": "Modello",
     "definizione": "Un insieme di specifiche che descrivono un fenomeno di interesse (astratto/concreto) in modo oggettivo, non dipendente dall'osservatore e dimostrato corretto empiricamente o per teorema."
+  },
+  {
+    "termine": "Mutation testing",
+    "definizione": "Tecnica che introduce piccole modifiche artificiali (mutanti) nel codice e misura quante di esse la suite di test riesce a rilevare."
   },
   {
     "termine": "MVP (Minimum Viable Product)",
@@ -348,6 +372,10 @@
     "definizione": "Ruolo che definisce l'architettura del prodotto e i contratti tra i suoi componenti."
   },
   {
+    "termine": "Progetto di collaudo",
+    "definizione": "Progetto software esistente, con casi d'uso, requisiti e codice, su cui il gruppo verifica il funzionamento di SpecCheck; per il PoC sono eANCI e un sottoinsieme di iTrust."
+  },
+  {
     "termine": "Programmatore",
     "definizione": "Ruolo che realizza il codice e i relativi test secondo le norme di codifica."
   },
@@ -356,12 +384,20 @@
     "definizione": "Attacco che inserisce istruzioni malevole nei testi elaborati dal modello per deviarne il comportamento."
   },
   {
+    "termine": "Proponente",
+    "definizione": "Azienda che propone il capitolato e segue il gruppo durante il progetto; per SpecCheck è Zucchetti S.p.A."
+  },
+  {
     "termine": "Prototipo",
     "definizione": "Per provare e scegliere soluzioni, usa e getta o per incrementi."
   },
   {
     "termine": "Pull Request (PR)",
     "definizione": "Richiesta di integrare le modifiche di un branch nel branch principale, soggetta a revisione e approvazione prima del merge."
+  },
+  {
+    "termine": "Punto di estensione",
+    "definizione": "Passo di un caso d'uso in cui, al verificarsi di una condizione, si innesta un caso d'uso che lo estende."
   },
   {
     "termine": "PV (Planned Value)",
@@ -410,6 +446,14 @@
   {
     "termine": "SBOM (Software Bill of Materials)",
     "definizione": "Elenco dei componenti software contenuti in un artefatto."
+  },
+  {
+    "termine": "Scenario alternativo",
+    "definizione": "Variante dello scenario principale di un caso d'uso che porta comunque alle sue postcondizioni."
+  },
+  {
+    "termine": "Scenario di errore",
+    "definizione": "Situazione in cui un caso d'uso termina senza raggiungere le postcondizioni dello scenario principale."
   },
   {
     "termine": "SemVer (versionamento semantico)",
@@ -504,6 +548,14 @@
     "definizione": "Insieme coordinato di strumenti (skill, tool, comandi, plugin, sidecar) che compongono il prodotto."
   },
   {
+    "termine": "Toy project",
+    "definizione": "Progetto di dimensioni ridotte usato come banco di prova; nel progetto SpecCheck indica i progetti di collaudo."
+  },
+  {
+    "termine": "Traccia pendente",
+    "definizione": "Collegamento che un requisito dichiara verso un caso d'uso non presente nel modello acquisito."
+  },
+  {
     "termine": "Tracciabilità",
     "definizione": "Possibilità di collegare ogni caso d'uso ai requisiti e al codice che lo realizzano, e viceversa."
   },
@@ -530,6 +582,14 @@
   {
     "termine": "Verificatore",
     "definizione": "Ruolo di progetto incaricato di eseguire le attività di verifica statica e dinamica sugli artefatti prodotti, accertandone la conformità alle norme e agli obiettivi di qualità."
+  },
+  {
+    "termine": "Versione mozzata",
+    "definizione": "Copia della versione sana di un progetto di collaudo da cui sono rimossi alcuni casi d'uso e requisiti, così da ottenere errori prevedibili."
+  },
+  {
+    "termine": "Versione sana",
+    "definizione": "Versione di un progetto di collaudo priva di difetti noti: ogni caso d'uso è coperto dai requisiti e ogni requisito deriva da un caso d'uso."
   },
   {
     "termine": "Vibe Coding",
