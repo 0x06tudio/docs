@@ -1,0 +1,22 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase "UC-39: Analisi strutturale del\ncodice sorgente e comprensione\ndel comportamento" as UC39
+  usecase "UC-40: Verifica di conformità\ndel codice ai requisiti" as UC40
+}
+S -- UC39
+S -- UC40
+UC40 ..> UC39 : <<include>>
+UC39 -- A
+UC40 -- A
+@enduml

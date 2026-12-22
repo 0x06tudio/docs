@@ -1,0 +1,16 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+rectangle "SpecCheck\n" {
+  usecase "UC-38: Diagnostica operativa\n(Health Check) della Toolchain\nnell'Harness" as UC38
+}
+S -- UC38
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase "UC-01: Acquisizione dei casi\nd'uso" as UC01
+  usecase "UC-23: Verifica tra casi d'uso\ne requisiti" as UC23
+  usecase "UC-36: Orchestrazione di una\npipeline completa di verifica\nend-to-end" as UC36
+  usecase "UC-40: Verifica di conformità\ndel codice ai requisiti" as UC40
+}
+S -- UC01
+S -- UC23
+S -- UC36
+S -- UC40
+UC36 ..> UC01 : <<include>>
+UC36 ..> UC23 : <<include>>
+UC36 ..> UC40 : <<include>>
+UC23 -- A
+UC36 -- A
+UC40 -- A
+@enduml

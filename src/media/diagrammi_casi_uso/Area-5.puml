@@ -1,0 +1,33 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+rectangle "SpecCheck\n" {
+  usecase UC45 as "UC-45: Visualizzazione dello
+stato di avanzamento e della
+copertura sulla Dashboard
+testuale
+--
+**extension points**
+Consultazione riepilogo (passo 4)"
+  usecase "UC-46: Ispezione del dettaglio\ndi copertura e delle\ndiscrepanze" as UC46
+  usecase UC47 as "UC-47: Consultazione della
+Dashboard grafica in formato
+HTML
+--
+**extension points**
+Consultazione panoramica (passo 4)"
+}
+S -- UC45
+S -- UC46
+S -- UC47
+UC45 <.. UC46 : <<extend>>
+UC47 <.. UC46 : <<extend>>
+@enduml

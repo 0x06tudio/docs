@@ -1,0 +1,50 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase "UC-01: Acquisizione dei casi\nd'uso" as UC01
+  usecase UC07 as "UC-07: Acquisizione
+sperimentale di diagramma dei
+Casi d'Uso in formato PNG
+--
+**extension points**
+Segnalazione dubbi (passo 4)"
+  usecase UC10 as "UC-10: Verifica di completezza
+e coerenza semantica delle
+specifiche
+--
+**extension points**
+Presentazione resoconto (passo 4)"
+  usecase "UC-13: Risoluzione guidata di\nambiguità o incompletezze\nnelle specifiche" as UC13
+}
+S -- UC01
+S -- UC07
+S -- UC10
+S -- UC13
+UC07 ..> UC01 : <<include>>
+UC13 ..> UC01 : <<include>>
+UC07 <.. UC13 : <<extend>>
+note on link
+Condizione: {la trascrizione
+contiene elementi annotati come
+dubbi}
+Punto di estensione: Segnalazione dubbi
+end note
+UC10 <.. UC13 : <<extend>>
+note on link
+Condizione: {il controllo rileva
+ambiguità o incompletezze}
+Punto di estensione: Presentazione resoconto
+end note
+UC07 -- A
+UC13 -- A
+@enduml

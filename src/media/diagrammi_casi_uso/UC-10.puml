@@ -1,0 +1,31 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 18
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase UC10 as "UC-10: Verifica di completezza
+e coerenza semantica delle
+specifiche
+--
+**extension points**
+Presentazione resoconto (passo 4)"
+  usecase "UC-13: Risoluzione guidata di\nambiguità o incompletezze\nnelle specifiche" as UC13
+}
+S -- UC10
+S -- UC13
+UC10 <.. UC13 : <<extend>>
+note on link
+Condizione: {il controllo rileva
+ambiguità o incompletezze}
+Punto di estensione: Presentazione resoconto
+end note
+UC13 -- A
+@enduml
