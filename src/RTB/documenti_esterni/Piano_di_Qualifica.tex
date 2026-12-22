@@ -87,10 +87,10 @@
     \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{0.92\textwidth}{|c|C|}
         \hline
-        \textbf{Versione} & 0.5.3 \\ \hline
+        \textbf{Versione} & 0.5.4 \\ \hline
         \textbf{Stato} & Bozza \\ \hline
         \textbf{Uso} & Esterno \\ \hline
-        \textbf{Committente} & Zucchetti S.p.A. \\ \hline
+        \textbf{Proponente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
         \textbf{Redattori} & Davide Colabove, Catalin Chirilov \\ \hline
         \textbf{Verificatori} & Pietro Brocadello \\ \hline
@@ -102,10 +102,12 @@
 % REGISTRO DELLE MODIFICHE
 % ==============================================================================
 \section*{Registro delle modifiche}
+\addtocounter{table}{-1}
 \begin{longtable}{|P{1.3cm}|P{2.2cm}|P{3.0cm}|P{2.6cm}|P{4.5cm}|}
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.5.4 & 2026/12/22 & Davide Colabove & / & Correzione numerazione delle tabelle. \\ \hline
     0.5.3 & 2026/12/22 & Davide Colabove & / & Allineati i test di accettazione all'Analisi dei Requisiti 0.9.4 (97 requisiti): divisi quelli dei requisiti divisi, aggiunti i nuovi, rimossi \req{TA-RF-38}, \req{TA-RF-39}, \req{TA-RF-42}, \req{TA-RF-48} e \req{TA-RV-06}; aggiunte le prove manuali del 2026/12/22; aggiornati riferimenti, stato dei test e MP-11 (Gulpease). \\ \hline
     0.5.2 & 2026/12/21 & Davide Colabove & Pietro Brocadello & Aggiornato MP-11 (Gulpease). \\ \hline
     0.5.1 & 2026/12/21 & Davide Colabove & Pietro Brocadello & Aggiunte MPD-12 e MPD-13. \\ \hline
@@ -341,8 +343,11 @@ I requisiti con consegna PoC non ancora superati vanno chiusi prima del colloqui
     \caption{Test di accettazione dei requisiti}\label{tab:test-accettazione}\\
     \hline
     \textbf{Test} & \textbf{Cons.} & \textbf{Criterio di accettazione} & \textbf{Evidenza alla RTB} & \textbf{Stato} \\ \hline
-    \endhead
-    \req{TA-RF-01} & PoC & Data una scheda Markdown in italiano e una in inglese, quando lo Sviluppatore le acquisisce, la rappresentazione intermedia contiene attori, precondizioni, flusso principale con passi numerati, flussi alternativi, postcondizioni e requisiti di qualità di entrambe. & IN: \texttt{test\_\allowbreak{}parse\_\allowbreak{}uc\_\allowbreak{}markdown\_\allowbreak{}extracts\_\allowbreak{}full\_\allowbreak{}structure}; IN: \texttt{test\_\allowbreak{}english\_\allowbreak{}markdown\_\allowbreak{}use\_\allowbreak{}case\_\allowbreak{}card} & Superato \\ \hline
+    \endfirsthead
+    \caption[]{Test di accettazione dei requisiti (segue)}\\
+    \hline
+    \textbf{Test} & \textbf{Cons.} & \textbf{Criterio di accettazione} & \textbf{Evidenza alla RTB} & \textbf{Stato} \\ \hline
+    \endhead    \req{TA-RF-01} & PoC & Data una scheda Markdown in italiano e una in inglese, quando lo Sviluppatore le acquisisce, la rappresentazione intermedia contiene attori, precondizioni, flusso principale con passi numerati, flussi alternativi, postcondizioni e requisiti di qualità di entrambe. & IN: \texttt{test\_\allowbreak{}parse\_\allowbreak{}uc\_\allowbreak{}markdown\_\allowbreak{}extracts\_\allowbreak{}full\_\allowbreak{}structure}; IN: \texttt{test\_\allowbreak{}english\_\allowbreak{}markdown\_\allowbreak{}use\_\allowbreak{}case\_\allowbreak{}card} & Superato \\ \hline
     \req{TA-RF-02} & PoC & Quando lo Sviluppatore esegue \texttt{init} in un progetto, \texttt{.speccheck/\allowbreak{}config.json} contiene i percorsi di casi d'uso e requisiti e la lingua. & CL: \texttt{test\_\allowbreak{}cli\_\allowbreak{}init\_\allowbreak{}is\_\allowbreak{}idempotent\_\allowbreak{}and\_\allowbreak{}protects\_\allowbreak{}existing\_\allowbreak{}config} & Superato \\ \hline
     \req{TA-RF-03} & PoC & Quando esiste già una configurazione e \texttt{init} è eseguito senza \texttt{--force}, il comando termina con errore e il file resta invariato. & CL: \texttt{test\_\allowbreak{}cli\_\allowbreak{}init\_\allowbreak{}is\_\allowbreak{}idempotent\_\allowbreak{}and\_\allowbreak{}protects\_\allowbreak{}existing\_\allowbreak{}config} & Superato \\ \hline
     \req{TA-RF-04} & PoC & Data una directory con file validi anche nelle sottodirectory, quando viene acquisita, tutti i casi d'uso sono presenti. & IN: \texttt{test\_\allowbreak{}directory\_\allowbreak{}merges\_\allowbreak{}diagram\_\allowbreak{}and\_\allowbreak{}cards\_\allowbreak{}and\_\allowbreak{}keeps\_\allowbreak{}going\_\allowbreak{}on\_\allowbreak{}errors}; Prova manuale del 2026/\allowbreak{}12/\allowbreak{}22: file in una sottodirectory di secondo livello acquisito & Superato \\ \hline
@@ -663,7 +668,7 @@ Le metriche di processo sono misurate alla chiusura dello Sprint 2 (2026/12/06),
         \req{MP-07} & ETC $= \text{EAC} - \text{AC} = 10.123$\,\texteuro{} & $\le 10.547$\,\texteuro & Accettabile \\ \hline
         \req{MP-08} & TEAC $=$ 2027/03/24 (SPI $= 1{,}00$) & $\le 1{,}05 \cdot T_{\text{pianificato}}$ & Ottimo \\ \hline
         \req{MP-10} & $100\%$ dei requisiti tracciati verso una fonte e $100\%$ dei casi d'uso tracciati verso un requisito & $100\%$ obbligatori & Ottimo \\ \hline
-        \req{MP-11} & AdR $54{,}4$, NdP $46{,}9$, PdP $49{,}8$, PdQ $44{,}2$ (misura del 2026/12/22) & $\ge 40$ & Accettabile \\ \hline
+        \req{MP-11} & AdR $54{,}4$, NdP $47{,}0$, PdP $49{,}8$, PdQ $44{,}2$ (misura del 2026/12/22) & $\ge 40$ & Accettabile \\ \hline
     \end{tabularx}
     \caption{Metriche di processo misurate alla RTB.}
     \label{tab:metriche-processo-rtb}
