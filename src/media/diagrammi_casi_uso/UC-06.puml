@@ -4,13 +4,13 @@ skinparam dpi 200
 skinparam defaultFontName Inter
 skinparam shadowing false
 left to right direction
-skinparam ranksep 25
-skinparam nodesep 18
+skinparam ranksep 22
+skinparam nodesep 16
 skinparam noteBackgroundColor white
 skinparam noteBorderColor #555555
 actor "Sviluppatore" as S
 rectangle "SpecCheck\n" {
-  usecase "UC-27: Installazione e\nregistrazione unitaria della\nToolchain nell'Harness" as UC27
+  usecase "UC-06: Consultazione e\nispezione delle\nspecifiche acquisite" as UC06
 }
-S -- UC27
+S -- UC06
 @enduml

@@ -4,33 +4,33 @@ skinparam dpi 200
 skinparam defaultFontName Inter
 skinparam shadowing false
 left to right direction
-skinparam ranksep 25
-skinparam nodesep 18
+skinparam ranksep 22
+skinparam nodesep 16
 skinparam noteBackgroundColor white
 skinparam noteBorderColor #555555
 actor "Sviluppatore" as S
 actor "LLM / Agente AI" as A
 rectangle "SpecCheck\n" {
-  usecase "UC-17: Acquisizione delle\nspecifiche dei requisiti" as UC17
-  usecase "UC-39: Analisi strutturale del\ncodice sorgente e comprensione\ndel comportamento" as UC39
-  usecase UC40 as "UC-40: Verifica di conformità
-del codice ai requisiti
+  usecase "UC-08: Acquisizione delle specifiche\ndei requisiti" as UC08
+  usecase "UC-16: Analisi strutturale del\ncodice sorgente e comprensione del\ncomportamento" as UC16
+  usecase UC17 as "UC-17: Verifica di conformità del
+codice ai requisiti
 --
 **extension points**
 Registrazione esiti (passo 7)"
-  usecase "UC-41: Rilevazione di porzioni\ndi codice non tracciate da\nspecifiche" as UC41
-  usecase "UC-43: Gestione e tracciamento\ndelle non conformità rilevate" as UC43
-  usecase "UC-46: Ispezione del dettaglio\ndi copertura e delle\ndiscrepanze" as UC46
+  usecase "UC-18: Rilevazione di porzioni di\ncodice non tracciate da specifiche" as UC18
+  usecase "UC-19: Gestione e tracciamento delle\nnon conformità rilevate" as UC19
+  usecase "UC-21: Ispezione del dettaglio di\ncopertura e delle discrepanze" as UC21
 }
-S -- UC39
-S -- UC40
-S -- UC43
-S -- UC46
-UC40 ..> UC17 : <<include>>
-UC40 ..> UC39 : <<include>>
-UC43 ..> UC46 : <<include>>
-UC40 <.. UC41 : <<extend>>
-UC39 -- A
-UC40 -- A
-UC41 -- A
+S -- UC16
+S -- UC17
+S -- UC19
+S -- UC21
+UC17 ..> UC08 : <<include>>
+UC17 ..> UC16 : <<include>>
+UC19 ..> UC21 : <<include>>
+UC17 <.. UC18 : <<extend>>
+A -- UC16
+A -- UC17
+A -- UC18
 @enduml

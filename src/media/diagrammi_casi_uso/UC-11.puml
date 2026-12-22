@@ -4,15 +4,13 @@ skinparam dpi 200
 skinparam defaultFontName Inter
 skinparam shadowing false
 left to right direction
-skinparam ranksep 25
-skinparam nodesep 18
+skinparam ranksep 22
+skinparam nodesep 16
 skinparam noteBackgroundColor white
 skinparam noteBorderColor #555555
 actor "Sviluppatore" as S
-actor "LLM / Agente AI" as A
 rectangle "SpecCheck\n" {
-  usecase "UC-31: Generazione di un\ndocumento di pianificazione\nguidato dai Casi d'Uso" as UC31
+  usecase "UC-11: Installazione e\nregistrazione unitaria\ndella Toolchain\nnell'Harness" as UC11
 }
-S -- UC31
-UC31 -- A
+S -- UC11
 @enduml

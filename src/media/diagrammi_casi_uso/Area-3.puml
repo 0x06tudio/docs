@@ -4,35 +4,35 @@ skinparam dpi 200
 skinparam defaultFontName Inter
 skinparam shadowing false
 left to right direction
-skinparam ranksep 25
-skinparam nodesep 18
+skinparam ranksep 22
+skinparam nodesep 16
 skinparam noteBackgroundColor white
 skinparam noteBorderColor #555555
 actor "Sviluppatore" as S
 actor "LLM / Agente AI" as A
 rectangle "SpecCheck\n" {
-  usecase "UC-01: Acquisizione dei casi\nd'uso" as UC01
-  usecase "UC-23: Verifica tra casi d'uso\ne requisiti" as UC23
-  usecase "UC-27: Installazione e\nregistrazione unitaria della\nToolchain nell'Harness" as UC27
-  usecase "UC-31: Generazione di un\ndocumento di pianificazione\nguidato dai Casi d'Uso" as UC31
-  usecase "UC-36: Orchestrazione di una\npipeline completa di verifica\nend-to-end" as UC36
-  usecase "UC-38: Diagnostica operativa\n(Health Check) della Toolchain\nnell'Harness" as UC38
-  usecase "UC-40: Verifica di conformità\ndel codice ai requisiti" as UC40
-  usecase "UC-51: Disinstallazione della\nToolchain dall'Harness" as UC51
+  usecase "UC-01: Acquisizione dei casi d'uso" as UC01
+  usecase "UC-09: Verifica tra casi d'uso e\nrequisiti" as UC09
+  usecase "UC-11: Installazione e registrazione\nunitaria della Toolchain\nnell'Harness" as UC11
+  usecase "UC-12: Disinstallazione della\nToolchain dall'Harness" as UC12
+  usecase "UC-13: Generazione di un documento\ndi pianificazione guidato dai Casi\nd'Uso" as UC13
+  usecase "UC-14: Orchestrazione di una\npipeline completa di verifica end-\nto-end" as UC14
+  usecase "UC-15: Diagnostica operativa (Health\nCheck) della Toolchain nell'Harness" as UC15
+  usecase "UC-17: Verifica di conformità del\ncodice ai requisiti" as UC17
 }
 S -- UC01
-S -- UC23
-S -- UC27
-S -- UC31
-S -- UC36
-S -- UC38
-S -- UC40
-S -- UC51
-UC36 ..> UC01 : <<include>>
-UC36 ..> UC23 : <<include>>
-UC36 ..> UC40 : <<include>>
-UC23 -- A
-UC31 -- A
-UC36 -- A
-UC40 -- A
+S -- UC09
+S -- UC11
+S -- UC12
+S -- UC13
+S -- UC14
+S -- UC15
+S -- UC17
+UC14 ..> UC01 : <<include>>
+UC14 ..> UC09 : <<include>>
+UC14 ..> UC17 : <<include>>
+UC09 -- A
+UC13 -- A
+UC14 -- A
+UC17 -- A
 @enduml

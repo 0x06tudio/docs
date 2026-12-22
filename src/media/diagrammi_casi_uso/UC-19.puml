@@ -1,0 +1,19 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 22
+skinparam nodesep 16
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+rectangle "SpecCheck\n" {
+  usecase "UC-19: Gestione e\ntracciamento delle non\nconformità rilevate" as UC19
+  usecase "UC-21: Ispezione del\ndettaglio di copertura\ne delle discrepanze" as UC21
+}
+S -- UC19
+S -- UC21
+UC19 ..> UC21 : <<include>>
+@enduml

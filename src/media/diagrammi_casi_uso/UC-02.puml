@@ -4,13 +4,13 @@ skinparam dpi 200
 skinparam defaultFontName Inter
 skinparam shadowing false
 left to right direction
-skinparam ranksep 25
-skinparam nodesep 18
+skinparam ranksep 22
+skinparam nodesep 16
 skinparam noteBackgroundColor white
 skinparam noteBorderColor #555555
 actor "Sviluppatore" as S
 rectangle "SpecCheck\n" {
-  usecase "UC-02: Inizializzazione\ndell'ambiente di specifica nel\nprogetto" as UC02
+  usecase "UC-02: Inizializzazione\ndell'ambiente di specifica\nnel progetto" as UC02
 }
 S -- UC02
 @enduml
