@@ -41,9 +41,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Piano di Progetto}
 \newcommand{\DocSubtitle}{Capitolato C9 -- SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.2.1}
+\newcommand{\DocVersion}{0.2.2}
 \newcommand{\DocStatus}{Bozza}
-\newcommand{\DocDate}{2026/12/21}
+\newcommand{\DocDate}{2026/12/22}
 \newcommand{\DocUsage}{Esterno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio \\ Zucchetti S.p.A. \\ Prof. Tullio Vardanega \\ Prof. Riccardo Cardin}
 % ==============================================================================
@@ -126,7 +126,7 @@
         \textbf{Stato} & \DocStatus \\ \hline
         \textbf{Data ultimo aggiornamento} & \DocDate \\ \hline
         \textbf{Uso} & \DocUsage \\ \hline
-        \textbf{Committente} & Zucchetti S.p.A. \\ \hline
+        \textbf{Proponente} & Zucchetti S.p.A. \\ \hline
         \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
         \textbf{Redattori} & Catalin Chirilov, Pietro Brocadello, Davide Colabove \\ \hline
         \textbf{Verificatori} & Nicolò Beltrame, Davide Colabove, Catalin Chirilov, Andrea Maggio, Pietro Brocadello, Alberto Cavalletto \\ \hline
@@ -142,6 +142,7 @@
     \hline
     \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
     \endhead
+    0.2.2 & 2026/12/22 & Catalin Chirilov & / & Aggiornata la descrizione dell'Analisi dei Requisiti nello Sprint 3. Aggiunta allo Sprint 4 la revisione dei casi d'uso e dei requisiti. Aggiornato il riferimento alle Norme di Progetto. Corretto il ruolo di Zucchetti S.p.A. nella tabella informativa \\ \hline
     0.2.1 & 2026/12/21 & Davide Colabove & / & Corrette le date di fine degli Sprint 3 e 4; aggiornati il prospetto degli sprint, il controllo economico al 2026/12/20, il rischio RA3 e le attività dello Sprint 3 secondo il verbale esterno del 2026/12/18; impostate attività e rischi dello Sprint 4 \\ \hline
     0.2.0 & 2026/12/19 & Pietro Brocadello & Davide Colabove & Inserita sezione 5.2.4; aggiornate le sezioni 1.3; 2.9, 2.10, 2.11 e 2.12; 3; 4.1, 4.3, 4.4, 4.5, 4.6 e 4.7; 5.2.3; 6 \\ \hline
     0.1.3 & 2026/12/11 & Catalin Chirilov & Pietro Brocadello & Calcolo delle ore e dei costi del preventivo dello Sprint 3 e stesura delle relative sezioni su attività, decisioni apprese e rischi attesi (Sezione 4.2.3) \\ \hline
@@ -180,9 +181,9 @@ Ogni parola presente nel Glossario viene segnata alla prima occorrenza come segu
     \item \term{Capitolato} C9 -- SpecCheck -- Zucchetti S.p.A.: \\
     \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf} \\
     Ultima consultazione: 2026/12/17;
-    \item Norme di Progetto (versione 0.5.0): \\
-    \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/norme_di_progetto.pdf} \\
-    Ultima consultazione: 2026/12/19.
+    \item Norme di Progetto (versione 0.5.2): \\
+        \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/norme_di_progetto.pdf} \\
+        Ultima consultazione: 2026/12/22.
 \end{itemize}
 
 \subsubsection{Riferimenti informativi}
@@ -469,7 +470,7 @@ Il preventivo iniziale, già definito nel documento menzionato precedentemente, 
 \caption{Ore per ciascun ruolo e calcolo dei costi totali}
 \end{table}
 
-La data di consegna prevista per la RTB era il 2026/12/18. La candidatura è stata spostata al \tbd{2026/12/GG} per allineare i documenti alla ristrutturazione della repository SpecCheck e alle versioni sana e mozzata dei progetti di collaudo, introdotte nello Sprint 3.
+La data di consegna prevista per la RTB era il 2026/12/18. La candidatura è stata spostata al \tbd{2027/01/GG} per allineare i documenti alla ristrutturazione della repository SpecCheck, alle versioni sana e mozzata dei progetti di collaudo introdotte nello Sprint 3 e alla revisione dell'\textit{Analisi dei Requisiti}, mentre il colloquio RTB è stato posticipato alla settimana del \tbd{2027/01/18--22}.
 
 \subsection{Attività previste per la RTB}
 Le attività previste per la RTB (Requirements and Technology Baseline) sono riassunte nella seguente tabella:
@@ -521,8 +522,8 @@ Il calendario riprende quello del Preventivo dei costi e degli impegni orari e t
     \textbf{Milestone} & \textbf{Data} & \textbf{Prodotti} \\ \hline
     Candidatura al capitolato C9 & 2026/11/06 & Documenti di candidatura \\ \hline
     Inizio dell'analisi e dello studio delle tecnologie & 2026/11/09 & Studi tecnologici \\ \hline
-    Candidatura alla RTB & \tbd{2026/12/GG} (prevista 2026/12/18) & Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto, Glossario, PoC \\ \hline
-    Colloquio RTB & \tbd{circa 2027/01/11} & -- \\ \hline
+    Candidatura alla RTB & \tbd{2027/01/GG} (prevista 2026/12/18) & Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto, Glossario, PoC \\ \hline
+    Colloquio RTB & \tbd{2027/01/18--22} (previsto 2027/01/11) & -- \\ \hline
     Candidatura alla PB & 2027/03/12 & Specifica Tecnica, MVP, Manuale Utente, manuale di estensione \\ \hline
     Colloquio PB e consegna finale & 2027/03/24 & -- \\ \hline
 \end{tabularx}
@@ -541,9 +542,9 @@ Le ore degli sprint dal 4 al 10 sono una proposta da confermare all'inizio di ci
     1 & 2026/11/09 -- 2026/11/22 & Avvio, repository, sito, Glossario, inizio Norme di Progetto & 29 (cons.) \\ \hline
     2 & 2026/11/23 -- 2026/12/06 & Studi tecnologici, dataset eANCI, repository SpecCheck, prime stesure RTB & 40 (cons.) \\ \hline
     3 & 2026/12/07 -- 2026/12/20 & PoC e ristrutturazione della repository SpecCheck, documenti RTB, revisione con il proponente & 74 (cons.) \\ \hline
-    4 & 2026/12/21 -- 2027/01/03 & Candidatura RTB, correzioni dei documenti; festività & \tbd{30} \\ \hline
-    5 & 2027/01/04 -- 2027/01/17 & Colloquio RTB, incontro con il proponente su assunzioni ed errori marcati, avvio della Specifica Tecnica & \tbd{40} \\ \hline
-    6 & 2027/01/18 -- 2027/01/31 & Specifica Tecnica, estrattore del codice Java, benchmark requisiti $\rightarrow$ codice & \tbd{45} \\ \hline
+    4 & 2026/12/21 -- 2027/01/03 & Correzioni e allineamento dei documenti RTB, preparazione candidatura; festività & \tbd{30} \\ \hline
+    5 & 2027/01/04 -- 2027/01/17 & Candidatura RTB, incontro con il proponente su assunzioni ed errori marcati, avvio della Specifica Tecnica & \tbd{40} \\ \hline
+    6 & 2027/01/18 -- 2027/01/31 & Colloquio RTB, Specifica Tecnica, estrattore del codice Java, benchmark requisiti $\rightarrow$ codice & \tbd{45} \\ \hline
     7 & 2027/02/01 -- 2027/02/14 & Verifica requisiti $\rightarrow$ codice con LLM, stato «non giudicato» & \tbd{45} \\ \hline
     8 & 2027/02/15 -- 2027/02/28 & Dashboard completa, stato persistente, misure con modelli grandi e piccoli & \tbd{90} \\ \hline
     9 & 2027/03/01 -- 2027/03/14 & Manuali, test di accettazione, validazione con il proponente, candidatura PB & \tbd{95} \\ \hline
@@ -893,7 +894,7 @@ Le attività da svolgere e le decisioni operative apprese dal \vint{2026}{12}{07
 \begin{itemize}[noitemsep]
     \item Completamento dei documenti della baseline RTB in vista della candidatura:
     \begin{itemize}[noitemsep]
-        \item \textit{Analisi dei Requisiti} (\issue{105}): casi d'uso delle cinque aree con i diagrammi delle aree 1--3, requisiti con consegna e metodo di verifica, decisioni del proponente, assunzioni e tracciamento;
+        \item \textit{Analisi dei Requisiti} (\issue{105}): casi d'uso delle cinque aree con i relativi diagrammi, requisiti con consegna e metodo di verifica, decisioni del proponente, assunzioni e tracciamento;
         \item \textit{Piano di Qualifica} (\issue{104}): progetti di collaudo eANCI e iTrust con le versioni sana e mozzata, obiettivi di qualità del prodotto, test di accettazione e cruscotto della RTB;
         \item \textit{Piano di Progetto} (\issue{106}): consuntivo dello Sprint 3, modello di sviluppo, prospetto degli sprint e rischi;
         \item \textit{Norme di Progetto} (\issue{108}): standard dei casi d'uso, gestione della configurazione, processi primari e organizzativi, norme sui progetti di collaudo e sull'uso di LLM nello sviluppo (decisione D\,12.3, \issue{113});
@@ -1011,8 +1012,9 @@ Lo sprint ha portato a termine il consolidamento della documentazione RTB e lo s
 
 Le attività da svolgere e le decisioni operative apprese dal \vest{2026}{12}{18} sono:
 \begin{itemize}[noitemsep]
-    \item Candidatura alla RTB: verifica e approvazione delle versioni finali di Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario, lettera di presentazione e merge dei branch su \texttt{main};
+    \item Preparazione della candidatura alla RTB: verifica e approvazione delle versioni finali di Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario, lettera di presentazione e merge dei branch su \texttt{main};
     \item Merge su \texttt{main} della ristrutturazione della repository SpecCheck e nuova dimostrazione in OpenCode del plugin attuale;
+    \item Revisione dei casi d'uso e dei requisiti dell'\textit{Analisi dei Requisiti}: accorpamento di passi interni e doppioni, distinzione tra scenari alternativi e scenari di errore secondo le indicazioni del Prof. Cardin (annuncio del 2026/12/12), nuovi diagrammi, divisione dei requisiti che univano più proprietà e allineamento di \textit{Piano di Qualifica} e \textit{Norme di Progetto};
     \item Archiviazione del verbale esterno del 2026/12/18 firmato dal referente (decisione D\,8.1);
     \item Preparazione del prossimo incontro con il proponente: un ulteriore progetto di collaudo con errori marcati e una proposta di perimetro per la skill di confronto tra casi d'uso.
 \end{itemize}
@@ -1121,6 +1123,6 @@ Alla chiusura di ogni sprint il Responsabile confronta preventivo e consuntivo c
 \caption{Andamento economico per sprint}
 \end{table}
 
-Al 2026/12/06 lo scostamento cumulato era dello 0,7\%, con CPI $= 0{,}99$ e SPI $= 1{,}00$. Al 2026/12/20 il consuntivo cumulato è di 2.975\,\texteuro{} contro 3.020\,\texteuro{} preventivati (scostamento $-1{,}5\%$); considerando concluse le attività dei primi tre sprint (Earned Value pari al Planned Value) risultano CPI $= 1{,}02$ e SPI $= 1{,}00$, entro le soglie del Piano di Qualifica. Lo spostamento della candidatura alla RTB nello Sprint 4 è registrato come manifestazione del rischio RE2.
+Al 2026/12/06 lo scostamento cumulato era dello 0,7\%, con CPI $= 0{,}99$ e SPI $= 1{,}00$. Al 2026/12/20 il consuntivo cumulato è di 2.975\,\texteuro{} contro 3.020\,\texteuro{} preventivati (scostamento $-1{,}5\%$); considerando concluse le attività dei primi tre sprint (Earned Value pari al Planned Value) risultano CPI $= 1{,}02$ e SPI $= 1{,}00$, entro le soglie del Piano di Qualifica. Lo spostamento della candidatura alla RTB nello Sprint 5 è registrato come manifestazione del rischio RE2.
 
 \end{document}
