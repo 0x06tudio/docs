@@ -5,6 +5,7 @@
 \usepackage{geometry}
 \usepackage{graphicx}
 \usepackage{tabularx}
+\usepackage{longtable}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -50,9 +51,9 @@
 % ==============================================================================
 \newcommand{\DocTitle}{Norme di Progetto}
 \newcommand{\DocSubtitle}{Way of Working -- Capitolato C9: SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.2.0}
-\newcommand{\DocStatus}{Approvato} % Bozza | In verifica | Approvato
-\newcommand{\DocDate}{2026/12/02} % Ultima modifica
+\newcommand{\DocVersion}{0.5.2}
+\newcommand{\DocStatus}{Bozza} % Bozza | In verifica | Approvato
+\newcommand{\DocDate}{2026/12/22} % Ultima modifica
 \newcommand{\DocUsage}{Interno}
 \newcommand{\DocRecipients}{0x06tudio}
 % ==============================================================================
@@ -123,12 +124,19 @@
 % --- REGISTRO DELLE MODIFICHE ---
 \section*{Registro delle modifiche}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+\begin{longtable}{|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    \endhead
+    0.5.2 & 2026/12/22 & Aggiunte le regole su scenari alternativi, scenari di errore, estensioni e granularità dei casi d'uso; introdotta la fonte \textit{Interna} per i requisiti non obbligatori decisi dal gruppo. Aggiunta la conservazione dei sorgenti dei diagrammi. Allineati lo scopo del prodotto e il nome dello standard ISO/IEC 12207:1995. Rimossa la descrizione della repository SpecCheck rimasta dalla versione 0.4.0 & Catalin Chirilov & Andrea Maggio \\ \hline
+    0.5.1 & 2026/12/21 & Allineata alla struttura reale dei verbali esterni la regola sui codici \texttt{VE AAAA/MM/GG.<punto>} & Davide Colabove & Andrea Maggio \\ \hline
+    0.5.0 & 2026/12/20 & Allineate le norme alla nuova struttura della repository SpecCheck (\texttt{sidecar/}, \texttt{tests/}, \texttt{toy-projects/}); aggiunte le norme sui progetti di collaudo e sui tool OpenCode; allineati nomi dei branch e messaggi di commit della repository SpecCheck alla prassi in uso & Davide Colabove & Pietro Brocadello \\ \hline
+    0.4.0 & 2026/12/18 & Aggiunti i processi primari, la Verifica con liste di controllo e Definition of Done, la Gestione della qualità e i processi organizzativi; allineata la gestione dei branch; corretta l'interfaccia del Sidecar; aggiornato lo standard di qualità a ISO/IEC 25010 & Davide Colabove & Pietro Brocadello \\ \hline
+    0.3.0 & 2026/12/17 & Aggiunta la sezione Gestione della configurazione; aggiornate le convenzioni di diagrammi, schede e requisiti e le norme di sviluppo del PoC; corretta la data di fine progetto & Davide Colabove & Pietro Brocadello \\ \hline
+    0.2.1 & 2026/12/07 & Aggiunti Standard di Formalizzazione dei Casi d'Uso, Livelli di formalismo e Schema Intermedio & Davide Colabove & Pietro Brocadello \\ \hline
     0.2.0 & 2026/12/01 & Continuazione stesura introduzione, redazione sezione documentazione & Andrea Maggio & Pietro Brocadello \\ \hline
     0.1.0 & 2026/11/25 & Creazione e prima stesura del documento. Redazione sezione introduzione & Andrea Maggio & Pietro Brocadello \\ \hline
-\end{tabularx}
+\end{longtable}
 
 \newpage
 \tableofcontents
@@ -141,7 +149,7 @@
 \subsection{Scopo del documento}
 Il presente documento nasce per definire e formalizzare il \term{Way of Working} adottato dal gruppo \textbf{0x06tudio} durante l'intero ciclo di vita del progetto \textit{SpecCheck} (Capitolato C9), nell'ambito del corso di Ingegneria del Software (A.A. 2026/2027) presso l'Università degli Studi di Padova.
 
-Lo standard di riferimento adottato per l'organizzazione e la regolamentazione delle attività è \textbf{ISO/IEC/IEEE 12207:1995}, il quale suddivide i processi del ciclo di vita del software in tre categorie principali:
+Lo standard di riferimento adottato per l'organizzazione e la regolamentazione delle attività è \textbf{ISO/IEC 12207:1995}, il quale suddivide i processi del ciclo di vita del software in tre categorie principali:
 \begin{itemize}[noitemsep]
     \item \textbf{Processi primari:} processi fondamentali attraverso i quali si realizza e si fornisce direttamente il prodotto software (\textit{Fornitura} e \textit{Sviluppo});
     \item \textbf{Processi di supporto:} processi trasversali che coadiuvano e garantiscono la qualità dei processi primari (\textit{Documentazione}, \textit{Gestione della Configurazione}, \textit{Gestione della Qualità}, \textit{Verifica} e \textit{Validazione});
@@ -155,15 +163,14 @@ Con la crescente diffusione di strumenti di sviluppo assistiti dall'Intelligenza
 
 Il capitolato \textbf{C9 -- SpecCheck}, proposto da \textbf{Zucchetti S.p.A.}, richiede di sviluppare un insieme di estensioni (\term{skill} e \term{tool}) per l'agente di \term{harness} \textbf{OpenCode}, affiancate da un motore deterministico esterno, al fine di garantire la \textbf{tracciabilità end-to-end} lungo l'intero ciclo di sviluppo:
 \begin{enumerate}[noitemsep]
-    \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni semantiche dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid/XMI o documentazione descrittiva) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche o requisiti non tracciati;
+    \item \textbf{Da Casi d'Uso a Specifiche dei Requisiti:} estrazione e normalizzazione delle informazioni dai \term{Casi d'Uso} (diagrammi testuali in formato Mermaid, PlantUML o XMI e schede descrittive in Markdown) e confronto con le \term{Specifiche dei Requisiti} (redatte in Markdown e, opzionalmente, in PDF) per rilevare coperture complete, coperture parziali, contraddizioni logiche, casi d'uso non coperti e requisiti non tracciati;
     \item \textbf{Da Specifiche dei Requisiti a Codice Sorgente:} analisi statica deterministica del codice tramite \term{Abstract Syntax Tree} (\term{AST}) e inferenza comportamentale per verificare che l'implementazione soddisfi effettivamente i requisiti specificati;
-    \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso un'interfaccia interattiva da terminale (\term{TUI}) e una dashboard web aggiornata in tempo reale.
+    \item \textbf{Monitoraggio e Visualizzazione:} persistenza dello stato di tracciabilità e presentazione dei risultati attraverso una dashboard testuale da terminale (\term{TUI}) e una dashboard grafica in formato HTML.
 \end{enumerate}
 
 L'architettura del prodotto separa nettamente il ragionamento probabilistico degli \term{LLM} (inclusi \term{Small Language Models} locali come Gemma 4 e Qwen 3.8) dall'esecuzione deterministica affidata a \textit{tool} esterni e pipeline \term{RAG} ibride, assicurando affidabilità, determinismo e riproducibilità.
 
-% [DA COMPLETARE A CURA DEL GRUPPO: Inserire scadenza finale concordata per la consegna e budget totale preventivo]
-L'obiettivo del gruppo \textbf{0x06tudio} è completare la realizzazione e la validazione del prodotto entro il \textbf{2027/03/27}, rispettando il preventivo di spesa fissato a \textbf{Euro 11.540}.
+L'obiettivo del gruppo \textbf{0x06tudio} è completare la realizzazione e la validazione del prodotto entro il \textbf{2027/03/24}, rispettando il preventivo di spesa fissato a \textbf{Euro 11.540}.
 
 \subsection{Glossario}
 La realizzazione di un sistema basato su metodologie \term{Spec-Driven}, analisi semantica e agenti software richiede l'uso di una terminologia tecnica specifica e condivisa. Al fine di prevenire ambiguità interpretative tra i membri del gruppo, i committenti e l'azienda proponente, il gruppo \textbf{0x06tudio} ha istituito un \textbf{Glossario} ufficiale (avviato come deliberato nella riunione interna del \texttt{2026/11/03}).
@@ -188,9 +195,9 @@ Le regole di gestione e utilizzo del Glossario sono le seguenti:
 
 \subsubsection{Riferimenti informativi}
 \begin{itemize}[noitemsep]
-    \item \textbf{Standard ISO/IEC/IEEE 12207:1995:} \textit{Information technology -- Software life cycle processes} \\
+    \item \textbf{Standard ISO/IEC 12207:1995:} \textit{Information technology -- Software life cycle processes} \\
     \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf}
-    \item \textbf{Standard ISO/IEC 9126:} \textit{Software engineering -- Product quality}
+    \item \textbf{Standard ISO/IEC 25010:} \textit{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model}, che sostituisce ISO/IEC 9126 ed è il modello adottato dal Piano di Qualifica
     \item \textbf{Glossario di progetto:} consultabile online sul sito della documentazione del gruppo \\
     \url{https://0x06tudio.github.io/docs/html/glossario.html}
     \item \textbf{Agente di Harness OpenCode:} \url{https://opencode.ai/}
@@ -198,11 +205,76 @@ Le regole di gestione e utilizzo del Glossario sono le seguenti:
 \end{itemize}
 
 \newpage
+
+\section{Processi Primari}
+
+\subsection{Fornitura}\label{sec:fornitura}
+Il processo di fornitura regola il rapporto del gruppo con il proponente \textbf{Zucchetti S.p.A.} e con il committente (Proff. Tullio Vardanega e Riccardo Cardin) fino alla consegna delle baseline.
+
+\subsubsection{Rapporti con il proponente}
+\begin{itemize}[noitemsep]
+    \item \textbf{Referente:} Gregorio Piccoli (Zucchetti S.p.A.). I contatti avvengono tramite l'indirizzo del gruppo \texttt{0x06tudio@gmail.com} a cura del \textbf{Responsabile}; gli incontri si svolgono in videoconferenza (Google Meet o Microsoft Teams).
+    \item \textbf{Preparazione:} prima di ogni incontro il Responsabile invia l'ordine del giorno; le domande nascono dalle issue aperte e dalle assunzioni dell'\textit{Analisi dei Requisiti} ancora da confermare.
+    \item \textbf{Verbale esterno:} redatto secondo la sezione~\ref{sec:struttura-doc}, verificato, inviato al referente per approvazione e archiviato firmato nella repository (decisione D~8.1). Ogni decisione riceve il codice \texttt{VE AAAA/MM/GG.<punto>}.
+    \item \textbf{Richieste per e-mail:} una proposta inviata per e-mail senza riscontro resta tra le assunzioni dell'\textit{Analisi dei Requisiti} e viene riproposta all'incontro successivo.
+\end{itemize}
+
+\subsubsection{Revisioni e consegne}
+\begin{itemize}[noitemsep]
+    \item \textbf{RTB:} \textit{Analisi dei Requisiti}, \textit{Piano di Progetto}, \textit{Piano di Qualifica}, \textit{Norme di Progetto}, \textit{Glossario}, verbali, \term{Proof of Concept} e lettera di presentazione.
+    \item \textbf{PB:} i documenti aggiornati, la \textit{Specifica Tecnica}, il \textit{Manuale Utente}, il manuale di estensione e l'\term{MVP}.
+    \item Prima di candidarsi a una revisione, il Responsabile controlla che ogni documento sia in stato \texttt{Approvato}, che il PDF in \texttt{out/} coincida con il sorgente e che le metriche del \textit{Piano di Qualifica} siano aggiornate nel cruscotto.
+\end{itemize}
+
+\subsection{Sviluppo}
+
+\subsubsection{Analisi dei requisiti}\label{sec:norma-adr}
+L'\textbf{Analista} redige l'\textit{Analisi dei Requisiti} con la procedura in quattro fasi della decisione D~8.3: prima stesura, revisione collettiva in riunione interna, validazione con il referente del proponente, colloquio con il committente prima della RTB. Il documento segue le regole seguenti.
+\begin{itemize}[noitemsep]
+    \item \textbf{Oggetto:} casi d'uso e requisiti descrivono il prodotto finale; i limiti del PoC si dichiarano in \texttt{docs/stato\_poc.md} della repository \texttt{SpecCheck}.
+    \item \textbf{Casi d'uso:} ogni scheda riporta attori, precondizioni, postcondizioni, scenario principale, scenari alternativi, scenari di errore, inclusioni ed estensioni. Uno scenario alternativo porta sempre alle postcondizioni dello scenario principale; uno scenario che termina senza raggiungerle è uno scenario di errore e cita i casi d'uso collegati. La relazione \texttt{extend} non modella errori: ogni estensione compare tra gli scenari alternativi del caso d'uso base con il proprio punto di estensione (UML 2.5.1). Un caso d'uso descrive un obiettivo dell'attore: passi interni del sistema, varianti di formato e modalità di avvio non sono casi d'uso separati. Una precondizione si dà per vera: nessuno scenario di errore la ricontrolla. Un codice \texttt{UC-NN} non si riusa e non si rinumera. Ogni macro-area e ogni caso d'uso hanno un diagramma, coerente con le inclusioni e le estensioni della scheda; il sorgente PlantUML (\texttt{.puml}) è conservato nella cartella dell'immagine \texttt{.png}. Diagrammi e schede usati come ingresso del Sidecar seguono invece la sezione~\ref{sec:schede}.
+    \item \textbf{Fonti:} ogni requisito cita almeno una fonte tra caso d'uso, codice del capitolato (\texttt{Cap. RO-n}, \texttt{Cap. CV-n}, \texttt{Cap. OPZ-n}), decisione del proponente (\texttt{VE AAAA/MM/GG.n}), assunzione (\texttt{An}) e \textit{Interna}, per le scelte del gruppo. Un requisito obbligatorio cita il capitolato o una decisione del proponente; la sola fonte \textit{Interna} è ammessa per i requisiti desiderabili e opzionali.
+    \item \textbf{Assunzioni:} un punto non chiarito dal capitolato diventa un'assunzione numerata da portare al proponente; quando viene confermata o smentita si aggiornano i requisiti che la citano.
+    \item \textbf{Forma:} una sola proprietà verificabile per requisito, espressa con «deve»; i requisiti di qualità indicano la caratteristica ISO/IEC 25010.
+    \item \textbf{Attributi:} codice \texttt{R[F|Q|P|V]-NN} mai riusato, priorità (\texttt{OB}, \texttt{DE}, \texttt{OP}), consegna (\texttt{PoC}, \texttt{MVP}, \texttt{Succ.}) e metodo di verifica (\texttt{T}, \texttt{D}, \texttt{I}, \texttt{A}). Ogni requisito ha un test di accettazione nel \textit{Piano di Qualifica}.
+    \item \textbf{Tracciamento:} nella stessa PR che modifica i requisiti si aggiornano riepiloghi e tabelle di tracciamento; il Verificatore controlla che ogni caso d'uso sia fonte di almeno un requisito, che ogni codice del capitolato sia coperto e che nessun requisito obbligatorio abbia consegna \texttt{Succ.}.
+\end{itemize}
+
+\subsubsection{Progettazione}
+Fino alla RTB la progettazione riguarda il PoC ed è documentata nei README della repository \texttt{SpecCheck}. Le scelte che la vincolano sono normate qui:
+\begin{itemize}[noitemsep]
+    \item ogni elaborazione che deve essere ripetibile sta nel \term{Sidecar}; skill e comandi descrivono il flusso e non contengono regole di classificazione;
+    \item i contratti tra componenti sono file versionati (\texttt{uc.schema.json}, \texttt{ir.schema.json}, formato del report) e cambiano secondo la sezione~\ref{sec:versionamento};
+    \item dalla PB la \textit{Specifica Tecnica} descrive architettura, componenti e pattern adottati con diagrammi delle classi e di sequenza in UML 2.
+\end{itemize}
+
+\subsubsection{Codifica}
+Per il \term{Sidecar} valgono le regole della sezione~\ref{sec:norme-poc}. Per i componenti \term{OpenCode}:
+\begin{itemize}[noitemsep]
+    \item \textbf{Plugin} (\texttt{plugins/speccheck.ts}, TypeScript): resta sottile; registra i tool, valida i tipi degli argomenti, risolve i percorsi rispetto alla cartella del progetto analizzato, invoca il Sidecar e controlla la versione maggiore del protocollo. Ogni modifica supera il controllo dei tipi sull'API \texttt{@opencode/plugin} della versione indicata nella sezione~\ref{sec:strumenti};
+    \item \textbf{Skill} (\texttt{skills/<nome>/SKILL.md}): intestazione con \texttt{name}, \texttt{description}, \texttt{license} e \texttt{compatibility}; la \texttt{description} dice quando usarla, perché è l'unica parte sempre presente nel contesto dell'agente (\texttt{VE 2026/11/13.2});
+    \item \textbf{Comandi} (\texttt{commands/speccheck-<nome>.md}): un comando per flusso, con prefisso \texttt{speccheck-};
+    \item \textbf{Tool} (\texttt{tools/\allowbreak{}speccheck\_\allowbreak{}<nome>.ts}, API V1 di OpenCode): come il plugin, invocano il Sidecar e non contengono logica di verifica;
+    \item \textbf{Segreti:} chiavi di API e credenziali non entrano nel repository; restano in file \texttt{.env} esclusi da \texttt{.gitignore} o nella configurazione locale di OpenCode.
+\end{itemize}
+
+
+\subsubsection{Uso di LLM e agenti nello sviluppo}\label{sec:llm}
+In attuazione della decisione D~12.3, l'uso di LLM e agenti di programmazione per scrivere codice, test e documentazione è ammesso alle seguenti condizioni:
+\begin{itemize}[noitemsep]
+    \item \textbf{Responsabilità:} l'autore del \term{commit} risponde del contenuto prodotto con un agente come se l'avesse scritto lui; il contenuto segue le stesse norme e passa per la stessa revisione del resto;
+    \item \textbf{Comprensione:} l'autore deve saper spiegare ogni modifica che propone; il Verificatore respinge una PR di cui l'autore non sa motivare le scelte;
+    \item \textbf{Dichiarazione:} la descrizione della PR indica le parti prodotte in prevalenza con un agente e lo strumento usato;
+    \item \textbf{Riservatezza:} nei prompt verso servizi esterni non entrano segreti, dati personali né materiale riservato del proponente;
+    \item \textbf{Controllo di qualità:} il codice del Sidecar deve rispettare le soglie di copertura delle istruzioni (\texttt{MPD-11}), di complessità ciclomatica (\texttt{MPD-12}) e, dall'MVP, di \textit{mutation score} (\texttt{MPD-13}) definite nel \textit{Piano di Qualifica}; una PR che peggiora una di queste metriche sotto la soglia accettabile non viene approvata.
+\end{itemize}
+
+\newpage
+
 % ==============================================================================
 \section{Processi di Supporto}
 % ==============================================================================
-% Nota: Nella struttura completa delle Norme di Progetto questo sarà il Capitolo 3,
-% successivo al Capitolo 2 (Processi Primari).
+
 
 \subsection{Documentazione}
 Il processo di documentazione ha lo scopo di pianificare, produrre, verificare, distribuire e manutenere tutte le informazioni generate durante il ciclo di vita del software. In un contesto lavorativo prevalentemente asincrono e distribuito, una documentazione chiara, standardizzata e costantemente aggiornata costituisce lo strumento principale per assicurare tracciabilità decisionale, allineamento interno ed efficace comunicazione verso l'esterno (committenti e azienda proponente).
@@ -211,7 +283,7 @@ Il processo di documentazione ha lo scopo di pianificare, produrre, verificare, 
 Come deliberato fin dalla riunione interna del \texttt{2026/10/16}, il gruppo \textbf{0x06tudio} adotta \term{LaTeX} come linguaggio di markup standard per la redazione di tutta la documentazione ufficiale. L'impiego di \LaTeX{} garantisce:
 \begin{itemize}[noitemsep]
     \item separazione netta tra contenuto e formattazione tipografica;
-    \item uniformità stilistica su tutti gli artefatti grazie all'uso di template e macro condivise (es. `\verb|\term{}|` per i termini di glossario e `\verb|\issue{}|` per i riferimenti alle issue GitHub);
+    \item uniformità stilistica su tutti gli artefatti grazie all'uso di template e macro condivise: \texttt{\textbackslash term\{\}} (o l'equivalente \texttt{\textbackslash glossario\{\}} nei documenti esterni) per i termini di glossario, \texttt{\textbackslash issue\{\}} per i riferimenti alle issue GitHub, \texttt{\textbackslash uc\{\}} e \texttt{\textbackslash req\{\}} per gli identificativi di casi d'uso e requisiti;
     \item facilità di gestione dei file sorgente testuali (`.tex`) tramite sistemi di controllo versione.
 \end{itemize}
 
@@ -227,7 +299,7 @@ La repository è organizzata mantenendo una separazione netta tra i sorgenti mod
 \end{itemize}
 Ad ogni aggiornamento di un file sorgente in \texttt{src/}, il redattore o il verificatore deve assicurare che il corrispondente file PDF in \texttt{out/} venga ricompilato e mantenuto perfettamente allineato.
 
-\subsubsection{Struttura base dei documenti}
+\subsubsection{Struttura base dei documenti}\label{sec:struttura-doc}
 Tutti i documenti ufficiali redatti in \LaTeX{} (ad eccezione dei verbali, che adottano una struttura snella descritta nelle sottosezioni seguenti) rispettano un template uniforme articolato nei seguenti elementi:
 \begin{enumerate}[noitemsep]
     \item \textbf{Intestazione della prima pagina:} riporta nella parte superiore sinistra il nome del gruppo (\textit{0x06tudio}), l'indicazione del progetto didattico e l'Università degli Studi di Padova; nella parte superiore destra il logo ufficiale del gruppo e l'indirizzo e-mail (\texttt{0x06tudio@gmail.com}). Seguono al centro il titolo e il sottotitolo del documento.
@@ -255,6 +327,7 @@ A seguito della revisione del template deliberata nelle riunioni del \texttt{202
 I \textbf{Verbali Esterni} documentano ufficialmente gli incontri con l'azienda proponente (\textbf{Zucchetti S.p.A.}) o con i committenti. Seguono l'impostazione dei verbali interni integrando:
 \begin{itemize}[noitemsep]
     \item l'indicazione esplicita dei \textit{Partecipanti esterni} (es. il referente aziendale Gregorio Piccoli) e dei destinatari esterni (\textit{Zucchetti S.p.A.}, \textit{Prof. Tullio Vardanega}, \textit{Prof. Riccardo Cardin});
+    \item i punti del resoconto numerati (\textit{Punto 1}, \textit{Punto 2}, \dots): il codice \texttt{VE AAAA/MM/GG.<punto>}, formato dalla data del verbale e dal numero del punto discusso, identifica il punto in cui è emersa una decisione o una richiesta del proponente; l'\textit{Analisi dei Requisiti} cita questi codici come fonti nella tabella delle decisioni del proponente;
     \item la sezione conclusiva di \textbf{Approvazione esterna}, recante la data di condivisione e lo spazio per la firma (e/o timbro) del rappresentante aziendale a conferma della conformità del resoconto.
 \end{itemize}
 
@@ -273,14 +346,14 @@ Oltre ai documenti già prodotti in fase di candidatura (\textit{Lettera di Pres
     \item \textbf{Documenti di Studio Tecnologico:} approfondimenti tecnici dedicati ai macro-argomenti del capitolato C9 pubblicati nell'apposita sezione del sito web. La redazione dei documenti di studio tecnologico è stata preventivamente pianificata prima della definizione del piano di sviluppo per il PoC: tale scelta, concordata in sede di allineamento interno, consente al gruppo di acquisire una visione organica e approfondita delle tecnologie di riferimento, garantendo l'elaborazione di preventivi, pianificazioni e impegni realistici e rigorosi da condividere con l'azienda proponente.
 \end{itemize}
 
-\subsubsection{Flusso di stesura, verifica e pubblicazione}
+\subsubsection{Flusso di stesura, verifica e pubblicazione}\label{sec:flusso}
 In conformità al workflow \term{Gitflow} adottato dal gruppo (formalizzato nella riunione del \texttt{2026/11/06} e aggiornato il \texttt{2026/11/19}), la redazione e l'approvazione di qualsiasi documento seguono una procedura rigorosa:
 \begin{enumerate}[noitemsep]
     \item \textbf{Apertura della Issue:} viene creata una \textit{issue} atomica sulla repository \texttt{docs}, collegata alla relativa \term{Milestone} (\term{RTB} o \term{PB}), inserita nella \term{Kanban Board} e assegnata al redattore responsabile dell'attività.
     \item \textbf{Sviluppo su branch dedicato:} il redattore crea un branch dedicato a partire da \texttt{main} (secondo le convenzioni di nomenclatura definite nella Gestione della Configurazione), redige il sorgente `.tex`, compila il relativo PDF in \texttt{out/} e aggiorna il \textit{Registro delle modifiche}.
     \item \textbf{Pull Request e Verifica indipendente:} al termine della stesura, viene aperta una \term{Pull Request} (\term{PR}) verso il branch \texttt{main}. Un membro del team con ruolo di \textbf{Verificatore} (diverso dall'autore, o il \textit{Verificatore sostitutivo} in caso di indisponibilità temporanea del titolare) esamina il contenuto, la forma ortografica/grammaticale, il rispetto dei template e la compilazione del PDF. In caso di esito negativo vengono richieste modifiche; in caso positivo il Verificatore approva la PR e aggiorna la propria colonna nel Registro delle modifiche.
     \item \textbf{Approvazione e Merge:} il \textbf{Responsabile} di periodo (o il \textit{Responsabile sostitutivo} per garantire continuità e rapidità nelle approvazioni) effettua l'approvazione finale e il \term{merge} nel branch \texttt{main}, chiudendo la relativa issue.
-    \item \textbf{Pubblicazione automatica sul sito web:} ogni push o merge sul branch \texttt{main} (oltre a un'esecuzione pianificata giornaliera alle 05:00 UTC) attiva automaticamente la pipeline \term{CI/CD} tramite \textbf{GitHub Actions} (\texttt{pages.yml}). Un apposito script Python ispeziona l'albero dei file PDF in \texttt{out/}, rigenera da zero i file statici nella cartella \texttt{site/} (\texttt{html/}, \texttt{css/}, \texttt{js/}) e aggiorna il sito web della documentazione (\url{https://0x06tudio.github.io/docs/html/index.html}).
+    \item \textbf{Pubblicazione automatica sul sito web:} la pipeline \term{CI/CD} \textbf{GitHub Actions} (\texttt{pages.yml}) si attiva a ogni push sui branch \texttt{main} e \texttt{feature/**}, a ogni Pull Request verso \texttt{main}, con un'esecuzione pianificata giornaliera alle 05:00 UTC e su avvio manuale. Lo script \texttt{build-site.py} interroga l'albero dei file del branch \texttt{main}, rigenera da zero i file statici nella cartella \texttt{site/} (\texttt{html/}, \texttt{css/}, \texttt{js/}) e aggiorna il sito della documentazione (\url{https://0x06tudio.github.io/docs/html/index.html}); il deploy avviene solo per gli eventi sul branch \texttt{main}.
 \end{enumerate}
 
 \subsubsection{Nomenclatura dei file}
@@ -298,7 +371,178 @@ La manutenzione della documentazione è un'attività continua che viene attivata
 
 Il flusso operativo di manutenzione ricalca integralmente la procedura di stesura descritta nella sezione precedente: apertura di una \textit{issue} di tracciamento, creazione di un branch dedicato, aggiornamento del sorgente `.tex` e del corrispondente PDF in \texttt{out/}, incremento del numero di versione nel Registro delle modifiche, verifica indipendente tramite Pull Request e successivo merge in \texttt{main} con rigenerazione automatica del sito web.
 
-% [DA VERIFICARE/COMPLETARE: Inserire eventuale sezione "Documentazione del codice" (es. 3.1.7) 
-% non appena definirete lo standard di commenti/docstring per TypeScript (plugin OpenCode) e Python/Go/Rust (sidecar CLI)]
+\subsection{Gestione della configurazione}
+
+\subsubsection{Repository}
+Il gruppo mantiene due repository nell'organizzazione GitHub \texttt{0x06tudio}:
+\begin{itemize}[noitemsep]
+    \item \texttt{docs}: sorgenti LaTeX, PDF pubblicati e generatore del sito della documentazione (sezioni~\ref{sec:struttura-doc} e~\ref{sec:flusso});
+    \item \texttt{SpecCheck}: il prodotto, organizzato nelle cartelle \texttt{commands/\allowbreak{}}, \texttt{skills/\allowbreak{}}, \texttt{plugins/\allowbreak{}}, \texttt{tools/\allowbreak{}} (componenti \term{OpenCode}, con la stessa struttura di \texttt{.opencode/\allowbreak{}} in cui li copia l'installer), \texttt{scripts/\allowbreak{}} (installer e avvio del sidecar), \texttt{sidecar/\allowbreak{}} (il \term{Sidecar} Python, che contiene solo il prodotto), \texttt{tests/\allowbreak{}} (test automatici), \texttt{toy-projects/\allowbreak{}} (progetti di collaudo e convertitore del corpus eANCI) e \texttt{docs/\allowbreak{}} (manuale utente, manuale di estensione, stato del \term{PoC}).
+\end{itemize}
+
+
+\subsubsection{Branch e Pull Request}\label{sec:branch}
+Il gruppo segue il workflow \term{Gitflow} (decisione D~6.1): il branch \texttt{main} è protetto e ogni modifica, a documenti o a codice, nasce su un branch dedicato e arriva su \texttt{main} esclusivamente tramite \term{Pull Request}. Il nome del branch segue la convenzione \texttt{snake\_case} dei file (decisione D~11.3):
+\begin{itemize}[noitemsep]
+    \item \texttt{docs}: \texttt{feature/<nome\_file>}, con il nome del file sorgente senza estensione (es. \texttt{feature/analisi\_dei\_requisiti}, \texttt{feature/vi\_2026\_12\_11}), così che ogni push attivi la pipeline \texttt{pages.yml}. Ogni versione del documento passa per una PR verificata; il merge su \texttt{main} avviene a documento ultimato (decisione D~11.4);
+    \item \texttt{SpecCheck}: \texttt{<tipo>/\allowbreak{}<descrizione-breve>} in minuscolo con trattini, con \texttt{<tipo>} pari a \texttt{feat}, \texttt{fix}, \texttt{refactor} o \texttt{docs} (es. \texttt{feat/\allowbreak{}poc-\allowbreak{}project-\allowbreak{}agnostic}, \texttt{refactor/\allowbreak{}struttura-\allowbreak{}repository}).
+\end{itemize}
+I branch aperti prima dell'approvazione della versione 0.5.0 del presente documento mantengono il nome originale fino alla chiusura della relativa PR.
+
+I messaggi di \term{commit} sono in italiano e citano la issue collegata, quando esiste:
+\begin{itemize}[noitemsep]
+    \item \texttt{docs}: iniziano con un participio passato che descrive la modifica (es. \texttt{Aggiunto il secondo progetto di collaudo (iTrust) \#104});
+    \item \texttt{SpecCheck}: seguono la forma \texttt{<tipo>(<ambito>): <descrizione>} di \term{Conventional Commits}, con gli stessi tipi dei branch (es. \texttt{feat(poc): motore indipendente dal progetto}).
+\end{itemize}
+
+Prima del \term{merge} la PR richiede:
+\begin{itemize}[noitemsep]
+    \item la revisione di un \textbf{Verificatore} diverso dall'autore;
+    \item l'approvazione di un \textbf{Responsabile} distinto dal Verificatore;
+    \item l'esito positivo della pipeline di integrazione continua (sezione~\ref{sec:norme-poc}).
+\end{itemize}
+Dopo il merge la PR viene chiusa, il branch dedicato eliminato e la issue collegata chiusa.
+
+\subsubsection{Versionamento del prodotto}\label{sec:versionamento}
+La versione del Sidecar (\texttt{sidecar/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.py}) segue il formato \texttt{MAJOR.MINOR.PATCH}. Il protocollo tra plugin e Sidecar ha una versione separata (\texttt{PROTOCOL\_\allowbreak{}VERSION}, attualmente \texttt{1.0}): una modifica incompatibile dei contratti dati (\texttt{uc.schema.json}, \texttt{ir.schema.json}, formato del report) richiede l'incremento della versione maggiore del protocollo e l'aggiornamento del controllo \texttt{SUPPORTED\_\allowbreak{}PROTOCOL\_\allowbreak{}MAJOR} nel plugin.
+
+\subsection{Standard di Formalizzazione dei Casi d'Uso e Dati del Toy Project}
+In conformità con le raccomandazioni emerse negli studi tecnologici preliminari e con le indicazioni del referente di Zucchetti S.p.A., il gruppo formalizza una rappresentazione intermedia unica per i \term{Casi d'uso} e le convenzioni sintattiche dei relativi diagrammi, adottate sul toy project \textbf{eANCI} e vincolanti per il \term{Proof of Concept}.
+
+\subsubsection{Livelli di formalismo e Schema Intermedio}
+Ogni caso d'uso normalizzato è rappresentato in formato JSON (\texttt{uc.schema.json}, bozza JSON Schema 2020-12) e classificato secondo tre livelli crescenti di formalismo:
+\begin{itemize}[noitemsep]
+    \item \textbf{L0 (Testo grezzo):} sorgente originale non strutturato o estratto da formati binari/RTF senza segmentazione garantita;
+    \item \textbf{L1 (Struttura normalizzata):} testo segmentato nelle sezioni canoniche (\textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} con passi atomici numerati ed etichettati per soggetto \texttt{SISTEMA} o \texttt{ACT-*}, \textit{Flussi alternativi}, \textit{Postcondizioni}, \textit{Requisiti di qualità} con tipologia di controllo inferita, \textit{Relazioni});
+    \item \textbf{L2 (Struttura con modello di diagramma collegato):} record L1 corredato dal riferimento esplicito e verificato al diagramma strutturale (\texttt{diagram.format}, \texttt{diagram.origin}, \texttt{diagram.path}). Nell'acquisizione di prodotto il livello è assegnato automaticamente (\texttt{L2} se sono presenti diagramma e flusso, \texttt{L1} con il solo flusso, \texttt{L0} altrimenti); nel dataset eANCI un record \texttt{L2} privo di diagramma è un errore di validazione, controllato anche dal test \texttt{test\_\allowbreak{}every\_\allowbreak{}record\_\allowbreak{}is\_\allowbreak{}l2\_\allowbreak{}with\_\allowbreak{}diagram\_\allowbreak{}and\_\allowbreak{}card}.
+\end{itemize}
+
+\subsubsection{Convenzioni di scrittura dei diagrammi e delle schede}\label{sec:schede}
+Le convenzioni seguenti valgono per i diagrammi generati o annotati dal gruppo (toy project e progetti di collaudo). Il \term{Sidecar} accetta in ingresso una sintassi più ampia, descritta nel Manuale Utente.
+
+\paragraph{Mermaid}
+\begin{itemize}[noitemsep]
+    \item \textbf{Orientamento e confini di sistema:} dichiarazione \texttt{flowchart LR} con un blocco \texttt{subgraph SYS["<NomeSistema>"]} contenente il caso d'uso principale e gli eventuali casi inclusi o estesi (è accettata anche la sintassi \texttt{usecase-beta});
+    \item \textbf{Attori:} nodo con identificativo \texttt{ACT\_<SLUG>} e forma \textit{stadium} (\texttt{ACT\_CITTADINO([ACT-CITTADINO])});
+    \item \textbf{Casi d'uso:} nodo arrotondato con identificativo \texttt{UC\_<CODICE>\_<NNN>} ed etichetta \texttt{<ID><br/><Nome>} (\texttt{UC\_EA\_024(UC-EA-024<br/>RicercaImpiegato)});
+    \item \textbf{Archi tipizzati:} associazione attore--caso d'uso con freccia continua \texttt{-->}; relazioni tra casi d'uso con freccia tratteggiata ed etichetta esplicita \texttt{-.->|include|} o \texttt{-.->|extend|}; generalizzazione con etichetta \texttt{|generalizza|};
+    \item \textbf{Diagrammi trascritti da immagine:} prima riga \texttt{\%\% speccheck: extraction=vlm confidence=<0..1> source=<immagine>}; gli elementi incerti si annotano come commento \texttt{\%\% dubbio: ...}.
+\end{itemize}
+
+\paragraph{PlantUML}
+Delimitatori \texttt{@startuml}/\texttt{@enduml} obbligatori; attori e casi d'uso dichiarati con alias (\texttt{actor "Cliente" as C}, \texttt{usecase "UC-01 Ordina" as U1}); inclusione ed estensione con \texttt{..> : <<include>>} / \texttt{<<extend>>}; generalizzazione con \texttt{--|>}.
+
+\paragraph{XMI}
+Conformità a UML 2.1 / XMI 2.1 con \texttt{uml:Actor}, \texttt{uml:Component} per il sistema, \texttt{uml:UseCase}, elementi figli \texttt{uml:Include} / \texttt{uml:Extend} e \texttt{uml:Association} bidirezionali.
+
+\paragraph{Schede dei casi d'uso in Markdown}
+Titolo \texttt{\# <ID> — <Nome>} seguito dalle sezioni \textit{Attori}, \textit{Precondizioni}, \textit{Flusso principale} (passi numerati con soggetto \texttt{[SISTEMA]} o \texttt{[ACT-*]}), \textit{Flussi alternativi}, \textit{Postcondizioni} e \textit{Requisiti di qualità} (o le corrispondenti intestazioni in inglese). Diagramma e scheda con lo stesso identificativo vengono fusi in acquisizione.
+
+\paragraph{Specifiche dei requisiti in Markdown}
+Ogni requisito è un'intestazione \texttt{\#\#\# <ID> — <Titolo>} seguita dal testo e, quando nota, dalla riga \texttt{- **Fonte:** <ID caso d'uso>} (in inglese \texttt{Source:}), che dichiara il tracciamento e ha precedenza su quello inferito.
+
+\subsubsection{Gestione delle correzioni manuali e riproducibilità del dataset}
+Qualsiasi anomalia di estrazione dovuta a difetti del documento sorgente (es. colonne RTF fuori sequenza) non deve mai essere corretta modificando a mano i file derivati in \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}dataset/\allowbreak{}} (\texttt{uc.jsonl}, \texttt{req.jsonl}). Le correzioni vanno isolate in file JSON dedicati nella directory \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}converter/\allowbreak{}overrides/\allowbreak{}}, mantenendo fedelmente la formulazione originale del testo sorgente; sono tracciate automaticamente nel campo \texttt{notes} e il dataset si rigenera integralmente con il convertitore (\texttt{python toy-projects/\allowbreak{}eanci/\allowbreak{}converter all --eanci <corpus>}), seguito dai test \texttt{tests/\allowbreak{}test\_\allowbreak{}eanci\_\allowbreak{}dataset.py} e \texttt{tests/\allowbreak{}test\_\allowbreak{}toy\_\allowbreak{}projects.py}.
+
+\subsubsection{Struttura dei progetti di collaudo}\label{sec:progetti-collaudo}
+Ogni progetto di collaudo risiede in \texttt{toy-projects/\allowbreak{}<progetto>/\allowbreak{}} della repository \texttt{SpecCheck} e ha la stessa struttura:
+\begin{itemize}[noitemsep]
+    \item \texttt{healthy/\allowbreak{}}: \term{versione sana}, organizzata come il progetto di un utente (\texttt{.speccheck/\allowbreak{}config.json}, \texttt{docs/\allowbreak{}use\_\allowbreak{}cases/\allowbreak{}}, \texttt{docs/\allowbreak{}requirements/\allowbreak{}requirements.md});
+    \item \texttt{trimmed/\allowbreak{}}: \term{versione mozzata}, copia di \texttt{healthy/\allowbreak{}} da cui sono rimossi alcuni casi d'uso e requisiti; ogni rimozione è dichiarata in \texttt{benchmark/\allowbreak{}truth.json} e il test \texttt{test\_\allowbreak{}trimmed\_\allowbreak{}is\_\allowbreak{}healthy\_\allowbreak{}minus\_\allowbreak{}declared\_\allowbreak{}removals} verifica che i casi d'uso e i requisiti presenti siano quelli della versione sana meno quelli dichiarati;
+    \item \texttt{benchmark/\allowbreak{}}: \texttt{truth.json} con gli esiti attesi di ogni variante (sana, mozzata, con anomalie) e \texttt{requirements\_\allowbreak{}anomalies.md} con le anomalie che non si ottengono per rimozione, come le contraddizioni.
+\end{itemize}
+Una modifica a un progetto di collaudo aggiorna nella stessa PR la \term{ground truth}; una modifica al motore che cambia gli esiti attesi va motivata nella descrizione della PR.
+
+\subsection{Norme di Sviluppo e Verifica per il Prototipo Python (PoC)}\label{sec:norme-poc}
+Per il codice Python del \term{Sidecar} (cartella \texttt{sidecar/\allowbreak{}} della repository \texttt{SpecCheck}, eseguito come \texttt{python -m sidecar.cli} con la radice della repository nel \texttt{PYTHONPATH}) il gruppo adotta le seguenti regole operative:
+\begin{itemize}[noitemsep]
+    \item \textbf{Ambiente:} Python 3.10 o superiore (la CI usa Python 3.12); ambiente virtuale \texttt{.venv} nella radice della repository, creato dall'installer con l'opzione \texttt{--venv}; dipendenze minime fissate in \texttt{requirements.txt} nella radice (\texttt{jsonschema} per il Sidecar, \texttt{striprtf} per il convertitore eANCI, \texttt{pytest} per i test). Le dipendenze per embedding e NLI (\texttt{torch}, \texttt{transformers}, \texttt{sentence-transformers}) sono opzionali e non devono essere richieste dai comandi di prodotto;
+    \item \textbf{Separazione prodotto/progetti di collaudo:} \texttt{sidecar/\allowbreak{}} contiene solo il prodotto; il convertitore del corpus eANCI risiede in \texttt{toy-projects/\allowbreak{}eanci/\allowbreak{}converter/\allowbreak{}} e il Sidecar non dipende dalle sue librerie (il test \texttt{test\_\allowbreak{}sidecar\_\allowbreak{}does\_\allowbreak{}not\_\allowbreak{}need\_\allowbreak{}converter\_\allowbreak{}dependencies} verifica che risponda anche senza \texttt{striprtf});
+    \item \textbf{Indipendenza dal progetto analizzato:} in nessun modulo di \texttt{sidecar/\allowbreak{}} devono comparire termini di un progetto specifico (controllato dal test \texttt{test\_\allowbreak{}sidecar\_\allowbreak{}has\_\allowbreak{}no\_\allowbreak{}project\_\allowbreak{}specific\_\allowbreak{}vocabulary}); lingua, pattern degli identificativi e alias degli attori si configurano in \texttt{.speccheck/\allowbreak{}config.json};
+    \item \textbf{Interfaccia del Sidecar:} i comandi \texttt{ingest}, \texttt{lint}, \texttt{show} e \texttt{verify-uc-req} offrono l'uscita \texttt{--format json}, \texttt{version} restituisce sempre JSON e gli altri comandi stampano un riepilogo testuale; tutti adottano codici di uscita stabili (\texttt{0} esito positivo, \texttt{1} errore di input, \texttt{2} validazione non superata, \texttt{3} discrepanze con \texttt{--fail-on-discrepancies}). Un nuovo comando che restituisce dati all'agente deve offrire \texttt{--format json};
+    \item \textbf{Documentazione del codice:} ogni modulo espone una docstring in italiano conforme a PEP 257 e usa annotazioni di tipo esplicite (\texttt{from \_\allowbreak{}\_\allowbreak{}future\_\allowbreak{}\_\allowbreak{} import annotations}); le funzioni e classi pubbliche nuove o modificate devono avere una docstring. L'adeguamento delle funzioni pubbliche esistenti è pianificato entro l'MVP;
+    \item \textbf{Test:} un file per componente in \texttt{tests/\allowbreak{}} (\texttt{test\_\allowbreak{}ingest.py}, \texttt{test\_\allowbreak{}model.py}, \texttt{test\_\allowbreak{}verify.py}, \texttt{test\_\allowbreak{}semantic.py}, \texttt{test\_\allowbreak{}cli.py}, \texttt{test\_\allowbreak{}toy\_\allowbreak{}projects.py}, \texttt{test\_\allowbreak{}eanci\_\allowbreak{}dataset.py}, \texttt{test\_\allowbreak{}eanci\_\allowbreak{}converter.py}); i test che richiedono il corpus eANCI originale si attivano con la variabile \texttt{EANCI\_\allowbreak{}PATH} e altrimenti vengono saltati;
+    \item \textbf{Verifica automatizzata:} ogni modifica richiede il superamento di \texttt{python -m pytest -q} dalla radice della repository; le modifiche al motore di verifica devono mantenere invariati gli esiti attesi sui progetti di collaudo (sezione~\ref{sec:progetti-collaudo}). La pipeline \texttt{.github/\allowbreak{}workflows/\allowbreak{}ci.yml} esegue la suite, il collaudo del Sidecar (\texttt{ingest}, \texttt{lint} e \texttt{verify-uc-req} con la \term{ground truth}) sulle versioni sana e mozzata di eANCI e iTrust e una prova di installazione e disinstallazione, a ogni push e Pull Request verso \texttt{main}.
+\end{itemize}
+
+\subsection{Verifica}\label{sec:verifica}
+
+\subsubsection{Verifica dei documenti}
+Oltre a quanto previsto dalla sezione~\ref{sec:flusso}, il Verificatore controlla:
+\begin{itemize}[noitemsep]
+    \item compilazione del sorgente senza errori e allineamento del PDF in \texttt{out/};
+    \item coerenza di versione, data e stato tra variabili del documento, tabella delle informazioni e registro delle modifiche;
+    \item termini di glossario marcati alla prima occorrenza e presenti nel \textit{Glossario};
+    \item esistenza dei riferimenti interni (sezioni, casi d'uso, requisiti, decisioni);
+    \item corrispondenza di ogni affermazione sul prodotto (comandi, opzioni, percorsi, numeri) con la repository \texttt{SpecCheck} o con l'ultima esecuzione della CI;
+    \item indice di Gulpease del testo almeno pari alla soglia accettabile del \textit{Piano di Qualifica}.
+\end{itemize}
+
+\subsubsection{Verifica del codice}
+Il Verificatore della PR controlla che la pipeline \texttt{ci.yml} sia superata, che le funzioni pubbliche nuove abbiano docstring e test, che gli esiti sui progetti di collaudo non cambino senza una motivazione nella descrizione della PR e che \texttt{docs/stato\_poc.md}, i manuali e i test di accettazione del \textit{Piano di Qualifica} siano aggiornati quando cambia un comportamento visibile all'utente.
+
+\subsubsection{Definition of Done}
+Un'attività è conclusa quando:
+\begin{itemize}[noitemsep]
+    \item la PR collegata alla \term{issue} è approvata dal Verificatore e dal Responsabile (o dai sostituti, decisione D~10.2) e unita su \texttt{main};
+    \item la pipeline (\texttt{pages.yml} per i documenti, \texttt{ci.yml} per il codice) è superata;
+    \item il registro delle modifiche (documenti) oppure \texttt{stato\_poc.md} e i manuali (codice) sono aggiornati;
+    \item la issue è chiusa con il riferimento alla PR e spostata nella colonna finale della \term{Kanban Board}.
+\end{itemize}
+
+\subsection{Gestione della qualità}
+Metriche di processo e di prodotto, soglie e modalità di misura sono definite nel \textit{Piano di Qualifica}. Alla chiusura di ogni sprint il Responsabile aggiorna il cruscotto; quando una metrica non raggiunge il valore accettabile, la causa e l'azione correttiva entrano nel verbale interno successivo e nella sezione «Migliorie da attuare» dello sprint nel \textit{Piano di Progetto}.
+
+
+\section{Processi Organizzativi}
+
+\subsection{Gestione dei processi}
+
+\subsubsection{Ruoli}
+I ruoli ruotano a ogni sprint di due settimane, secondo l'assegnazione riportata nel \textit{Piano di Progetto} e nella pagina \textit{Gruppo} del sito; nessun componente verifica un artefatto di cui è autore.
+\begin{itemize}[noitemsep]
+    \item \textbf{Responsabile:} pianifica lo sprint, assegna le issue, coordina le riunioni, cura i rapporti con proponente e committente, approva e unisce le PR, aggiorna preventivo e consuntivo;
+    \item \textbf{Amministratore:} gestisce repository, pipeline \texttt{pages.yml} e \texttt{ci.yml}, sito della documentazione, strumenti e ambienti di lavoro;
+    \item \textbf{Analista:} redige l'\textit{Analisi dei Requisiti} secondo la sezione~\ref{sec:norma-adr} e mantiene il \textit{Glossario};
+    \item \textbf{Progettista:} definisce architettura e contratti tra plugin, skill e Sidecar; dalla PB redige la \textit{Specifica Tecnica};
+    \item \textbf{Programmatore:} realizza codice e test secondo le norme di codifica;
+    \item \textbf{Verificatore:} verifica documenti e codice secondo la sezione~\ref{sec:verifica}.
+\end{itemize}
+Per garantire continuità, ogni sprint individua un \textbf{Responsabile sostitutivo} e un \textbf{Verificatore sostitutivo} (decisione D~8.2); dalla decisione D~10.2 i sostituti sono scelti in modo flessibile in caso di urgenza.
+
+\subsubsection{Riunioni}
+\begin{itemize}[noitemsep]
+    \item \textbf{Interne:} almeno una a settimana su Discord, con ordine del giorno preparato dal Responsabile; il verbale interno è assegnato come task \texttt{TD} della riunione stessa e riporta decisioni \texttt{D <n>.<m>} e task \texttt{TD <n>.<m>} collegati alle issue.
+    \item \textbf{Esterne:} con il proponente secondo la sezione~\ref{sec:fornitura}.
+    \item \textbf{Diari di bordo:} preparati per gli incontri periodici del corso secondo la sezione~\ref{sec:struttura-doc}.
+\end{itemize}
+
+\subsubsection{Ticketing}
+Ogni attività è una \term{issue} GitHub atomica con un assegnatario, una scadenza e la \term{Milestone} della baseline (decisione D~6.1); la \term{Kanban Board} del progetto ne mostra lo stato. La PR che conclude l'attività cita la issue.
+
+\subsection{Infrastruttura}\label{sec:strumenti}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{3.3cm}|X|}
+    \hline
+    \textbf{Strumento} & \textbf{Versione} & \textbf{Uso} \\ \hline
+    Git e GitHub & -- & Versionamento, issue, Kanban Board, Pull Request \\ \hline
+    GitHub Actions & -- & \texttt{pages.yml} (sito della documentazione, Python 3.10), \texttt{ci.yml} (test del prodotto, Python 3.12) \\ \hline
+    GitHub Pages & -- & Sito della documentazione, glossario e cruscotto \\ \hline
+    \LaTeX{} & -- & Redazione dei documenti \\ \hline
+    Python & 3.10 o superiore & \term{Sidecar} \\ \hline
+    pytest, jsonschema, striprtf & \texttt{requirements.txt} & Test, validazione dei contratti dati, lettura delle sorgenti eANCI \\ \hline
+    pytest-cov, radon, mutmut & -- & Copertura delle istruzioni, complessità ciclomatica e \textit{mutation score} del Sidecar (sezione~\ref{sec:llm}) \\ \hline
+    OpenCode & 2.3.0 (ultima prova) & Harness di destinazione \\ \hline
+    \texttt{@opencode/plugin} & 2.6.1 & API del plugin TypeScript \\ \hline
+    Llama.cpp & -- & Motore di inferenza dei modelli locali utilizzati nelle prove \\ \hline
+    Discord & -- & Riunioni interne \\ \hline
+    Google Meet, Microsoft Teams & -- & Incontri con i proponenti \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Formazione}
+Ogni macro-argomento tecnologico del capitolato è approfondito da un componente in un documento di studio redatto con il template comune (decisioni D~7.1--D~7.3) e pubblicato nella sezione \textit{Studio di tecnologie} del sito (decisione D~8.6). Il documento resta il riferimento per chi assume, negli sprint successivi, il ruolo che usa quella tecnologia.
+
 
 \end{document}
