@@ -1,0 +1,114 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=3cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{0x06tudio} -- Verbale di Riunione}
+\fancyhead[R]{\small Anno Accademico 2026/2027}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macro personalizzata per i riferimenti alle issue su GitHub
+\newcommand{\issue}[1]{\href{https://github.com/0x06tudio/docs/issues/#1}{\textit{\##1}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% Intestazione prima pagina
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+    \vspace{0pt}
+    {\huge \textbf{0x06tudio}} \\[0.5em]
+    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
+    {\normalsize Università degli Studi di Padova}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+    \vspace{0pt}
+    \raggedleft
+    \includegraphics[width=6cm]{../../media/logo.png} \\[0.5em]
+    \small \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{center}
+    {\LARGE \textbf{Verbale Riunione}}
+\end{center}
+
+\vspace{0.5cm}
+
+% Tabella metadati riunione
+\noindent
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Versione:} & 0.1.0 \\
+    \textbf{Stato:} & Bozza \\
+    \textbf{Data:} & 2026/12/23 \\
+    \textbf{Uso:} & Esterno \\
+    \textbf{Partecipanti (Presenti):} & Nicolò Beltrame, Pietro Brocadello, Alberto Cavalletto, Davide Colabove, Andrea Maggio \\
+    \textbf{Assenti:} & Catalin Chirilov \\
+    \textbf{Destinatari:} & Proff. Vardanega, Cardin \\
+    \textbf{Modalità / Luogo:} & Online / Google Meet \\
+    \textbf{Ora inizio:} & 8:30 \\
+    \textbf{Ora fine:} & 8:46 \\
+    \textbf{Durata totale:} & 16 minuti \\
+    \textbf{Partecipanti esterni:} & Prof. Cardin \\
+\end{tabularx}
+
+\vspace{0.5cm}
+
+\section*{Ordine del giorno}
+\begin{enumerate}
+    \item Chiarimenti mirati riguardo l'Analisi dei Requisiti
+    \item Finestra di apertura per colloquio RTB
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\section*{Registro delle modifiche}
+\noindent
+\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
+    0.1.0 & 2026/12/25 & Stesura del documento & Andrea Maggio & / \\ \hline
+\end{tabularx}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Resoconto della discussione}
+
+\subsection{Domande sull'Analisi dei Requisiti}
+Il gruppo ha preparato tre domande riguardo la stesura dei casi d'uso per l'Analisi dei Requisiti del progetto SpecCheck, capitolato C9. Davide Colabove ha presentato lo schermo ed esposto le domande al professore. Le domande fanno riferimento alla versione \texttt{0.9.5} dell'Analisi dei Requisiti.
+\subsubsection*{Domande:}
+\begin{itemize}
+    \item \textbf{Domanda 1:} Per la lettura dei casi d'uso da diversi formati (\texttt{md}, \texttt{mmd}, \texttt{PNG}...) il gruppo ha preparato soltanto un unico caso d'uso, ma si domandava se fosse appropriato averne diversi;
+    \item \textbf{Domanda 2:} Un caso d'uso nello specifico (\texttt{UC-8}) viene sempre avviato a partire da altri casi d'uso (\texttt{UC-9} e \texttt{UC-17}). Il gruppo si domandava se fosse da considerarsi un errore il fatto che venga solamente incluso in altri casi d'uso e non venga mai avviato da un attore primario;
+    \item \textbf{Domanda 3:} Nell'attuale Analisi dei Requisiti il gruppo ha separato in casi d'uso diversi l'installazione e disinstallazione della suite di tool e plugin SpecCheck. Il gruppo si chiedeva se andassero accorpati o se risulta appropriato averli separati.
+\end{itemize}
+\subsubsection*{Risposte:}
+\begin{itemize}
+    \item \textbf{Risposta 1:} La soluzione con un caso d'uso è sbagliata: la funzionalità è la stessa ma viene istanziata e messa in atto in modi diversi. Si tratta di un ottimo esempio del concetto di generalizzazione.
+    \item \textbf{Risposta 2:} Non è un problema: si pensi all'esempio del login e del caso d'uso "Inserire lo username" visto a lezione.
+    \item \textbf{Risposta 3:} Dato che l'installazione è a tutti gli effetti una funzionalità come le altre che presenta al suo interno uno scenario non banale (ad esempio installazione su singolo progetto da terminale o come integrazione di OpenCode) è giusto che venga trattata separatamente.
+\end{itemize}
+
+\subsection{Finestra di apertura per colloquio RTB}
+Il professor Cardin ha chiarito al gruppo che aprirà una finestra per la presentazione del PoC e tenere il colloquio RTB intorno all'11 gennaio. Il gruppo dovrà provvedere a presentare autonomamente la domanda quando si ritiene pronto. 
+\vspace{1cm}
+
+\section{Approvazione esterna}
+Il presente verbale è stato condiviso con il professore in data 2026/12/DD ed è da ritenersi conforme a quanto discusso durante il colloquio.
+
+\end{document}
