@@ -1,0 +1,18 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 22
+skinparam nodesep 16
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase "UC-13: Generazione di\nun documento di\npianificazione guidato\ndai Casi d'Uso" as UC13
+}
+S -- UC13
+A -- UC13
+@enduml

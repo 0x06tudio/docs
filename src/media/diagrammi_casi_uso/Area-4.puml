@@ -1,0 +1,36 @@
+@startuml
+skin rose
+skinparam dpi 200
+skinparam defaultFontName Inter
+skinparam shadowing false
+left to right direction
+skinparam ranksep 22
+skinparam nodesep 16
+skinparam noteBackgroundColor white
+skinparam noteBorderColor #555555
+actor "Sviluppatore" as S
+actor "LLM / Agente AI" as A
+rectangle "SpecCheck\n" {
+  usecase "UC-08: Acquisizione delle specifiche\ndei requisiti" as UC08
+  usecase "UC-16: Analisi strutturale del\ncodice sorgente e comprensione del\ncomportamento" as UC16
+  usecase UC17 as "UC-17: Verifica di conformità del
+codice ai requisiti
+--
+**extension points**
+Registrazione esiti (passo 7)"
+  usecase "UC-18: Rilevazione di porzioni di\ncodice non tracciate da specifiche" as UC18
+  usecase "UC-19: Gestione e tracciamento delle\nnon conformità rilevate" as UC19
+  usecase "UC-21: Ispezione del dettaglio di\ncopertura e delle discrepanze" as UC21
+}
+S -- UC16
+S -- UC17
+S -- UC19
+S -- UC21
+UC17 ..> UC08 : <<include>>
+UC17 ..> UC16 : <<include>>
+UC19 ..> UC21 : <<include>>
+UC17 <.. UC18 : <<extend>>
+A -- UC16
+A -- UC17
+A -- UC18
+@enduml
