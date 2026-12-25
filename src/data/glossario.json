@@ -8,6 +8,10 @@
     "definizione": "Analisi dei Requisiti: documento che traduce i bisogni del capitolato in casi d'uso e requisiti."
   },
   {
+    "termine": "Agente AI",
+    "definizione": "Programma basato su un modello linguistico che pianifica e svolge compiti invocando tool, come l'agente di OpenCode."
+  },
+  {
     "termine": "Agente CLI",
     "definizione": "Assistente basato su LLM usato da riga di comando, che alterna ragionamento del modello e invocazione di strumenti (es. OpenCode)."
   },
@@ -26,6 +30,10 @@
   {
     "termine": "Analista",
     "definizione": "Ruolo di progetto che redige l'Analisi dei Requisiti."
+  },
+  {
+    "termine": "AST (Abstract Syntax Tree)",
+    "definizione": "Rappresentazione ad albero della struttura sintattica del codice sorgente, usata per analizzarlo in modo deterministico senza eseguirlo."
   },
   {
     "termine": "BAC (Budget at Completion)",
@@ -96,8 +104,20 @@
     "definizione": "Attacco che fa eseguire comandi arbitrari al sistema tramite input non validato."
   },
   {
+    "termine": "Commit",
+    "definizione": "Registrazione di un insieme di modifiche nella storia di un repository Git, con un messaggio che le descrive."
+  },
+  {
     "termine": "Committente",
     "definizione": "Chi ordina qualcosa, vaglia le proposte e le espone ai fornitori."
+  },
+  {
+    "termine": "Complessità ciclomatica",
+    "definizione": "Numero di cammini linearmente indipendenti nel flusso di controllo di una funzione; più è alto, più la funzione è difficile da testare e da mantenere."
+  },
+  {
+    "termine": "Context window",
+    "definizione": "Quantità massima di testo (misurata in token) che un modello linguistico può considerare in una singola richiesta."
   },
   {
     "termine": "Controllo di configurazione",
@@ -106,6 +126,10 @@
   {
     "termine": "Controllo di versione",
     "definizione": "Quali specifiche parti della loro storia individuale ci interessa (es. l'ultima versione, quella precedente, ecc..)."
+  },
+  {
+    "termine": "Conventional Commits",
+    "definizione": "Convenzione per i messaggi di commit nella forma tipo(ambito): descrizione, adottata nella repository SpecCheck."
   },
   {
     "termine": "CPI (Cost Performance Index)",
@@ -164,8 +188,28 @@
     "definizione": "Metodologia impiegata dai sistemi di harness per mantenere la coerenza architetturale a lungo termine in progetti software assistiti da LLM, tipicamente tramite file strutturali persistenti e system prompt dinamici."
   },
   {
+    "termine": "Git",
+    "definizione": "Sistema di controllo di versione distribuito usato dal gruppo per documenti e codice."
+  },
+  {
+    "termine": "Gitflow",
+    "definizione": "Modello di gestione dei branch Git in cui ogni modifica nasce su un branch dedicato e confluisce nel branch principale tramite revisione."
+  },
+  {
+    "termine": "GitHub",
+    "definizione": "Piattaforma che ospita i repository Git del gruppo e offre issue, Pull Request, Kanban Board e GitHub Actions."
+  },
+  {
     "termine": "Glossario",
     "definizione": "Spiega ogni termine specializzato del dominio di progetto."
+  },
+  {
+    "termine": "Gold plating",
+    "definizione": "Requisito che non deriva da alcun caso d'uso; SpecCheck lo segnala come requisito non giustificato."
+  },
+  {
+    "termine": "Ground truth",
+    "definizione": "Insieme degli esiti attesi, fissati prima della prova, con cui si confrontano i risultati di uno strumento per misurarne l'accuratezza."
   },
   {
     "termine": "Handshake",
@@ -189,7 +233,7 @@
   },
   {
     "termine": "Indice di Gulpease",
-    "definizione": "Indice di leggibilità tarato sulla lingua italiana che valuta la facilità di lettura di un testo su scala da 0 a 100 in base alla lunghezza media di parole e frasi."
+    "definizione": "Indice di leggibilità per testi in lingua italiana, calcolato su lunghezza di parole e frasi; valori più alti indicano testi più leggibili."
   },
   {
     "termine": "Ingegneria del software",
@@ -198,6 +242,10 @@
   {
     "termine": "Ispezione",
     "definizione": "Tecnica di verifica statica mirata e strutturata, condotta su un documento o codice sorgente mediante l'uso di checklist per individuare difetti o non conformità."
+  },
+  {
+    "termine": "Issue",
+    "definizione": "Scheda di GitHub che descrive un'attività da svolgere, con assegnatario, scadenza e stato."
   },
   {
     "termine": "Iterazione",
@@ -212,6 +260,18 @@
     "definizione": "Protocollo leggero di chiamata di procedure remote che scambia messaggi in formato JSON."
   },
   {
+    "termine": "JSONL (JSON Lines)",
+    "definizione": "Formato di testo con un oggetto JSON per riga; SpecCheck lo usa per esportare un record per caso d'uso."
+  },
+  {
+    "termine": "Kanban Board",
+    "definizione": "Bacheca che rappresenta le attività come schede organizzate in colonne per stato di avanzamento."
+  },
+  {
+    "termine": "LaTeX",
+    "definizione": "Linguaggio di composizione tipografica con cui il gruppo redige i documenti ufficiali."
+  },
+  {
     "termine": "LLM (Large Language Model)",
     "definizione": "Modello linguistico di grandi dimensioni addestrato su vasti corpora testuali, in grado di comprendere, generare e analizzare linguaggio naturale e codice sorgente."
   },
@@ -222,6 +282,10 @@
   {
     "termine": "MCP (Model Context Protocol)",
     "definizione": "Protocollo standard con cui un processo esterno espone strumenti e risorse a un agente basato su LLM."
+  },
+  {
+    "termine": "Merge",
+    "definizione": "Operazione che integra le modifiche di un branch in un altro branch del repository."
   },
   {
     "termine": "Mermaid",
@@ -242,6 +306,10 @@
   {
     "termine": "Modello",
     "definizione": "Un insieme di specifiche che descrivono un fenomeno di interesse (astratto/concreto) in modo oggettivo, non dipendente dall'osservatore e dimostrato corretto empiricamente o per teorema."
+  },
+  {
+    "termine": "Mutation testing",
+    "definizione": "Tecnica che introduce piccole modifiche artificiali (mutanti) nel codice e misura quante di esse la suite di test riesce a rilevare."
   },
   {
     "termine": "MVP (Minimum Viable Product)",
@@ -300,12 +368,36 @@
     "definizione": "Rapporto tra quantità di prodotto realizzato e risorse utilizzate."
   },
   {
+    "termine": "Progettista",
+    "definizione": "Ruolo che definisce l'architettura del prodotto e i contratti tra i suoi componenti."
+  },
+  {
+    "termine": "Progetto di collaudo",
+    "definizione": "Progetto software esistente, con casi d'uso, requisiti e codice, su cui il gruppo verifica il funzionamento di SpecCheck; per il PoC sono eANCI e un sottoinsieme di iTrust."
+  },
+  {
+    "termine": "Programmatore",
+    "definizione": "Ruolo che realizza il codice e i relativi test secondo le norme di codifica."
+  },
+  {
     "termine": "Prompt injection",
     "definizione": "Attacco che inserisce istruzioni malevole nei testi elaborati dal modello per deviarne il comportamento."
   },
   {
+    "termine": "Proponente",
+    "definizione": "Azienda che propone il capitolato e segue il gruppo durante il progetto; per SpecCheck è Zucchetti S.p.A."
+  },
+  {
     "termine": "Prototipo",
     "definizione": "Per provare e scegliere soluzioni, usa e getta o per incrementi."
+  },
+  {
+    "termine": "Pull Request (PR)",
+    "definizione": "Richiesta di integrare le modifiche di un branch nel branch principale, soggetta a revisione e approvazione prima del merge."
+  },
+  {
+    "termine": "Punto di estensione",
+    "definizione": "Passo di un caso d'uso in cui, al verificarsi di una condizione, si innesta un caso d'uso che lo estende."
   },
   {
     "termine": "PV (Planned Value)",
@@ -336,6 +428,10 @@
     "definizione": "Descrizione documentata di una capacità. Può derivare da un Bisogno (capacità necessaria all'utente per risolvere un problema) o essere una Soluzione (condizione che il sistema deve soddisfare per adempiere a un obbligo)."
   },
   {
+    "termine": "Responsabile",
+    "definizione": "Ruolo che pianifica le attività, coordina il gruppo, cura i rapporti con proponente e committente e approva i prodotti."
+  },
+  {
     "termine": "Riuso",
     "definizione": "Copia-incolla opportunistico (occasionale: basso costo e scarso impatto) oppure Sistematico (per progetto o famiglia di prodotti: maggior costo iniziale ma maggior impatto a lungo termine)."
   },
@@ -352,8 +448,20 @@
     "definizione": "Elenco dei componenti software contenuti in un artefatto."
   },
   {
+    "termine": "Scenario alternativo",
+    "definizione": "Variante dello scenario principale di un caso d'uso che porta comunque alle sue postcondizioni."
+  },
+  {
+    "termine": "Scenario di errore",
+    "definizione": "Situazione in cui un caso d'uso termina senza raggiungere le postcondizioni dello scenario principale."
+  },
+  {
     "termine": "SemVer (versionamento semantico)",
     "definizione": "Convenzione di numerazione maggiore.minore.patch che segnala la compatibilità tra versioni."
+  },
+  {
+    "termine": "Server-Sent Events (SSE)",
+    "definizione": "Meccanismo HTTP con cui un server invia a un client un flusso continuo di aggiornamenti su una connessione aperta."
   },
   {
     "termine": "Sidecar",
@@ -366,6 +474,10 @@
   {
     "termine": "Skill",
     "definizione": "Nel contesto dell'agentic coding, documento scritto in linguaggio naturale (tipicamente in formato Markdown) caricato contestualmente nel prompt di un agente per fornirgli procedure, regole e best practice su come svolgere un compito specifico combinando i tool disponibili."
+  },
+  {
+    "termine": "Small Language Model (SLM)",
+    "definizione": "Modello linguistico di dimensioni ridotte, eseguibile localmente con risorse limitate (es. Gemma 4 26B, Qwen 3.8 27B)."
   },
   {
     "termine": "Smoke test",
@@ -390,6 +502,10 @@
   {
     "termine": "SPI (Schedule Performance Index)",
     "definizione": "Indice di rispetto della pianificazione temporale, calcolato come rapporto tra Earned Value (EV) e Planned Value (PV); valori maggiori o uguali a 1 indicano il rispetto della schedulazione."
+  },
+  {
+    "termine": "Sprint",
+    "definizione": "Periodo di lavoro di durata prefissata (per il gruppo, due settimane) al termine del quale si consuntivano attività e risultati."
   },
   {
     "termine": "SSE (Server-Sent Events)",
@@ -432,6 +548,14 @@
     "definizione": "Insieme coordinato di strumenti (skill, tool, comandi, plugin, sidecar) che compongono il prodotto."
   },
   {
+    "termine": "Toy project",
+    "definizione": "Progetto di dimensioni ridotte usato come banco di prova; nel progetto SpecCheck indica i progetti di collaudo."
+  },
+  {
+    "termine": "Traccia pendente",
+    "definizione": "Collegamento che un requisito dichiara verso un caso d'uso non presente nel modello acquisito."
+  },
+  {
     "termine": "Tracciabilità",
     "definizione": "Possibilità di collegare ogni caso d'uso ai requisiti e al codice che lo realizzano, e viceversa."
   },
@@ -458,6 +582,14 @@
   {
     "termine": "Verificatore",
     "definizione": "Ruolo di progetto incaricato di eseguire le attività di verifica statica e dinamica sugli artefatti prodotti, accertandone la conformità alle norme e agli obiettivi di qualità."
+  },
+  {
+    "termine": "Versione mozzata",
+    "definizione": "Copia della versione sana di un progetto di collaudo da cui sono rimossi alcuni casi d'uso e requisiti, così da ottenere errori prevedibili."
+  },
+  {
+    "termine": "Versione sana",
+    "definizione": "Versione di un progetto di collaudo priva di difetti noti: ogni caso d'uso è coperto dai requisiti e ogni requisito deriva da un caso d'uso."
   },
   {
     "termine": "Vibe Coding",
