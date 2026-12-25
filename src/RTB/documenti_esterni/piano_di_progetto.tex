@@ -1,29 +1,49 @@
-\documentclass[a4paper, 11pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[italian]{babel}
-\usepackage{geometry}
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage[italian]{babel}
+    \usepackage{lmodern}
+\else
+    \usepackage{fontspec}
+    \usepackage[italian, bidi=basic, provide=*]{babel}
+    \babelprovide[import, onchar=ids fonts]{english}
+    \babelfont{rm}{Noto Sans}
+\fi
 \usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
-\usepackage{enumitem} % Per gestire meglio la spaziatura degli elenchi
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
 \usepackage{listings} % Utile per eventuali snippet di codice negli studi tecnologici
 \usepackage{xcolor}
 \usepackage{float}
 \usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
 
-% Margini
-\geometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+% Colonne centrate per tabelle
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Palette coerente con l'identità visiva di 0x06tudio
+\definecolor{primaryColor}{HTML}{1B365D}
+\definecolor{accentColor}{HTML}{2B6CB0}
+\definecolor{mutedText}{HTML}{4A5568}
 
 % ==============================================================================
 % VARIABILI DEL DOCUMENTO (Modificare solo questi valori per ogni nuovo file)
 % ==============================================================================
 \newcommand{\DocTitle}{Piano di Progetto}
 \newcommand{\DocSubtitle}{Capitolato C9 -- SpecCheck (Zucchetti S.p.A.)}
-\newcommand{\DocVersion}{0.1.2}
-\newcommand{\DocStatus}{Verificato}
-\newcommand{\DocDate}{2026/12/07}
+\newcommand{\DocVersion}{0.2.2}
+\newcommand{\DocStatus}{Bozza}
+\newcommand{\DocDate}{2026/12/22}
 \newcommand{\DocUsage}{Esterno} % Interno | Esterno
 \newcommand{\DocRecipients}{0x06tudio \\ Zucchetti S.p.A. \\ Prof. Tullio Vardanega \\ Prof. Riccardo Cardin}
 % ==============================================================================
@@ -56,8 +76,8 @@
 % Configurazione stile link
 \hypersetup{
     colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue!70!black,
+    linkcolor=primaryColor,
+    urlcolor=accentColor,
     pdftitle={\DocTitle},
     pdfauthor={0x06tudio}
 }
@@ -73,77 +93,63 @@
 }
 
 % Intestazione e piè di pagina
+\setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small \textit{0x06tudio} -- \DocTitle}
-\fancyhead[R]{\small Anno Accademico 2026/2027}
-\fancyfoot[L]{\small Versione \DocVersion}
-\fancyfoot[R]{\small Pagina \thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textcolor{mutedText}{0x06tudio -- \DocTitle{} (SpecCheck)}}
+\rhead{\small\textcolor{mutedText}{A.A. 2026/2027}}
+\cfoot{\small Pagina \thepage}
 
 \begin{document}
-\thispagestyle{plain}
 
-% --- INTESTAZIONE PRIMA PAGINA ---
-\begin{minipage}[t]{0.6\textwidth}
-    \vspace{0pt}
-    {\huge \textbf{0x06tudio}} \\[0.5em]
-    {\large Progetto didattico di Ingegneria del Software} \\[0.3em]
-    {\normalsize Università degli Studi di Padova}
-\end{minipage}
-\begin{minipage}[t]{0.4\textwidth}
-    \raggedleft
-    \vspace{0pt}
-    \includegraphics[width=5.5cm]{../../media/logo.png} \\[0.5em]
-    \small
-    \href{mailto:0x06tudio@gmail.com}{0x06tudio@gmail.com}
-\end{minipage}
+% ==============================================================================
+% FRONTESPIZIO
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    {\includegraphics[width=0.28\textwidth]{../../media/logo.png}\\[0.8cm]}
+    {\Large \textbf{0x06tudio} --- ZEROSIX STUDIO \par}
+    {\small \href{mailto:0x06tudio@gmail.com}{\texttt{0x06tudio@gmail.com}} \par}
+    \vspace{0.5cm}
+    {\large Università degli Studi di Padova -- Laurea in Informatica \par}
+    {\normalsize Corso di Ingegneria del Software -- Anno Accademico 2026/2027 \par}
+    \vspace{1.8cm}
+    {\Huge \textbf{\textcolor{primaryColor}{Piano di Progetto}} \par}
+    \vspace{0.4cm}
+    {\Large Capitolato C9: \textit{SpecCheck} \par}
+    \vspace{1.8cm}
 
-\vspace{1cm}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{0.92\textwidth}{|c|C|}
+        \hline
+        \textbf{Versione} & \DocVersion \\ \hline
+        \textbf{Stato} & \DocStatus \\ \hline
+        \textbf{Data ultimo aggiornamento} & \DocDate \\ \hline
+        \textbf{Uso} & \DocUsage \\ \hline
+        \textbf{Proponente} & Zucchetti S.p.A. \\ \hline
+        \textbf{Destinatari} & Zucchetti S.p.A., Prof. Tullio Vardanega, Prof. Riccardo Cardin \\ \hline
+        \textbf{Redattori} & Catalin Chirilov, Pietro Brocadello, Davide Colabove \\ \hline
+        \textbf{Verificatori} & Nicolò Beltrame, Davide Colabove, Catalin Chirilov, Andrea Maggio, Pietro Brocadello, Alberto Cavalletto \\ \hline
+    \end{tabularx}
+    \vfill
+\end{titlepage}
 
-\begin{center}
-    {\LARGE \textbf{\DocTitle}} \\[0.4em]
-    {\large \textit{\DocSubtitle}}
-\end{center}
-
-\vspace{0.8cm}
-
-% --- TABELLA INFORMAZIONI DEL DOCUMENTO ---
-\section*{Informazioni sul documento}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{l X}
-    \textbf{Versione:} & \DocVersion \\
-    \textbf{Stato:} & \DocStatus \\
-    \textbf{Data ultimo aggiornamento:} & \DocDate \\
-    \textbf{Uso:} & \DocUsage \\
-    \textbf{Redattori:} & Davide Colabove \\
-                        & Catalin Chirilov \\
-                        & Andrea Maggio \\
-                        & Pietro Brocadello \\
-                        & Alberto Cavalletto \\
-                        & Nicolò Beltrame \\
-    \textbf{Verificatori:} & Nicolò Beltrame \\
-                           & Davide Colabove \\
-                           & Catalin Chirilov \\
-                           & Andrea Maggio \\
-                           & Pietro Brocadello \\
-                           & Alberto Cavalletto \\
-    \textbf{Destinatari:} & \DocRecipients \\
-\end{tabularx}
-
-\vspace{0.5cm}
-
-% --- REGISTRO DELLE MODIFICHE ---
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE
+% ==============================================================================
 \section*{Registro delle modifiche}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|c|c|X|c|c|}
+\begin{longtable}{|P{1.3cm}|P{2.2cm}|P{3.0cm}|P{2.6cm}|P{4.5cm}|}
     \hline
-    \textbf{Versione} & \textbf{Data} & \textbf{Descrizione} & \textbf{Autore} & \textbf{Verificatore} \\ \hline
-    0.1.2 & 2026/12/07 & Ultimata Sezione 4.2.2 fino a 4.2.2.9 e modificata Sezione 4.2.3 & Pietro Brocadello & Andrea Maggio \\ \hline
-    0.1.1 & 2026/11/22 & Completamento Sezione 4.2.2 e aggiunta Sezione 4.2.3 & Pietro Brocadello & Davide Colabove \\ \hline
-    0.1.0 & 2026/11/22 & Stesura iniziale del documento (Sezioni 1, 2, 3, 4.1, 4.2.1 e inizio 4.2.2) & Pietro Brocadello & Nicolò Beltrame\\ \hline
-\end{tabularx}
+    \textbf{Vers.} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Descrizione} \\ \hline
+    \endhead
+    0.2.2 & 2026/12/22 & Catalin Chirilov & / & Aggiornata la descrizione dell'Analisi dei Requisiti nello Sprint 3. Aggiunta allo Sprint 4 la revisione dei casi d'uso e dei requisiti. Aggiornato il riferimento alle Norme di Progetto. Corretto il ruolo di Zucchetti S.p.A. nella tabella informativa \\ \hline
+    0.2.1 & 2026/12/21 & Davide Colabove & / & Corrette le date di fine degli Sprint 3 e 4; aggiornati il prospetto degli sprint, il controllo economico al 2026/12/20, il rischio RA3 e le attività dello Sprint 3 secondo il verbale esterno del 2026/12/18; impostate attività e rischi dello Sprint 4 \\ \hline
+    0.2.0 & 2026/12/19 & Pietro Brocadello & Davide Colabove & Inserita sezione 5.2.4; aggiornate le sezioni 1.3; 2.9, 2.10, 2.11 e 2.12; 3; 4.1, 4.3, 4.4, 4.5, 4.6 e 4.7; 5.2.3; 6 \\ \hline
+    0.1.3 & 2026/12/11 & Catalin Chirilov & Pietro Brocadello & Calcolo delle ore e dei costi del preventivo dello Sprint 3 e stesura delle relative sezioni su attività, decisioni apprese e rischi attesi (Sezione 4.2.3) \\ \hline
+    0.1.2 & 2026/12/07 & Pietro Brocadello & Andrea Maggio & Ultimata Sezione 4.2.2 fino a 4.2.2.9 e modificata Sezione 4.2.3 \\ \hline
+    0.1.1 & 2026/11/22 & Pietro Brocadello & Davide Colabove & Completamento Sezione 4.2.2 e aggiunta Sezione 4.2.3 \\ \hline
+    0.1.0 & 2026/11/22 & Pietro Brocadello & Nicolò Beltrame & Stesura iniziale del documento (Sezioni 1, 2, 3, 4.1, 4.2.1 e inizio 4.2.2) \\ \hline
+\end{longtable}
 
 \newpage
 \tableofcontents
@@ -164,18 +170,20 @@ Le modalità operative e i dettagli relativi al \term{way of working} sono ripor
 \subsection{Definizioni, acronimi e abbreviazioni}
 Per tutti i termini tecnici, gli acronimi e le definizioni utilizzati nel documento si rimanda al \href{https://0x06tudio.github.io/docs/html/glossario.html}{Glossario}, disponibile come documento separato.
 
-Ogni parola presente nel Glossario viene segnata come segue: termine.
+Ogni parola presente nel Glossario viene segnata alla prima occorrenza come segue: \term{termine}.
 
 \subsection{Riferimenti}
 
 \subsubsection{Riferimenti normativi}
 \begin{itemize}[noitemsep]
+    \item Regolamento del progetto didattico (PD1): \\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf};
     \item \term{Capitolato} C9 -- SpecCheck -- Zucchetti S.p.A.: \\
     \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf} \\
-    Ultima consultazione: \tbd{22 novembre 2026};
-    \item Norme di Progetto (versione ): \\
-    \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/norme_di_progetto.pdf} \\
-    Ultima consultazione: \tbd{12 dicembre 2026}.
+    Ultima consultazione: 2026/12/17;
+    \item Norme di Progetto (versione 0.5.2): \\
+        \url{https://raw.githubusercontent.com/0x06tudio/docs/main/out/RTB/documenti_interni/norme_di_progetto.pdf} \\
+        Ultima consultazione: 2026/12/22.
 \end{itemize}
 
 \subsubsection{Riferimenti informativi}
@@ -188,10 +196,10 @@ Ogni parola presente nel Glossario viene segnata come segue: termine.
     Ultima consultazione: 22 novembre 2026;
     \item Tecnologie esplorative (cartella di approfondimenti tecnologici): \\
     \url{https://github.com/0x06tudio/docs/tree/main/out/RTB/documenti_interni/tecnologie_esplorative} \\
-    Ultima consultazione: 22 novembre 2026. In particolare:
+    Ultima consultazione: 2026/12/19. In particolare:
     \begin{itemize}[noitemsep]
         \item Modulo 1 -- \studio{studio_tecnologico_harness_e_opencode.pdf}{Sistemi di Harness e Gestione del Contesto AI}, versione 0.1.0;
-        \item Modulo 2 -- \studio{benchmark_SpecCheck.pdf}{Benchmark per Agenti Software e Metodologie Spec-Driven}, versione 0.1.0;
+        \item Modulo 2 -- \studio{benchmark_SpecCheck.pdf}{Benchmark per Agenti Software e Metodologie Spec-Driven}, versione 0.1.2;
         \item Modulo 3 -- \studio{ingestion_parsing.pdf}{Ingestion e Parsing di Diagrammi Architetturali}, versione 0.1.0;
         \item Modulo 4 -- \studio{tracciabilita_semantica.pdf}{Tracciabilità Semantica: Casi d'Uso vs Specifiche}, versione 0.1.0;
         \item Modulo 5 -- \studio{studio_tecnologico_modulo5_AI_code_analysis.pdf}{Comprensione Comportamentale del Codice (AI Code Analysis)}, versione 0.1.0;
@@ -215,7 +223,7 @@ Ogni rischio è stato identificato ed analizzato, e sono state definite apposite
 
 I rischi possono appartenere a tre macro-categorie:
 \begin{itemize}[noitemsep]
-    \item \textbf{RE (Rischi Economici):} rischi che influenzano tempi, costi, produttività o impegno orario del gruppo;
+    \item \textbf{RE (Rischi di Esecuzione):} rischi tecnologici e di stima che influenzano tempi, costi, produttività o impegno orario del gruppo;
     \item \textbf{RP (Rischi Personali):} rischi legati ai singoli membri, alle loro attività, disponibilità, competenze e condizioni individuali;
     \item \textbf{RA (Rischi Ambientali):} rischi dovuti a fattori esterni, imprevisti o condizioni non controllabili direttamente dal gruppo.
 \end{itemize}
@@ -354,6 +362,90 @@ Ogni rischio possiede una frequenza probabile di avvenimento e un impatto, espre
 \caption{Informazioni sul rischio RA2}
 \end{table}
 
+\subsection{RE4: Evoluzione di OpenCode}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Tipologia} & \textbf{Descrizione} \\ \hline
+    Codice & RE4 \\ \hline
+    Nome & Evoluzione di OpenCode e della sua API dei plugin \\ \hline
+    Descrizione & OpenCode e il pacchetto \texttt{@opencode/plugin} cambiano versione frequentemente; una modifica dell'API può rendere inutilizzabile il plugin o cambiare il caricamento di skill e comandi. \\ \hline
+    Mitigazione & Plugin sottile che delega tutto al Sidecar, versione del protocollo controllata all'avvio, versioni provate riportate nelle Norme di Progetto e prova in OpenCode a ogni aggiornamento. \\ \hline
+    Frequenza probabile di avvenimento & Media \\ \hline
+    Ripercussioni & Elevate \\ \hline
+\end{tabularx}
+\caption{Informazioni sul rischio RE4}
+\end{table}
+
+\subsection{RE5: Costo dei modelli remoti}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Tipologia} & \textbf{Descrizione} \\ \hline
+    Codice & RE5 \\ \hline
+    Nome & Costo d'uso dei modelli linguistici remoti \\ \hline
+    Descrizione & La verifica requisiti $\rightarrow$ codice dell'MVP e le misure ripetute richieste dal Piano di Qualifica consumano token dei modelli grandi, con il rischio di superare il limite di costo indicato dal capitolato. \\ \hline
+    Mitigazione & Contesto limitato agli estratti pertinenti, misure ripetute solo sullo split \texttt{dev}, limite di consumo configurabile e prove preliminari con modelli locali. \\ \hline
+    Frequenza probabile di avvenimento & Media \\ \hline
+    Ripercussioni & Medie \\ \hline
+\end{tabularx}
+\caption{Informazioni sul rischio RE5}
+\end{table}
+
+\subsection{RA3: Decisioni del proponente non confermate}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Tipologia} & \textbf{Descrizione} \\ \hline
+    Codice & RA3 \\ \hline
+    Nome & Decisioni del proponente non ancora confermate \\ \hline
+    Descrizione & Il proponente ha visto la dimostrazione del PoC (\vest{2026}{12}{18}) e ha chiesto un ulteriore progetto di collaudo con errori marcati e una nuova skill di confronto tra casi d'uso, da definire al prossimo incontro. Alcune scelte che vincolano l'MVP restano assunzioni del gruppo in attesa di conferma: il linguaggio del codice da verificare, le soglie di accuratezza e la sintassi dei marcatori (assunzioni A1, A3 e A4 dell'Analisi dei Requisiti); l'incontro di validazione dell'Analisi dei Requisiti previsto dalla decisione D~8.3 non si è ancora svolto. \\ \hline
+    Mitigazione & Assunzioni numerate nell'Analisi dei Requisiti, incontro con il proponente all'inizio della PB con ordine del giorno costruito sulle assunzioni, componenti dipendenti dal linguaggio isolati dietro un'interfaccia. \\ \hline
+    Frequenza probabile di avvenimento & Elevata \\ \hline
+    Ripercussioni & Elevate \\ \hline
+\end{tabularx}
+\caption{Informazioni sul rischio RA3}
+\end{table}
+
+\subsection{Matrice dei rischi}
+La tabella riassume i rischi e l'indicatore con cui il Responsabile ne rileva il manifestarsi durante lo sprint.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Frequenza} & \textbf{Ripercussioni} & \textbf{Indicatore di rilevamento} \\ \hline
+    RE1 & Elevata & Elevate & Issue tecniche aperte oltre la scadenza; fallimenti ripetuti della CI \\ \hline
+    RE2 & Media & Elevate & Scostamento tra ore consuntivate e preventivate superiore al 10\% \\ \hline
+    RE3 & Media & Medie & Esiti diversi su ripetizioni della stessa verifica (MPD-09 del Piano di Qualifica) \\ \hline
+    RE4 & Media & Elevate & Nuova versione di OpenCode o di \texttt{@opencode/plugin}; errore di caricamento del plugin \\ \hline
+    RE5 & Media & Medie & Costo cumulato dei modelli oltre il 50\% del limite concordato prima della fine della PB \\ \hline
+    RP1 & Media & Elevate & Disponibilità dichiarata in pianificazione inferiore alle ore preventivate \\ \hline
+    RP2 & Elevata & Medie & Ore consuntivate individuali inferiori al 70\% del preventivo \\ \hline
+    RP3 & Molto bassa & Elevate & PR respinte dal Verificatore per fraintendimento del compito \\ \hline
+    RA1 & Bassa & Molto elevate & Segnalazione di indisponibilità di un componente \\ \hline
+    RA2 & Media & Elevate & Requisiti modificati dopo la verifica; osservazioni del proponente o del committente \\ \hline
+    RA3 & Elevata & Elevate & Assunzioni dell'Analisi dei Requisiti ancora aperte all'inizio di uno sprint \\ \hline
+\end{tabularx}
+\caption{Matrice dei rischi e indicatori di rilevamento}
+\end{table}
+
+% ==============================================================================
+\section{Modello di sviluppo}
+Il gruppo adotta un modello di sviluppo \textbf{incrementale} articolato in sprint di due settimane, dal lunedì alla domenica. Ogni incremento produce documenti e codice verificati e aggiunge funzioni al prodotto senza rimettere in discussione quelle già approvate.
+
+Ogni sprint segue lo stesso ciclo:
+\begin{itemize}[noitemsep]
+    \item \textbf{Pianificazione:} nella prima riunione interna il Responsabile assegna i ruoli secondo la rotazione, apre le issue dello sprint con assegnatario e scadenza e stima le ore per ruolo (sezione «Preventivo»);
+    \item \textbf{Esecuzione e verifica:} ogni attività si svolge su un branch dedicato e arriva su \texttt{main} tramite Pull Request verificata e approvata, secondo il \term{way of working} delle Norme di Progetto;
+    \item \textbf{Controllo:} alla chiusura il Responsabile registra le ore nel registro \texttt{rendicontazione\_\allowbreak{}ore.xlsx}, compila il consuntivo, aggiorna le risorse rimanenti e il cruscotto del Piano di Qualifica;
+    \item \textbf{Retrospettiva:} il gruppo valuta rischi incontrati, efficacia delle mitigazioni e migliorie, che entrano nella pianificazione dello sprint successivo.
+\end{itemize}
+Il modello incrementale si adatta al carattere esplorativo del capitolato: il PoC della RTB dimostra la fattibilità delle tecnologie su un perimetro ridotto; l'MVP riusa le parti del PoC che superano la verifica, come i contratti dati, il motore di verifica casi d'uso $\rightarrow$ requisiti e i progetti di collaudo, e riprogetta le altre nella Specifica Tecnica.
+
 % ==============================================================================
 \section{Pianificazione nel lungo termine}
 
@@ -378,7 +470,7 @@ Il preventivo iniziale, già definito nel documento menzionato precedentemente, 
 \caption{Ore per ciascun ruolo e calcolo dei costi totali}
 \end{table}
 
-La data di consegna prevista per la RTB è il 2026/12/18.
+La data di consegna prevista per la RTB era il 2026/12/18. La candidatura è stata spostata al \tbd{2027/01/GG} per allineare i documenti alla ristrutturazione della repository SpecCheck, alle versioni sana e mozzata dei progetti di collaudo introdotte nello Sprint 3 e alla revisione dell'\textit{Analisi dei Requisiti}, mentre il colloquio RTB è stato posticipato alla settimana del \tbd{2027/01/18--22}.
 
 \subsection{Attività previste per la RTB}
 Le attività previste per la RTB (Requirements and Technology Baseline) sono riassunte nella seguente tabella:
@@ -403,7 +495,93 @@ Le attività previste per la RTB (Requirements and Technology Baseline) sono ria
 Ogni attività che inizia, continua o finalizza la stesura delle documentazioni menzionate nella tabella è definita all'interno di ogni sprint nella sezione ``Attività da svolgere''.
 
 \subsection{Attività previste per la PB}
-Questa sezione verrà redatta dopo il superamento della RTB, in modo da consentire una stesura più accurata durante la PB (Product Baseline).
+Le attività della PB (Product Baseline) sono pianificate nel dettaglio sprint per sprint; a livello di baseline sono:
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Attività} & \textbf{Descrizione} \\ \hline
+    Specifica Tecnica & Documento esterno che descrive architettura, componenti, contratti e pattern del prodotto. \\ \hline
+    \term{Minimum Viable Product} & Prodotto che soddisfa tutti i requisiti obbligatori dell'Analisi dei Requisiti, in particolare la verifica requisiti $\rightarrow$ codice. \\ \hline
+    Manuale Utente & Documento esterno per installare e usare SpecCheck. \\ \hline
+    Manuale di estensione & Documento esterno per chi aggiunge skill, comandi e tool, richiesto dal capitolato. \\ \hline
+    Aggiornamento dei documenti RTB & Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario aggiornati con gli esiti della RTB e della PB. \\ \hline
+    Validazione con il proponente & Dimostrazione dell'MVP a Zucchetti S.p.A. sui progetti di collaudo prima della candidatura. \\ \hline
+    Lettera di presentazione PB & Candidatura alla revisione PB. \\ \hline
+\end{tabularx}
+\caption{Attività previste per la PB}
+\end{table}
+
+\subsection{Calendario delle milestone}
+Il calendario riprende quello del Preventivo dei costi e degli impegni orari e tiene conto dei due periodi di disponibilità ridotta: le festività natalizie (dal 2026/12/23 al 2027/01/06) e la sessione invernale d'esami (gennaio e febbraio 2027).
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|l|X|}
+    \hline
+    \textbf{Milestone} & \textbf{Data} & \textbf{Prodotti} \\ \hline
+    Candidatura al capitolato C9 & 2026/11/06 & Documenti di candidatura \\ \hline
+    Inizio dell'analisi e dello studio delle tecnologie & 2026/11/09 & Studi tecnologici \\ \hline
+    Candidatura alla RTB & \tbd{2027/01/GG} (prevista 2026/12/18) & Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto, Glossario, PoC \\ \hline
+    Colloquio RTB & \tbd{2027/01/18--22} (previsto 2027/01/11) & -- \\ \hline
+    Candidatura alla PB & 2027/03/12 & Specifica Tecnica, MVP, Manuale Utente, manuale di estensione \\ \hline
+    Colloquio PB e consegna finale & 2027/03/24 & -- \\ \hline
+\end{tabularx}
+\caption{Calendario delle milestone}
+\end{table}
+
+\subsection{Prospetto degli sprint}
+Le ore degli sprint dal 4 al 10 sono una proposta da confermare all'inizio di ciascuno sprint: distribuiscono le 409 ore rimanenti dopo il consuntivo dello Sprint 3, con un carico ridotto nei periodi di disponibilità limitata.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|l|l|X|c|}
+    \hline
+    \textbf{Sprint} & \textbf{Periodo} & \textbf{Obiettivi principali} & \textbf{Ore} \\ \hline
+    1 & 2026/11/09 -- 2026/11/22 & Avvio, repository, sito, Glossario, inizio Norme di Progetto & 29 (cons.) \\ \hline
+    2 & 2026/11/23 -- 2026/12/06 & Studi tecnologici, dataset eANCI, repository SpecCheck, prime stesure RTB & 40 (cons.) \\ \hline
+    3 & 2026/12/07 -- 2026/12/20 & PoC e ristrutturazione della repository SpecCheck, documenti RTB, revisione con il proponente & 74 (cons.) \\ \hline
+    4 & 2026/12/21 -- 2027/01/03 & Correzioni e allineamento dei documenti RTB, preparazione candidatura; festività & \tbd{30} \\ \hline
+    5 & 2027/01/04 -- 2027/01/17 & Candidatura RTB, incontro con il proponente su assunzioni ed errori marcati, avvio della Specifica Tecnica & \tbd{40} \\ \hline
+    6 & 2027/01/18 -- 2027/01/31 & Colloquio RTB, Specifica Tecnica, estrattore del codice Java, benchmark requisiti $\rightarrow$ codice & \tbd{45} \\ \hline
+    7 & 2027/02/01 -- 2027/02/14 & Verifica requisiti $\rightarrow$ codice con LLM, stato «non giudicato» & \tbd{45} \\ \hline
+    8 & 2027/02/15 -- 2027/02/28 & Dashboard completa, stato persistente, misure con modelli grandi e piccoli & \tbd{90} \\ \hline
+    9 & 2027/03/01 -- 2027/03/14 & Manuali, test di accettazione, validazione con il proponente, candidatura PB & \tbd{95} \\ \hline
+    10 & 2027/03/15 -- 2027/03/24 & Correzioni finali e colloquio PB & \tbd{64} \\ \hline
+    \multicolumn{3}{|r|}{\textbf{Totale}} & \textbf{552} \\ \hline
+\end{tabularx}
+\caption{Prospetto degli sprint}
+\end{table}
+
+Dopo il consuntivo dello Sprint 3 restano 30 ore di Responsabile, 32 di Amministratore, 77 di Analista, 105 di Progettista, 62 di Verificatore e 103 di Programmatore. Le ore di verifica sono già state superiori al preventivo nello Sprint 1: se lo scostamento si ripete, il gruppo sposta ore dal ruolo di Progettista a quello di Verificatore restando entro il costo complessivo di 11.540\,\texteuro.
+
+\subsection{Struttura delle attività (WBS)}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Pacchetto} & \textbf{Contenuto} \\ \hline
+    WBS1 & Gestione di progetto & Pianificazione degli sprint, rapporti con proponente e committente, verbali, diari di bordo, controllo economico e dei rischi \\ \hline
+    WBS2 & Analisi dei requisiti & Casi d'uso e diagrammi, requisiti, decisioni e assunzioni, tracciamento \\ \hline
+    WBS3 & Progettazione & Contratti tra plugin, skill e Sidecar; schemi dei dati; Specifica Tecnica \\ \hline
+    WBS4 & Sviluppo & PoC: acquisizione multi-formato, verifica casi d'uso $\rightarrow$ requisiti, dashboard, installer. MVP: verifica requisiti $\rightarrow$ codice, stato persistente, estensioni della dashboard \\ \hline
+    WBS5 & Verifica e validazione & Test automatici e CI, progetti di collaudo eANCI e iTrust (versioni sana e mozzata, specifiche con anomalie), test di accettazione, validazione con il proponente \\ \hline
+    WBS6 & Documentazione e qualità & Norme di Progetto, Piano di Qualifica, Glossario, Manuale Utente, manuale di estensione \\ \hline
+\end{tabularx}
+\caption{Struttura delle attività}
+\end{table}
+
+\subsection{Cammino critico}
+La consegna della PB dipende dalla sequenza seguente; un ritardo su uno dei passi sposta tutti i successivi:
+\begin{enumerate}[noitemsep]
+    \item conferma con il proponente del linguaggio del codice e delle soglie (rischio RA3), entro lo Sprint 5;
+    \item estrattore deterministico del codice Java e benchmark requisiti $\rightarrow$ codice con non conformità iniettate (Sprint 6);
+    \item verifica requisiti $\rightarrow$ codice con il modello linguistico e misure MPD-07--MPD-10 (Sprint 7--8);
+    \item dashboard completa e stato persistente (Sprint 8);
+    \item manuali, test di accettazione e validazione con il proponente prima della candidatura del 2027/03/12 (Sprint 9).
+\end{enumerate}
+La Specifica Tecnica procede in parallelo ai passi 2--4 e non è sul cammino critico.
 
 % ==============================================================================
 \section{Pianificazione a breve termine}
@@ -445,7 +623,7 @@ Seguiranno ora le descrizioni dei vari periodi di lavoro, nelle quali verranno e
 \end{tabular}
 \end{table}
 
-Questo primo periodo ha una durata di due settimane e comprende le attività di candidatura e di avvio del progetto.
+Questo primo periodo ha una durata di due settimane e comprende l'avvio del progetto dopo la candidatura. L'elenco seguente riporta anche le attività di candidatura svolte dal 2026/10/16 al 2026/11/06, che non rientrano nel preventivo: le ore del consuntivo si riferiscono al solo periodo dello sprint.
 
 Le attività da svolgere, definite nei verbali interni
 \vint{2026}{10}{16}, \vint{2026}{10}{22}, \vint{2026}{10}{26},
@@ -627,11 +805,11 @@ nella tabella; il simbolo -- indica che non sono state svolte ore per quel ruolo
 \begin{tabular}{|l|c|c|c|c|c|c|}
     \hline
     & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
-    D. Colabove & -- & \dneg{2} {3} & -- & \dpos{3} {3} & -- & -- \\ \hline
+    D. Colabove & -- & 3 \dneg{2} & -- & 3 \dpos{3} & -- & -- \\ \hline
     C. Chirilov & -- & -- & 8 & -- & -- & -- \\ \hline
-    A. Maggio & -- & -- & -- & -- & -- & \dneg{1} {7} \\ \hline
+    A. Maggio & -- & -- & -- & -- & -- & 7 \dneg{1} \\ \hline
     P. Brocadello & -- & -- & -- & 8 & -- & -- \\ \hline
-    A. Cavalletto & -- & -- & -- & -- & \dneg{1} {6} & -- \\ \hline
+    A. Cavalletto & -- & -- & -- & -- & 6 \dneg{1} & -- \\ \hline
     N. Beltrame & 5 & -- & -- & -- & -- & -- \\ \hline
 \end{tabular}
 \caption{Sprint 2: Consuntivo}
@@ -704,24 +882,155 @@ la progettazione del PoC.
 \begin{tabular}{|l|l|}
     \hline
     Inizio & 2026/12/07 \\ \hline
-    Fine prevista & 2026/12/21 \\ \hline
+    Fine prevista & 2026/12/20 \\ \hline
+    Fine reale & 2026/12/20 \\ \hline
+    Giorni di ritardo & 0 \\ \hline
+\end{tabular}
+\end{table}
+
+Questo terzo sprint è finalizzato al consolidamento della documentazione di baseline in vista della candidatura alla RTB e allo sviluppo del \term{Proof of Concept}.
+
+Le attività da svolgere e le decisioni operative apprese dal \vint{2026}{12}{07} e dal \vint{2026}{12}{11} sono:
+\begin{itemize}[noitemsep]
+    \item Completamento dei documenti della baseline RTB in vista della candidatura:
+    \begin{itemize}[noitemsep]
+        \item \textit{Analisi dei Requisiti} (\issue{105}): casi d'uso delle cinque aree con i relativi diagrammi, requisiti con consegna e metodo di verifica, decisioni del proponente, assunzioni e tracciamento;
+        \item \textit{Piano di Qualifica} (\issue{104}): progetti di collaudo eANCI e iTrust con le versioni sana e mozzata, obiettivi di qualità del prodotto, test di accettazione e cruscotto della RTB;
+        \item \textit{Piano di Progetto} (\issue{106}): consuntivo dello Sprint 3, modello di sviluppo, prospetto degli sprint e rischi;
+        \item \textit{Norme di Progetto} (\issue{108}): standard dei casi d'uso, gestione della configurazione, processi primari e organizzativi, norme sui progetti di collaudo e sull'uso di LLM nello sviluppo (decisione D\,12.3, \issue{113});
+    \end{itemize}
+    \item Sviluppo del \term{Proof of Concept} (decisione D\,11.1, poi esteso): acquisizione dei casi d'uso da Mermaid, PlantUML, XMI e schede Markdown, con i diagrammi PNG trascritti dalla skill; rappresentazione intermedia validata da JSON Schema; controlli di coerenza e di \textit{prompt injection}; verifica casi d'uso $\rightarrow$ requisiti con dashboard testuale e report HTML; plugin, skill, comandi e tool per OpenCode con installer Bash e PowerShell; pipeline di integrazione continua (decisione D\,8.5);
+    \item Ristrutturazione della repository SpecCheck, a completamento della struttura definita dalla decisione D\,12.1: Sidecar in \texttt{sidecar/}, test in \texttt{tests/}, progetti di collaudo e convertitore eANCI in \texttt{toy-projects/}; per ogni progetto di collaudo una versione sana e una versione mozzata, che produce errori completi oltre a quelli parziali, come chiesto dal proponente;
+    \item Revisione informale dello stato del PoC con il proponente (decisione D\,12.2, \issue{112}), svolta il 2026/12/18 (\vest{2026}{12}{18});
+    \item Aggiornamento del documento \textit{Benchmark SpecCheck} delle tecnologie esplorative con l'istanziazione del \textit{Golden Dataset} su \textit{eANCI}; il sottoinsieme di \textit{iTrust} è stato poi reintrodotto come secondo progetto di collaudo, per verificare che il motore non dipenda dal progetto analizzato;
+    \item Applicazione delle decisioni organizzative e di processo stabilite dal gruppo:
+    \begin{itemize}[noitemsep]
+        \item Adozione della convenzione di nomenclatura \texttt{snake\_case} (tutto minuscolo con carattere underscore \texttt{\_} al posto degli spazi) per i file destinati all'aggiornamento automatico del sito web della documentazione (decisione D\,11.3);
+        \item Applicazione della procedura di verifica e approvazione incrementale delle singole versioni dei documenti esterni tramite Pull Request, effettuando il merge sul branch principale solo a documento ultimato (decisione D\,11.4).
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Rischi attesi}
+I possibili rischi attesi per lo Sprint 3 sono:
+\begin{itemize}[noitemsep]
+    \item RE1: difficoltà tecniche nello sviluppo della pipeline di ingestion e parsing multi-formato (\texttt{Mermaid}, testo e immagini \texttt{PNG}) verso lo schema \texttt{JSON} del \term{Proof of Concept};
+    \item RE2: sovraccarico o stima errata del lavoro dovuto all'elevato impegno orario pianificato (73 ore) in concomitanza con la scadenza di consegna della RTB (2026/12/18);
+    \item RE3: variabilità e non determinismo nell'estrazione strutturata da input non formalizzati (testo libero e immagini \texttt{PNG}) tramite modelli linguistici;
+    \item RP1: riduzione della disponibilità individuale dei componenti a causa degli impegni legati agli altri corsi universitari nel periodo pre-natalizio;
+    \item RA2: possibili disallineamenti o raffinamenti tardivi nella definizione dei requisiti e dei casi d'uso prima del congelamento per la RTB.
+\end{itemize}
+
+\paragraph{Preventivo}
+Si prospetta l'utilizzo delle seguenti risorse:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+    \hline
+    & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
+    D. Colabove & -- & -- & 14 & -- & -- & -- \\ \hline
+    C. Chirilov & -- & -- & -- & -- & -- & 14 \\ \hline
+    A. Maggio & -- & -- & -- & 15 & -- & -- \\ \hline
+    P. Brocadello & -- & -- & -- & -- & 14 & -- \\ \hline
+    A. Cavalletto & 8 & -- & -- & -- & -- & -- \\ \hline
+    N. Beltrame & -- & 8 & -- & -- & -- & -- \\ \hline
+\end{tabular}
+\caption{Sprint 3: Preventivo}
+\end{table}
+
+Il totale preventivato per lo sprint è \textbf{73 ore}, per un costo complessivo di \textbf{1.535\,\texteuro}.
+
+\paragraph{Consuntivo}
+Il consuntivo è stato compilato alla chiusura dello sprint (2026/12/20).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+    \hline
+    & \rotatebox{60}{\term{Responsabile}} & \rotatebox{60}{\term{Amministratore}} & \rotatebox{60}{\term{Analista}} & \rotatebox{60}{\term{Programmatore}} & \rotatebox{60}{\term{Verificatore}} & \rotatebox{60}{\term{Progettista}} \\ \hline
+    D. Colabove & -- & -- & 10 \dneg{4} & 4 \dpos{4} & -- & -- \\ \hline
+    C. Chirilov & -- & -- & -- & -- & 1 \dpos{1} & 13 \dneg{1} \\ \hline
+    A. Maggio & -- & -- & -- & 14 \dneg{1} & -- & -- \\ \hline
+    P. Brocadello & -- & -- & -- & 4 \dpos{4} & 10 \dneg{4} & -- \\ \hline
+    A. Cavalletto & 7 \dneg{1} & -- & -- & -- & 2 \dpos{2} & -- \\ \hline
+    N. Beltrame & -- & 7 \dneg{1} & -- & -- & 2 \dpos{2} & -- \\ \hline
+\end{tabular}
+\caption{Sprint 3: Consuntivo}
+\end{table}
+
+Il totale consuntivato per lo sprint è \textbf{74 ore}, per un costo complessivo di \textbf{1.480\,\texteuro}.
+
+Le ore dedicate alla programmazione sono aumentate rispetto al preventivo per sostenere lo sviluppo e la ristrutturazione del \term{Proof of Concept}. L'aumento delle ore di verifica è stato necessario per controllare i documenti della baseline RTB e il codice prodotto. Le riduzioni registrate per alcuni ruoli derivano dalla maggior rapidità di alcune attività rispetto alle stime iniziali e dalla riallocazione delle risorse verso i compiti con scadenza più prossima.
+
+\paragraph{Aggiornamento delle risorse rimanenti}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \textbf{Ruolo} & \textbf{Costo} & \textbf{Ore} & \textbf{Costo effettivo} & \textbf{Ore rimanenti} & \textbf{Budget rimanente} \\ \hline
+    \term{Responsabile} & 30 \texteuro/h & 7 & 210 & 30 \rdec{7} & 900 \rdec{210} \\ \hline
+    \term{Amministratore} & 20 \texteuro/h & 7 & 140 & 32 \rdec{7} & 640 \rdec{140} \\ \hline
+    \term{Analista} & 25 \texteuro/h & 10 & 250 & 77 \rdec{10} & 1925 \rdec{250} \\ \hline
+    \term{Progettista} & 25 \texteuro/h & 13 & 325 & 105 \rdec{13} & 2625 \rdec{325} \\ \hline
+    \term{Verificatore} & 15 \texteuro/h & 15 & 225 & 62 \rdec{15} & 930 \rdec{225} \\ \hline
+    \term{Programmatore} & 15 \texteuro/h & 22 & 330 & 103 \rdec{22} & 1545 \rdec{330} \\ \hline
+    \textbf{Totale} & -- & 74 & 1480 & 409 \rdec{74} & 8565 \rdec{1480} \\ \hline
+\end{tabular}}
+\caption{Sprint 3: Aggiornamento risorse}
+\end{table}
+
+\paragraph{Rischi incontrati}
+È stato incontrato il rischio RE2: lo spostamento della candidatura alla RTB rispetto alla data prevista è dovuto alla ristrutturazione della repository SpecCheck e all'introduzione delle versioni sana e mozzata dei progetti di collaudo, attività che hanno richiesto più tempo della stima iniziale.
+
+\paragraph{Efficacia delle strategie di gestione di mitigazione dei rischi}
+La riallocazione delle ore verso sviluppo, verifica e documentazione ha permesso di completare le attività principali dello sprint nonostante lo spostamento della candidatura RTB. Il monitoraggio preventivo-consuntivo ha evidenziato gli scostamenti per ruolo e ha reso possibile distribuire il lavoro in modo più coerente con le scadenze.
+
+\paragraph{Migliorie da attuare per le attività future}
+Nei prossimi sprint sarà utile riservare tempo esplicito alla ristrutturazione della repository, alla verifica dei documenti di baseline e alla preparazione dei progetti di collaudo. Inoltre, le stime dovranno includere margini per correzioni successive alle revisioni del proponente e per eventuali aggiornamenti delle tecnologie utilizzate.
+
+\paragraph{Retrospettiva}
+Lo sprint ha portato a termine il consolidamento della documentazione RTB e lo sviluppo del \term{Proof of Concept}, oltre alla ristrutturazione della repository SpecCheck e alla revisione con il proponente. Lo spostamento della candidatura e gli scostamenti nelle ore hanno confermato la necessità di pianificazioni più prudenti per attività tecniche e documentali con scadenze ravvicinate.
+
+% ------------------------------------------------------------------------------
+\subsubsection{Sprint 4}
+
+\paragraph{Informazioni generali e attività da svolgere}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+    \hline
+    Inizio & 2026/12/21 \\ \hline
+    Fine prevista & 2027/01/03 \\ \hline
     Fine reale & \tbd{AAAA/MM/GG} \\ \hline
     Giorni di ritardo & \tbd{--} \\ \hline
 \end{tabular}
 \end{table}
 
-Le attività da svolgere, definite nel verbale interno del 2026/12/07, sono:
+Le attività da svolgere e le decisioni operative apprese dal \vest{2026}{12}{18} sono:
 \begin{itemize}[noitemsep]
-    \item \tbd{Da definire}
+    \item Preparazione della candidatura alla RTB: verifica e approvazione delle versioni finali di Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario, lettera di presentazione e merge dei branch su \texttt{main};
+    \item Merge su \texttt{main} della ristrutturazione della repository SpecCheck e nuova dimostrazione in OpenCode del plugin attuale;
+    \item Revisione dei casi d'uso e dei requisiti dell'\textit{Analisi dei Requisiti}: accorpamento di passi interni e doppioni, distinzione tra scenari alternativi e scenari di errore secondo le indicazioni del Prof. Cardin (annuncio del 2026/12/12), nuovi diagrammi, divisione dei requisiti che univano più proprietà e allineamento di \textit{Piano di Qualifica} e \textit{Norme di Progetto};
+    \item Archiviazione del verbale esterno del 2026/12/18 firmato dal referente (decisione D\,8.1);
+    \item Preparazione del prossimo incontro con il proponente: un ulteriore progetto di collaudo con errori marcati e una proposta di perimetro per la skill di confronto tra casi d'uso.
 \end{itemize}
 
 \paragraph{Rischi attesi}
+I possibili rischi attesi per lo Sprint 4 sono:
 \begin{itemize}[noitemsep]
-    \item \tbd{Da definire}
+    \item RP1: riduzione della disponibilità individuale dei componenti per la preparazione degli esami della sessione invernale;
+    \item RP2: riduzione della disponibilità individuale dei componenti durante le festività;
+    \item RE2: sovraccarico dovuto alle correzioni dei documenti da completare prima della candidatura;
+    \item RA2: modifiche ai requisiti derivanti dalle nuove richieste del proponente (\vest{2026}{12}{18});
+    \item RA3: richieste del proponente non ancora tradotte in requisiti e assunzioni non ancora confermate.
 \end{itemize}
 
 \paragraph{Preventivo}
-Inserire le ore previste per ciascun componente e ruolo:
+\tbd{Da compilare all'inizio dello sprint.}
 
 \begin{table}[H]
 \centering
@@ -736,13 +1045,13 @@ Inserire le ore previste per ciascun componente e ruolo:
     A. Cavalletto & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
     N. Beltrame & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
 \end{tabular}
-\caption{Sprint 3: Preventivo}
+\caption{Sprint 4: Preventivo}
 \end{table}
 
-Il totale preventivato per lo sprint è \textbf{\tbd{--}}.
+Il totale preventivato per lo sprint è \textbf{\tbd{--} ore}, per un costo complessivo di \textbf{\tbd{--}\,\texteuro}.
 
 \paragraph{Consuntivo}
-Da compilare al termine dello sprint, inserendo le ore effettivamente svolte:
+\tbd{Da compilare al termine dello sprint.}
 
 \begin{table}[H]
 \centering
@@ -757,13 +1066,31 @@ Da compilare al termine dello sprint, inserendo le ore effettivamente svolte:
     A. Cavalletto & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
     N. Beltrame & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
 \end{tabular}
-\caption{Sprint 3: Consuntivo}
+\caption{Sprint 4: Consuntivo}
 \end{table}
 
-Il totale consuntivato per lo sprint è \textbf{\tbd{--}}.
+Il totale consuntivato per lo sprint è \textbf{\tbd{--} ore}, per un costo complessivo di \textbf{\tbd{--}\,\texteuro}.
 
 \paragraph{Aggiornamento delle risorse rimanenti}
 \tbd{Da compilare al termine dello sprint.}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \textbf{Ruolo} & \textbf{Costo} & \textbf{Ore} & \textbf{Costo effettivo} & \textbf{Ore rimanenti} & \textbf{Budget rimanente} \\ \hline
+    \term{Responsabile} & 30 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \term{Amministratore} & 20 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \term{Analista} & 25 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \term{Progettista} & 25 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \term{Verificatore} & 15 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \term{Programmatore} & 15 \texteuro/h & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+    \textbf{Totale} & -- & \tbd{--} & \tbd{--} & \tbd{--} & \tbd{--} \\ \hline
+\end{tabular}}
+\caption{Sprint 4: Aggiornamento risorse}
+\end{table}
 
 \paragraph{Rischi incontrati}
 \tbd{Da compilare al termine dello sprint.}
@@ -776,5 +1103,26 @@ Il totale consuntivato per lo sprint è \textbf{\tbd{--}}.
 
 \paragraph{Retrospettiva}
 \tbd{Da compilare al termine dello sprint.}
+
+% ==============================================================================
+\section{Controllo economico}
+Alla chiusura di ogni sprint il Responsabile confronta preventivo e consuntivo cumulati e calcola gli indicatori \textit{Earned Value Management} definiti nel Piano di Qualifica (MP-01--MP-08). Uno scostamento cumulato superiore al 10\% del preventivo, oppure un indice CPI o SPI inferiore a 0,9, richiede un'azione correttiva nella pianificazione dello sprint successivo.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|X|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|}
+    \hline
+    \textbf{Sprint} & \textbf{Preventivo (\texteuro)} & \textbf{Consuntivo (\texteuro)} & \textbf{Differenza (\texteuro)} & \textbf{Budget rimanente (\texteuro)} \\ \hline
+    Sprint 1 & 610 & 655 & \dpos{45} & 10885 \\ \hline
+    Sprint 2 & 875 & 840 & \dneg{35} & 10045 \\ \hline
+    Cumulato al 2026/12/06 & 1485 & 1495 & \dpos{10} & 10045 \\ \hline
+    Sprint 3 & 1535 & 1480 & \dneg{55} & 8565 \\ \hline
+    Cumulato al 2026/12/20 & 3020 & 2975 & \dneg{45} & 8565 \\ \hline
+\end{tabularx}
+\caption{Andamento economico per sprint}
+\end{table}
+
+Al 2026/12/06 lo scostamento cumulato era dello 0,7\%, con CPI $= 0{,}99$ e SPI $= 1{,}00$. Al 2026/12/20 il consuntivo cumulato è di 2.975\,\texteuro{} contro 3.020\,\texteuro{} preventivati (scostamento $-1{,}5\%$); considerando concluse le attività dei primi tre sprint (Earned Value pari al Planned Value) risultano CPI $= 1{,}02$ e SPI $= 1{,}00$, entro le soglie del Piano di Qualifica. Lo spostamento della candidatura alla RTB nello Sprint 5 è registrato come manifestazione del rischio RE2.
 
 \end{document}
