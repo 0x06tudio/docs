@@ -103,6 +103,18 @@ TIMELINE_RUOLI = [
             "Verificatore": "Pietro Brocadello",
         },
     },
+    {
+        "sprint": "S04",
+        "periodo": "21/12 - 03/01",
+        "ruoli": {
+            "Responsabile": "Pietro Brocadello",
+            "Amministratore": "Alberto Cavalletto",
+            "Analista": "Nicolò Beltrame",
+            "Progettista": "Davide Colabove",
+            "Programmatore": "Catalin Chirilov",
+            "Verificatore": "Andrea Maggio",
+        },
+    },    
 ]
 SPRINT_CORRENTE = TIMELINE_RUOLI[-1]["sprint"]
 
